@@ -1,6 +1,5 @@
 # Computational metaphors
 
-## Radio
 
 ### Signal fragmentation 
 
@@ -18,8 +17,6 @@ Warnings from different moments in time pass through the same channel. As they o
 
 **What I could make:** Layers of lines or shapes could represent different broadcasts. Where they cross, they could become denser, break apart or change, creating a visual record of memories interfering with one another.
 
-## Pixel
-
 ### Digital ecosystem 
 
 **Metaphor:** Escaped pixels are organisms forming an ecosystem beyond the screen.
@@ -27,8 +24,6 @@ Warnings from different moments in time pass through the same channel. As they o
 Pixels move beyond their original boundaries and begin interacting with one another. They gather, spread, reproduce and compete for space, creating larger structures from their individual behaviours.
 
 **Why I prefer it:** It lets me explore what happens after information escapes. Rather than focusing only on the pixel itself, I can create a system where relationships between pixels produce an environment that continuously develops and changes.
-
-## Artifact
 
 ### Misinterpretation 
 
