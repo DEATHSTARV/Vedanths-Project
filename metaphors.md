@@ -10,6 +10,14 @@ Instead of remaining as one complete message, the transmission separates into sm
 
 **Why I prefer it:** It lets me explore how meaning can change when information is broken apart and recombined. The final transmission can contain pieces of several different warnings, creating meanings that were never present in any original message.
 
+### Signal interference
+
+**Metaphor:** Memory is a radio signal made from voices and broadcasts crossing through one another.
+
+Warnings from different moments in time pass through the same channel. As they overlap, they distort and amplify one another, creating a transmission in which several histories can be heard at once.
+
+**What I could make:** Layers of lines or shapes could represent different broadcasts. Where they cross, they could become denser, break apart or change, creating a visual record of memories interfering with one another.
+
 ## Pixel
 
 ### Digital ecosystem — preferred
@@ -29,3 +37,11 @@ Pixels move beyond their original boundaries and begin interacting with one anot
 The machine makes an assumption about an object and uses it to interpret another. Those interpretations accumulate into an increasingly elaborate account of human life, even as they may move further from the objects' original meanings.
 
 **Why I prefer it:** I am interested in how an AI might interpret the objects we leave behind without knowing what they meant to us. A single misunderstanding can become the foundation for an entire fictional understanding of civilisation.
+
+### Network of meaning
+
+**Metaphor:** Meaning is a web of connections a machine builds between unfamiliar objects.
+
+The machine encounters objects without knowing their original purposes. It connects them according to similarities or patterns it finds, gradually building its own account of how they relate to human life.
+
+**What I could make:** Fragments representing objects could be linked into a growing network. New objects could create unexpected connections, changing the structure and suggesting new interpretations of the civilisation.
