@@ -2,7 +2,7 @@
 
 ## Radio
 
-### Signal fragmentation — preferred
+### Signal fragmentation 
 
 **Metaphor:** A warning is a message that breaks apart as it travels through the system.
 
@@ -20,7 +20,7 @@ Warnings from different moments in time pass through the same channel. As they o
 
 ## Pixel
 
-### Digital ecosystem — preferred
+### Digital ecosystem 
 
 **Metaphor:** Escaped pixels are organisms forming an ecosystem beyond the screen.
 
@@ -30,7 +30,7 @@ Pixels move beyond their original boundaries and begin interacting with one anot
 
 ## Artifact
 
-### Misinterpretation — preferred
+### Misinterpretation 
 
 **Metaphor:** Understanding is a story built from guesses, where each mistake becomes the foundation for the next.
 
