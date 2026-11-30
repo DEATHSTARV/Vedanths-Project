@@ -6,7 +6,10 @@ Made by Vedanth in Computationally Yours: Out of One's Place, Srishti Manipal In
 
 ## Radio
 
-*I am a transmission from the future, endlessly warning the present about things that have already happened.*
+**Name:** Radio  
+**Place:** An abandoned radio station  
+**Role:** Delivering repeated warnings about things from the past  
+**Identity:** I am a transmission from the future, endlessly warning the present about things that have already happened.
 
 ### The work
 
@@ -14,7 +17,10 @@ This system looks at memory as something that changes every time it is repeated.
 
 ## Pixel
 
-*I am a fragment of information escaping an internet that has become too full to contain itself.*
+**Name:** Pixel  
+**Place:** The internet  
+**Role:** A pixel leaking out of an overflow of data  
+**Identity:** I am a fragment of information escaping an internet that has become too full to contain itself.
 
 ### The work
 
@@ -22,7 +28,10 @@ This system explores what happens when information starts escaping the structure
 
 ## Artifact
 
-*I am a machine from 4026 CE trying to reconstruct a vanished civilisation from the objects it left behind.*
+**Name:** Artifact  
+**Place:** Earth  
+**Role:** Reconstructing a civilisation from the objects it left behind  
+**Identity:** I am a machine from 4026 CE trying to reconstruct a vanished civilisation from the objects it left behind.
 
 ### The work
 
