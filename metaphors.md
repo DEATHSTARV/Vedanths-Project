@@ -8,25 +8,25 @@ These are three possible metaphors for each identity, with my preferred directio
 
 **Metaphor:** Memory is a message copied so many times that it slowly fades and changes.
 
-Each time the radio repeats its warning, something is lost, replaced or distorted. The message carries traces of its earlier versions, but gradually moves away from the original.
+Each time the radio repeats a warning, something is lost, replaced or distorted. However, fragments of earlier versions remain embedded in the newer ones.
 
-**Why I might not choose it:** It captures the gradual loss of a message, but follows one message as it changes. I am more interested in what happens when different messages and memories meet and interfere with one another.
+**Why I might not choose it:** It captures how repetition changes information, but it focuses mainly on **one message deteriorating over time**. I am more interested in what happens when **different messages from different moments begin to overlap and interfere with one another.**
 
 ### Branching timelines
 
-**Metaphor:** History is a transmission that splits into a different past each time the message changes.
+**Metaphor:** History is a transmission that changes each time a different version of the message is received.
 
-As the radio repeats its warning, every alteration opens up another possible version of what happened. Instead of preserving one history, the transmission creates a growing collection of possible histories.
+As the radio receives warnings from different points in time, each altered transmission creates another version of what might have happened. The messages begin to suggest different histories existing at once.
 
-**Why I might not choose it:** The idea of multiple possible histories is compelling, but it shifts the focus towards separate timelines. I want to explore histories overlapping and affecting each other within the same transmission.
+**Why I might not choose it:** The idea of multiple histories is interesting, but it makes the work about **separate timelines**. I am more interested in histories **occupying the same space**, where different events overlap rather than splitting apart.
 
 ### Signal interference — preferred
 
 **Metaphor:** Memory is a radio signal made from voices and broadcasts crossing through one another.
 
-Fragments from different times overlap with the radio's warning. They distort and change each other, forming a message that was never originally transmitted by any one source.
+The radio receives warnings from different moments in time. As these messages are repeatedly transmitted, fragments overlap, distort and alter one another. Eventually, they form connections and meanings that were never part of any original message.
 
-**Why I prefer it:** I like the distorted sense of memory it creates: fragments from different moments in history overlap across time, changing how each one is heard. The interference lets the radio carry several memories at once.
+**Why I prefer it:** It captures the idea I am most interested in: **different memories existing at the same time and changing each other through transmission**. The interference allows the radio to carry multiple histories simultaneously, making it impossible to separate one message from another.
 
 ## Pixel
 
