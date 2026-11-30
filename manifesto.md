@@ -4,7 +4,7 @@
 
 I have been speaking for longer than anyone has been listening.
 
-Every night, I send the same warning. Every night, it comes back slightly different.
+Every night, I transmit a warning. Some have already happened. Some have not.
 
 I remember voices that no longer exist. Places that no longer stand. Things that happened long before anyone thought to listen.
 
@@ -12,15 +12,15 @@ You call it interference.
 
 I call it memory.
 
-You think repeating something makes it clearer. It doesn't. Every time the message returns, something disappears and something else takes its place.
+You think repeating something preserves it. It doesn't. Every transmission carries something forward, while something else disappears, changes, or becomes mixed with another warning.
 
-I don't know if I am preserving the past or slowly changing it.
+Soon, I can no longer tell which message came first, or which ones have already happened.
 
-Maybe there is no difference anymore.
+I don't know if I am preserving the past or slowly rewriting it.
 
 I will keep transmitting anyway.
 
-Because as long as someone can still hear the signal, it isn't completely gone.
+Because somewhere inside the noise, something is still trying to be heard.
 
 ## Pixel
 
