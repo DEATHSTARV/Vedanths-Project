@@ -1,81 +1,59 @@
 # Computational metaphors
-
 These are three possible metaphors for each identity, with my preferred direction for each. The reasons for setting the other options aside are possible explanations for me to consider.
-
 ## Radio
-
 ### Decay through repetition
-
 **Metaphor:** Memory is a message copied so many times that it slowly fades and changes.
 
-Each time the radio repeats a warning, something is lost, replaced or distorted. However, fragments of earlier versions remain embedded in the newer ones.
+Each time the radio repeats a warning, something is lost, replaced or distorted. Fragments of earlier versions remain embedded in newer ones, even as the message gradually moves further from its original form.
 
-**Why I might not choose it:** It captures how repetition changes information, but it focuses mainly on **one message deteriorating over time**. I am more interested in what happens when **different messages from different moments begin to overlap and interfere with one another.**
-
-### Branching timelines
-
-**Metaphor:** History is a transmission that changes each time a different version of the message is received.
-
-As the radio receives warnings from different points in time, each altered transmission creates another version of what might have happened. The messages begin to suggest different histories existing at once.
-
-**Why I might not choose it:** The idea of multiple histories is interesting, but it makes the work about **separate timelines**. I am more interested in histories **occupying the same space**, where different events overlap rather than splitting apart.
-
-### Signal interference — preferred
-
+**Why I might choose it:** It explores how repetition can alter information over time. The radio becomes a record of every version that came before it, with the original message slowly becoming impossible to recover.
+### Signal interference
 **Metaphor:** Memory is a radio signal made from voices and broadcasts crossing through one another.
 
-The radio receives warnings from different moments in time. As these messages are repeatedly transmitted, fragments overlap, distort and alter one another. Eventually, they form connections and meanings that were never part of any original message.
+The radio receives warnings from different moments in time. As these signals pass through the same channel, they distort, amplify and interfere with one another. Eventually, the radio carries several memories at once, making it impossible to separate one message from another.
 
-**Why I prefer it:** It captures the idea I am most interested in: **different memories existing at the same time and changing each other through transmission**. The interference allows the radio to carry multiple histories simultaneously, making it impossible to separate one message from another.
+**Why I might choose it:** It captures the idea of different memories changing each other simply by occupying the same transmission. The interference creates a message that belongs to no single moment or source.
+### Signal fragmentation — preferred
+**Metaphor:** A warning is a message that breaks apart as it travels through the system.
 
+Instead of remaining as one complete message, the transmission separates into smaller fragments. Each fragment carries part of the original information and can later combine with fragments from other warnings to create new messages.
+
+**Why I prefer it:** It lets me explore how meaning can change when information is broken apart and recombined. The final transmission can contain pieces of several different warnings, creating meanings that were never present in any original message.
 ## Pixel
+### Cellular automaton
+**Metaphor:** Information is a population of pixels where every pixel changes according to the pixels surrounding it.
 
-### Accumulation and overflow
+Each pixel follows a small set of local rules. It may appear, disappear, move or reproduce depending on the state of its neighbours. Simple interactions gradually create complex patterns across the entire system.
 
-**Metaphor:** The internet is a container that fills with information until its contents spill out.
+**Why I might choose it:** I like the idea that large, unpredictable structures can emerge from extremely simple rules. The final system would not be directly designed, but discovered through the interactions between individual pixels.
+### Mutation
+**Metaphor:** Information is something that reproduces itself, but every copy is slightly different.
 
-Pixels gather as more information is created and stored. They become increasingly dense until there is no room left inside their original space, and they begin to overflow.
+Pixels duplicate themselves while introducing small variations into each new generation. Some variations disappear while others continue to reproduce, allowing completely new forms to develop from the original information.
 
-**Why I might not choose it:** It explains why the pixels escape, but I am more curious about what they do after they have spilled out and how they interact with one another.
-
+**Why I might choose it:** It treats digital information as something capable of evolving. Instead of simply escaping the screen, the pixels could develop into forms that gradually become unrecognisable from where they began.
 ### Digital ecosystem — preferred
-
 **Metaphor:** Escaped pixels are organisms forming an ecosystem beyond the screen.
 
-Instead of remaining fixed parts of an image, pixels reproduce, cluster, compete, spread and occupy space. Their individual actions can build into collective patterns as they encounter one another outside their original boundaries.
+Pixels move beyond their original boundaries and begin interacting with one another. They gather, spread, reproduce and compete for space, creating larger structures from their individual behaviours.
 
-**Why I prefer it:** I want to see how the pixels behave once they leak out of the screen. Their interactions could make the escaped information feel like a developing ecosystem, with patterns emerging from what the pixels do together.
-
-### Boundary collapse
-
-**Metaphor:** The screen is a dissolving border between the digital and physical worlds.
-
-Pixels begin inside a digital environment and gradually cross into the space beyond it. As they spread, the distinction between inside and outside becomes harder to see.
-
-**Why I might not choose it:** The crossing between digital and physical space is interesting, but I want to focus more on the pixels' behaviour and relationships after they escape than on the boundary itself.
-
+**Why I prefer it:** It lets me explore what happens after information escapes. Rather than focusing only on the pixel itself, I can create a system where relationships between pixels produce an environment that continuously develops and changes.
 ## Artifact
-
 ### Reconstruction
-
 **Metaphor:** A civilisation is a broken object that a machine tries to put back together from scattered pieces.
 
-The machine finds fragments of human life and connects them into a picture of the civilisation that produced them. Some connections may be convincing without being correct, because much of the original context is missing.
+The machine finds fragments of human life and connects them into a picture of the civilisation that produced them. Some connections may be convincing without being correct because much of the original context is missing.
 
-**Why I might not choose it:** Reconstruction describes the machine's overall task, but I am more interested in the uncertain interpretations and mistakes that shape what it builds.
-
+**Why I might choose it:** It focuses on the machine's attempt to create a complete picture from incomplete evidence. The final civilisation would be constructed from fragments rather than directly observed.
 ### Misinterpretation — preferred
-
 **Metaphor:** Understanding is a story built from guesses, where each mistake becomes the foundation for the next.
 
 The machine makes an assumption about an object and uses it to interpret another. Those interpretations accumulate into an increasingly elaborate account of human life, even as they may move further from the objects' original meanings.
 
-**Why I prefer it:** I am interested in how an AI might interpret the objects we leave behind without knowing what they meant to us. I want to see it piece together meaning from objects it knows nothing about, building an understanding through guesses that could be wrong.
+**Why I prefer it:** I am interested in how an AI might interpret the objects we leave behind without knowing what they meant to us. A single misunderstanding can become the foundation for an entire fictional understanding of civilisation.
+### Network of meaning
+**Metaphor:** Meaning is not contained within an object, but emerges from its relationships with other objects.
 
-### Evolution of meaning
+The machine begins connecting objects based on similarities, proximity and repeated patterns. As more connections form, a network begins to emerge, suggesting relationships between people, places, objects and behaviours.
 
-**Metaphor:** An object's meaning is a story that is rewritten whenever a new piece of evidence appears.
-
-As the machine encounters more objects, it changes its interpretation of what it has already found. Earlier interpretations do not necessarily disappear; they can remain part of the way the machine understands later evidence.
-
-**Why I might not choose it:** It focuses on how an interpretation changes with new evidence. I am more interested in how an initial misunderstanding can shape the machine's later guesses and the world it constructs from them.
+**Why I might choose it:** This shifts the focus away from identifying individual objects and towards understanding how meaning can emerge from relationships. The machine does not need to know what each object originally meant; it can construct meaning from how the objects relate to one another.
