@@ -1,6 +1,6 @@
 import { add, sub, mul, dot, cross, unit, clamp, length } from "./math.js";
 
-export const aspect = 3 / 5;
+export const aspect = 9 / 16;
 const lens = 1 / Math.tan(Math.PI / 9);
 
 export function cameraFor(scene, azimuth, elevation, mode = "whole") {
