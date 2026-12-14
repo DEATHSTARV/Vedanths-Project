@@ -63,8 +63,13 @@ export function samplePoints(plan, meshes, count = 62000) {
       const intensity = clamp(.11 + focus * .29 + fold * .18 + selectBright * .34 + (hot ? .24 : 0));
       const opacity = clamp((.29 + spark * .30 + focus * .20 + fold * .16 + (hot ? .19 : 0) +
         selectBright * .29) * (boundary ? .61 : fine ? .88 : 1), .12, .99);
-      const size = (.74 + spark ** 2.25 * (fine ? 1.18 : 1.69) + (hot ? .43 : 0)) *
-        (boundary ? .85 : 1) * (selectBright > .63 && spark > .94 ? 1.37 : 1);
+      const rawSize = (.68 + spark ** 2.05 * (fine ? 1.45 : 2.05) + (hot ? .58 : 0)) *
+        (boundary ? .82 : 1) * (selectBright > .63 && spark > .91 ? 1.42 : 1);
+      // A restrained stepped size vocabulary makes the particle field read as
+      // a luminous digital mosaic rather than a uniform cloud of round dust.
+      const sizeSteps = [0.78, 1.02, 1.34, 1.82, 2.48, 3.24];
+      const size = sizeSteps[Math.min(sizeSteps.length - 1,
+        Math.floor(clamp((rawSize - .65) / 3.2) * sizeSteps.length))];
       result.set([...p, ...face.normal, size, intensity, opacity, face.patch.id], written * 10);
       density[index]++;
       written++;
