@@ -1,4 +1,4 @@
-import { exportPNG, png } from "../../pixel-prototype/export.js";
+import { exportPNG, png } from "../../../pixel-prototype/export.js";
 import { generateScene } from "../../spatial-particle-prototype/src/scene.js";
 import { project } from "../../spatial-particle-prototype/src/camera.js";
 import { pointBuffer, schedule } from "./particles.js";
