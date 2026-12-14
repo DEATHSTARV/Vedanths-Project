@@ -1,38 +1,20 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spatial Flow Generator</title>
-<meta name="description" content="Interactive Spatial Flow generative art project.">
-<!-- GitHub Pages entry point: Spatial Flow Generator -->
-<style>
-  * { box-sizing: border-box }
-  body { background: #080b12; color: #e1e9f9; font: 14px system-ui; margin: 0; padding: 1rem; text-align: center }
-  header { max-width: 54rem; margin: auto }
-  h1 { font-size: 1.15rem; margin: 0 0 .75rem }
-  label, button { margin: .2rem }
-  button, select { background: #182131; color: inherit; padding: .4rem .65rem; border: 1px solid #52627b; border-radius: .2rem; font: inherit }
-  canvas { display: block; width: min(92vw, 72vh, 720px); height: auto; margin: .65rem auto; touch-action: none; cursor: grab; outline: 1px solid #293346 }
-  small { color: #adb8ce }
-</style>
-<header>
-  <h1 id="title">Seed 863 · Spatial flow</h1>
-  <label>Points <select id="layer">
-    <option value="pixel-organism">Pixel Organism</option><option value="combined">Combined (all layers)</option><option value="stage-2">Stage 2</option>
-    <option value="trajectories">Trajectories</option><option value="hero">Opening transit</option>
-    <option value="families">Trajectory families</option>
-  </select></label>
-  <label>View <select id="view">
-    <option value="front">Front</option><option value="side">Side</option>
-    <option value="three-quarter" selected>Three-quarter</option><option value="rear">Rear</option>
-  </select></label>
-  <label hidden>Dots <select id="density">
-    <option value="4000">4,000</option><option value="6000" selected>6,000</option><option value="8000">8,000</option>
-  </select></label>
-  <button id="play" type="button" aria-pressed="false">Play</button>
-  <button id="proofs" type="button" hidden>Export proofs</button>
-</header>
-<canvas id="artwork" width="1200" height="1200" aria-label="Orbitable three-dimensional point formation"></canvas>
-<small id="status" role="status">Preparing seed 863</small>
-<script type="module" src="./beyond-the-pixel/spatial-flow-prototype/src/main.js"></script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#03050a">
+  <meta http-equiv="refresh" content="0; url=./beyond-the-pixel/spatial-flow-prototype/">
+  <title>Beyond the Pixel — Spatial Pixel Organism</title>
+  <script>
+    window.location.replace(new URL("./beyond-the-pixel/spatial-flow-prototype/", window.location.href).href);
+  </script>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #03050a; color: #edf3ff; font: 14px ui-monospace, monospace; }
+    a { color: #a9caff; }
+  </style>
+</head>
+<body>
+  <p>Opening the <a href="./beyond-the-pixel/spatial-flow-prototype/">Beyond the Pixel · Spatial Organism preview</a>…</p>
+</body>
 </html>
