@@ -36,9 +36,8 @@ async function start() {
   let collection = readJSON(COLLECTION_KEY, []);
   if (!Array.isArray(collection)) collection = [];
 
-  const density = element("density");
   const review = element("proofs"), play = element("play");
-  const controls = [review, layer, view, play, density, element("prevSeed"), element("nextSeed"),
+  const controls = [review, layer, view, play, element("prevSeed"), element("nextSeed"),
     element("randomSeed"), element("goSeed"), element("saveSeed")];
 
   function updateCollection() {
