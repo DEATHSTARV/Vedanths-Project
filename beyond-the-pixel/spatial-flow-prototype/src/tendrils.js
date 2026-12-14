@@ -51,7 +51,7 @@ export function buildTendrils(scene, seed) {
         const q=add(p,add(mul(side,offset+wave),mul(depth,Math.sin(t*8+l.phase)*width*.08)));
         if(random.random()<l.skip*(.45+.55*Math.abs(2*t-1))) continue;
         const sparkle=random.random();
-        const size=sparkle>.993?random.range(2.4,4.0):sparkle>.88?random.range(1.1,1.9):random.range(.48,1.12);
+        const size=sparkle>.993?random.range(2.4,4.0):sparkle>.88?random.range(1.1,1.9):random.range(.34,.88);
         const light=sparkle>.94?random.range(.9,1):random.range(.48,.86);
         const alpha=(.22+.74*envelope)*random.range(.58,1);
         push(q,size,light,alpha,family);
@@ -65,7 +65,7 @@ export function buildTendrils(scene, seed) {
   const nucleus=Array.from({length:4},()=>add(center,[
     random.range(-.13,.13)*scale,random.range(-.16,.16)*scale,random.range(-.13,.13)*scale
   ]));
-  for(let i=0;i<25;i++){
+  for(let i=0;i<31;i++){
     const origin=nucleus[i%nucleus.length], axis=direction(), [side,depth]=frame(axis);
     const reach=scale*random.range(.9,2.15);
     const start=add(origin,mul(axis,-reach*random.range(.32,.78)));
@@ -73,7 +73,7 @@ export function buildTendrils(scene, seed) {
     const bend=reach*random.range(.28,.72);
     const c1=add(add(start,mul(axis,reach*.38)),add(mul(side,bend*random.range(-1,1)),mul(depth,bend*random.range(-.45,.45))));
     const c2=add(add(end,mul(axis,-reach*.34)),add(mul(side,bend*random.range(-1,1)),mul(depth,bend*random.range(-.7,.7))));
-    stream([start,c1,c2,end],20+i%6,{samples:random.int(210,330),lanes:random.int(4,9),width:scale*random.range(.018,.055)});
+    stream([start,c1,c2,end],20+i%6,{samples:random.int(250,370),lanes:random.int(5,10),width:scale*random.range(.018,.055)});
     // A branch peels away from the parent and curls onto another depth plane.
     if(i%2===0){
       const t=random.range(.34,.78), fork=bezier(start,c1,c2,end,t);
@@ -82,18 +82,18 @@ export function buildTendrils(scene, seed) {
       const [fs,fd]=frame(forkAxis);
       const b1=add(fork,mul(forkAxis,forkReach*.36));
       const b2=add(add(forkEnd,mul(fs,bend*random.range(-.8,.8))),mul(fd,bend*.45));
-      stream([fork,b1,b2,forkEnd],27+i%5,{samples:random.int(130,220),lanes:random.int(3,6),width:scale*random.range(.009,.027)});
+      stream([fork,b1,b2,forkEnd],27+i%5,{samples:random.int(150,235),lanes:random.int(3,7),width:scale*random.range(.009,.027)});
     }
   }
 
   // Long calligraphic loops. These are deliberately broad and irregular:
   // they form open hooks, spirals and return paths around the main body.
-  for(let i=0;i<15;i++){
+  for(let i=0;i<21;i++){
     const axis=direction(), [side,depth]=frame(axis);
     const origin=add(center,mul(direction(),scale*random.range(.12,.9)));
     const radius=scale*random.range(.30,.92);
     const turns=random.range(.62,1.42), phase=random.range(0,Math.PI*2);
-    const lanes=random.int(3,7), samples=240;
+    const lanes=random.int(4,8), samples=300;
     for(let lane=0;lane<lanes;lane++){
       const r0=radius*(.76+lane*.075);
       const lanePhase=phase+lane*.035;
@@ -115,7 +115,7 @@ export function buildTendrils(scene, seed) {
 
   // Fine satellite filaments: shorter arcs and delicate cross-connections
   // make the structure feel like a network rather than isolated ribbons.
-  for(let i=0;i<34;i++){
+  for(let i=0;i<52;i++){
     const axis=direction(), [side,depth]=frame(axis);
     const origin=add(center,mul(direction(),scale*random.range(.25,1.05)));
     const reach=scale*random.range(.24,.82), bend=reach*random.range(.35,1.05);
@@ -123,16 +123,16 @@ export function buildTendrils(scene, seed) {
     const end=add(origin,mul(axis,reach));
     const c1=add(add(start,mul(axis,reach*.45)),mul(side,bend*random.range(-1,1)));
     const c2=add(add(end,mul(axis,-reach*.4)),add(mul(side,bend*random.range(-1,1)),mul(depth,bend*.5)));
-    stream([start,c1,c2,end],40+i%5,{samples:random.int(100,175),lanes:random.int(2,4),width:scale*random.range(.004,.014)});
+    stream([start,c1,c2,end],40+i%5,{samples:random.int(125,205),lanes:random.int(2,5),width:scale*random.range(.004,.014)});
   }
 
   // Loose particles drift off the filaments in a tapered halo.
-  for(let i=0;i<5200;i++){
+  for(let i=0;i<7600;i++){
     const axis=direction(), distance=scale*random.range(.2,1.75);
     const p=add(center,mul(axis,distance));
     if(random.random()<.46) continue;
     const bright=random.random();
-    push(p,bright>.985?random.range(1.5,2.6):random.range(.34,.86),
+    push(p,bright>.985?random.range(1.5,2.6):random.range(.28,.72),
       bright>.92?random.range(.72,.94):random.range(.28,.66),
       random.range(.07,.25),48);
   }
