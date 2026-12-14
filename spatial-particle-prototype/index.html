@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the Pixel · Spatial formations</title>
+<style>
+:root{color-scheme:dark;font:15px/1.45 system-ui,sans-serif;background:#080c14;color:#e7edf8}
+*{box-sizing:border-box}body{margin:0;display:grid;grid-template-columns:260px 1fr;min-height:100svh}
+aside{padding:26px 22px;background:#0b111c;border-right:1px solid #253146}
+h1{font-size:25px;line-height:1.1;letter-spacing:-.04em;margin:0 0 25px}
+form,label{display:grid;gap:6px}form{gap:12px}
+input,button,select{font:inherit;color:inherit;background:#131e2e;border:1px solid #3d526a;border-radius:5px;padding:6px 8px;min-width:0}
+button{cursor:pointer}button[disabled]{opacity:.5}button[hidden],canvas[hidden]{display:none}
+#status{min-height:3em;color:#b9cce6}p{font-size:13px;color:#a8bad1}
+a{color:#bad6ff}main{display:grid;place-items:center;min-width:0;padding:12px}
+canvas{width:auto;height:auto;max-width:100%;max-height:calc(100svh - 24px);object-fit:contain;touch-action:none}
+.actions{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+@media(max-width:680px){body{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid #253146}}
+</style>
+<aside>
+  <h1>Beyond the Pixel<br>Spatial formations</h1>
+  <form id="controls">
+    <label>Seed<input id="seed" type="number" value="216" min="0" max="4294967295" required></label>
+    <label>Camera<select id="camera"><option value="three-quarter">Three-quarter</option><option value="front">Front</option><option value="side">Side</option><option value="rear">Rear</option><option value="detail">Close-up</option></select></label>
+    <label>Version<select id="version"><option value="before">Original</option><option value="after">Refined</option><option value="corrected">Refined · 863 corrected</option><option value="folded">Refined · 863 folded seam</option><option value="interwoven">Refined · 863 interwoven fold</option></select></label>
+    <label>View<select id="view"><option value="art">Artwork</option><option value="layers">Surface layers</option><option value="depth">Depth</option><option value="normals">Normals</option><option value="curvature">Curvature and folds</option><option value="ridges">Ridges</option><option value="boundaries">Boundaries and openings</option><option value="intersections">Intersections</option><option value="density">Point density</option></select></label>
+    <label>Surface<select id="surface"><option value="-1">All surfaces</option></select></label>
+    <button type="submit" disabled>Generate seed</button>
+  </form>
+  <div class="actions"><button id="export" disabled>Export PNG</button><button id="first" hidden disabled>Compare seed 597</button><button id="second" hidden disabled>Compare seed 863</button><button id="proofs" hidden disabled>Compare all six</button><button id="correction" hidden disabled>Export 863 correction</button><button id="fold" hidden disabled>Export 863 folded seam</button><button id="interwoven" hidden disabled>Export 863 interwoven fold</button></div>
+  <p id="status" role="status">Preparing the preview…</p>
+  <p>Drag the artwork to orbit. Use the arrow keys when the artwork is focused.</p>
+</aside>
+<main>
+  <canvas id="art" width="720" height="1200" tabindex="0" aria-label="Orbitable spatial particle artwork"></canvas>
+  <canvas id="diagnostics" width="720" height="1200" tabindex="0" aria-label="Orbitable geometry diagnostic" hidden></canvas>
+</main>
+<script type="module" src="src/main.js"></script>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the Pixel · Phase 3</title>
+<style>
+:root{color-scheme:dark;font:15px/1.5 system-ui,sans-serif;background:#080e13;color:#dfebef}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;grid-template-columns:268px 1fr}
+aside{padding:26px 22px;border-right:1px solid #203039;background:#0a1218}
+h1{font-size:25px;line-height:1.15;letter-spacing:-.04em;margin:0 0 25px}
+form{display:grid;gap:12px}label{display:grid;grid-template-columns:1fr 90px;align-items:center;gap:10px;color:#b8c9d0}
+input,select,button{font:inherit;background:#101f26;border:1px solid #38505b;border-radius:4px;color:#edf5f6;padding:6px 8px;min-width:0}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:wait}button[type=submit]{background:#abebee;color:#10272c;border-color:#abebee;font-weight:650;margin-top:5px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
+#status{color:#a8c3ca;min-height:3em;font-size:13px;overflow-wrap:anywhere}
+#proofs{width:100%;margin-top:8px}a{color:#a9e9ee}
+main{display:grid;place-items:center;padding:16px;min-width:0}
+canvas{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100svh - 32px);aspect-ratio:3/5;object-fit:contain}
+canvas[hidden],button[hidden]{display:none}
+@media(max-width:650px){body{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid #203039}main{padding:10px}}
+</style>
+</head>
+<body>
+<aside>
+<h1>Beyond the Pixel<br>Phase 3</h1>
+<form id="controls">
+<label>Seed <input id="seed" type="number" value="216" min="0" max="4294967295" required></label>
+<label>Particles <input id="particles" type="number" value="24000" min="1000" max="50000" step="1000" required></label>
+<label>Field height <input id="resolution" type="number" value="320" min="128" max="512" step="16" required></label>
+<label>Ticks <input id="ticks" type="number" value="126" min="0" max="420" required></label>
+<label>View <select id="view"><option value="art">Artwork</option><option value="density">Density</option><option value="flow">Flow</option></select></label>
+<button type="submit">Generate</button>
+</form>
+<div class="actions"><button type="button" id="play">Play</button><button type="button" id="export">Export PNG</button></div>
+<button type="button" id="proofs" hidden>Generate review set</button>
+<button type="button" id="verify" hidden>Verify PNG repeats</button>
+<p id="status" role="status">Preparing WebGL2…</p>
+<a href="proofs/contact-sheet.png">Review contact sheet</a>
+</aside>
+<main>
+<canvas id="art" width="720" height="1200" aria-label="Square-pixel organism"></canvas>
+<canvas id="diagnostic" width="720" height="1200" aria-label="Field diagnostic" hidden></canvas>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

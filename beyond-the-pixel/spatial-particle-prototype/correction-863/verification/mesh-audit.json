@@ -1,0 +1,43 @@
+{
+  "seed": 863,
+  "version": "corrected",
+  "topology": "one continuous edge chain with opposite winding across the join",
+  "parentPatch": 1,
+  "extensionPatch": 7,
+  "sharedEdges": 9,
+  "sharedVertexObjects": 10,
+  "incidentFacesPerSharedEdge": 2,
+  "seamLength": 0.5942612519802635,
+  "seamSpan": 0.552912446220427,
+  "extensionArea": 1.2704545876909838,
+  "extensionAreaBeyondFirstFifth": 1.102613391089485,
+  "extensionTriangles": 504,
+  "connectedExtensionTriangles": 504,
+  "triangleNormalChangeDegrees": {
+    "minimum": 0.7825623087926474,
+    "median": 3.0768215792677718,
+    "maximum": 7.750478659787673,
+    "perEdge": [
+      3.512378211682682,
+      1.7110686277369598,
+      7.750478659787673,
+      0.7825623087926474,
+      3.459055944339899,
+      3.761382063567975,
+      1.885697125377091,
+      2.145243424765661,
+      3.0768215792677718
+    ]
+  },
+  "savedPointCount": 62000,
+  "savedCameraRepeat": true,
+  "savedProofHashes": {
+    "after/extension-only.png": "6ca11e601d1fcc2c8f9a05aec065eca285e9e0e715b8f154a603ba205345d080",
+    "after/attachment.png": "400685674a8f6824e1fa5644a43eb4e86e0feaa7967ee88b73a27b356ebbcfae",
+    "after/attachment-side.png": "57cb4cd9f2b54ba2dee3651a4620fa2ede3b0a9318a002204de562e4094f9c27",
+    "after/front.png": "53e74dbc87a48bfc80df6aa426b3e47d7f3a8fdcde6f30e1bb88b4d998c71cd1",
+    "after/side.png": "e0be8359442198c17a97d79f1e41c0864a19f17c1ce3491be222f2d47698f846",
+    "after/three-quarter.png": "52e263695908d5a63cf474bb9d404f643392a18268d3a8020c7a939e0e11aa0a",
+    "contact-sheet.png": "0ac14baa9b2b8fb2625b500fbecf0f69cc30607cf622e858cd8db483ee9f9de1"
+  }
+}
