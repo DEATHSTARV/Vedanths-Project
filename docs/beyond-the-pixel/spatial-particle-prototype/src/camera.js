@@ -8,15 +8,18 @@ export function cameraFor(scene, azimuth, elevation, mode = "whole") {
     Math.cos(azimuth) * Math.cos(elevation)];
   const target = mode === "detail" ? scene.plan.focus : scene.target;
   const side = unit(cross([0, 1, 0], direction)), up = cross(direction, side);
-  // Choose the distance in camera space. Changing the framing changes no point data.
   const half = length(sub(scene.high, scene.low)) * .5;
   const need = scene.framing.map(point => {
     const delta = sub(point, target);
     const projected = Math.max(Math.abs(dot(delta, side)) / aspect, Math.abs(dot(delta, up)));
     return dot(delta, direction) + projected * lens / .90;
   }).sort((a, b) => a - b);
-  const fit = need[Math.floor(need.length * .994)] ?? 5;
-  const distance = mode === "detail" ? Math.max(2.15, half * .95) : Math.max(fit, half * 1.55);
+  // Crop into the composition slightly: the reference lets a few filaments
+  // approach the frame edge instead of shrinking the organism into a small island.
+  const fit = need[Math.floor(need.length * .986)] ?? 5;
+  const distance = mode === "detail"
+    ? Math.max(1.9, half * .82)
+    : Math.max(fit * .84, half * 1.20);
   const eye = add(target, mul(direction, distance));
   return { eye, side, up, direction, distance, lens, target };
 }
