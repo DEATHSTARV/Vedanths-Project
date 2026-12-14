@@ -15,8 +15,8 @@ export function cameraFor(scene, azimuth, elevation, mode = "whole") {
     const projected = Math.max(Math.abs(dot(delta, side)) / aspect, Math.abs(dot(delta, up)));
     return dot(delta, direction) + projected * lens / .90;
   }).sort((a, b) => a - b);
-  const fit = need[Math.floor(need.length * .994)] ?? 5;
-  const distance = mode === "detail" ? Math.max(2.15, half * .95) : Math.max(fit, half * 1.55);
+  const fit = need[Math.floor(need.length * .986)] ?? 5;
+  const distance = mode === "detail" ? Math.max(1.9, half * .82) : Math.max(fit * .84, half * 1.20);
   const eye = add(target, mul(direction, distance));
   return { eye, side, up, direction, distance, lens, target };
 }
