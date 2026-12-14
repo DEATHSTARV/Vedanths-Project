@@ -113,7 +113,7 @@ async function start() {
         base.set(dots, scene.points.length);
       }
     }
-    if (!tendrils || mode === "stage-2") return base;
+    if (!tendrils || (mode === "stage-2" && flow)) return base;
     const result = new Float32Array(base.length + tendrils.length);
     result.set(base);
     result.set(tendrils, base.length);
