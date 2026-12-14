@@ -170,7 +170,7 @@ async function start() {
         document.documentElement.dataset.result = "ready";
         const url = new URL(location.href);
         url.searchParams.set("seed", String(seed));
-        history.replaceState(null, "", url);
+        window.history.replaceState(null, "", url);
       } catch (error) {
         status.textContent = "Seed " + next + " could not be generated: " + error.message;
         document.documentElement.dataset.result = "error";
