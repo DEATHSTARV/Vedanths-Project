@@ -3,61 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Press · Computationally Yours</title>
-<meta name="description" content="A generative press: set the parameters, choose a seed, and print.">
-<link rel="stylesheet" href="press/press.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111110'/%3E%3Crect x='3' y='3' width='14' height='26' fill='%23f7f4ea'/%3E%3Crect x='19' y='3' width='10' height='12' fill='%23db261f'/%3E%3Crect x='19' y='17' width='10' height='12' fill='%23f7f4ea'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#080c14">
+<title>Beyond the Pixel · Computationally Yours</title>
+<meta name="description" content="A generative press for exploring and printing spatial particle formations.">
+<link rel="stylesheet" href="press-shell.css">
 </head>
 <body>
 <header class="top">
-  <div class="id"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><div><b id="identity">Loading…</b><span id="title"></span></div></div>
-  <nav class="tabs" role="tablist">
-    <button role="tab" data-tab="press" aria-selected="true">Press</button>
-    <button role="tab" data-tab="sheet" aria-selected="false">Sheet</button>
-    <button role="tab" data-tab="about" aria-selected="false">About</button>
+  <a class="identity" href="./" aria-label="Beyond the Pixel home">
+    <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span><strong>BEYOND THE PIXEL</strong><small>COMPUTATIONALLY YOURS · GENERATIVE PRESS</small></span>
+  </a>
+  <nav class="tabs" aria-label="Main sections">
+    <button type="button" class="active" data-tab="press" aria-current="page">Press</button>
+    <button type="button" data-tab="sheet">Sheet</button>
+    <button type="button" data-tab="about">About</button>
   </nav>
 </header>
-
 <main>
-  <section id="tab-press" class="tab press">
-    <aside class="controls">
-      <div class="seedbox">
-        <label for="seed">Seed</label>
-        <div class="seedrow">
-          <button type="button" id="seed-prev" aria-label="Previous seed">←</button>
-          <input id="seed" type="text" inputmode="numeric" spellcheck="false">
-          <button type="button" id="seed-next" aria-label="Next seed">→</button>
-          <button type="button" id="seed-rand" aria-label="Random seed" title="Random seed">⚄</button>
-        </div>
-      </div>
-      <div id="params"></div>
-      <button type="button" class="ghost" id="reset">Reset to defaults</button>
-    </aside>
-    <div class="stage-wrap">
-      <div class="stage" id="stage" aria-live="polite"></div>
-      <div class="bar">
-        <span class="status" id="status"></span>
-        <span class="actions">
-          <button type="button" class="primary" id="dl-svg">Download SVG</button>
-          <span class="png"><button type="button" id="dl-png">Download PNG</button><select id="ppi" aria-label="PNG resolution"><option value="72">screen</option><option value="150">150 PPI</option><option value="300" selected>300 PPI</option></select></span>
-          <button type="button" id="copy-link">Copy link</button>
-        </span>
-      </div>
+  <section id="tab-press" class="panel press-panel">
+    <iframe title="Beyond the Pixel spatial generator" src="beyond-the-pixel/spatial-particle-prototype/index.html"></iframe>
+  </section>
+  <section id="tab-sheet" class="panel sheet-panel" hidden>
+    <div class="section-head"><div><p class="eyebrow">SEED ARCHIVE / STAGE 2</p><h1>Six compositions</h1><p class="intro">A selection from the spatial formation system. Open the press to generate another seed, orbit the structure, inspect its surfaces, or export a full-resolution image.</p></div><a class="text-link" href="beyond-the-pixel/spatial-particle-prototype/index.html">Open generator ↗</a></div>
+    <a class="contact-sheet" href="beyond-the-pixel/spatial-particle-prototype/proofs/contact-sheet.png" target="_blank" rel="noreferrer"><img src="beyond-the-pixel/spatial-particle-prototype/proofs/contact-sheet.png" alt="Contact sheet showing six spatial particle compositions"></a>
+    <div class="seed-grid">
+      <a href="beyond-the-pixel/spatial-particle-prototype/index.html?seed=216"><img src="beyond-the-pixel/spatial-particle-prototype/proofs/seed-216.png" alt="Seed 216"><span>SEED 216</span></a>
+      <a href="beyond-the-pixel/spatial-particle-prototype/index.html?seed=337"><img src="beyond-the-pixel/spatial-particle-prototype/proofs/seed-337.png" alt="Seed 337"><span>SEED 337</span></a>
+      <a href="beyond-the-pixel/spatial-particle-prototype/index.html?seed=482"><img src="beyond-the-pixel/spatial-particle-prototype/proofs/seed-482.png" alt="Seed 482"><span>SEED 482</span></a>
+      <a href="beyond-the-pixel/spatial-particle-prototype/index.html?seed=597"><img src="beyond-the-pixel/spatial-particle-prototype/proofs/seed-597.png" alt="Seed 597"><span>SEED 597</span></a>
+      <a href="beyond-the-pixel/spatial-particle-prototype/index.html?seed=718"><img src="beyond-the-pixel/spatial-particle-prototype/proofs/seed-718.png" alt="Seed 718"><span>SEED 718</span></a>
+      <a href="beyond-the-pixel/spatial-particle-prototype/index.html?seed=863"><img src="beyond-the-pixel/spatial-particle-prototype/proofs/seed-863.png" alt="Seed 863"><span>SEED 863</span></a>
     </div>
+    <p class="note">The archive previews are fixed proof images. The live generator creates the selected seed interactively.</p>
   </section>
-
-  <section id="tab-sheet" class="tab sheet" hidden>
-    <div class="sheet-head"><p>Twenty seeds with the current parameters. Choose one to open it in the press.</p><span><button type="button" id="sheet-prev">← Previous 20</button><button type="button" id="sheet-next">Next 20 →</button></span></div>
-    <div class="grid" id="grid"></div>
-  </section>
-
-  <section id="tab-about" class="tab about" hidden>
-    <article id="about"></article>
+  <section id="tab-about" class="panel about-panel" hidden>
+    <p class="eyebrow">THE PROJECT</p><h1>Beyond the Pixel</h1>
+    <p class="lead">What begins as a point becomes a spatial structure: a field of particles that gathers into folded surfaces, branching forms, openings and suspended fragments.</p>
+    <div class="about-columns">
+      <article><h2>The press</h2><p>Use the seed field to reproduce a composition or generate another. Orbit the artwork by dragging. Camera presets, view modes and surface isolation let you inspect the same underlying scene from different angles. Export the current view as a high-resolution PNG.</p></article>
+      <article><h2>The system</h2><p>Each seed drives a deterministic composition plan, surface formation, mesh construction and particle sampling. The camera changes the view without rebuilding the geometry. The same seed and settings reproduce the same scene.</p></article>
+      <article><h2>Development status</h2><p>The spatial particle generator is the live, multi-seed foundation. The newer spatial-flow work remains a separate seed-863 research prototype and is not presented here as a finished multi-seed system.</p></article>
+    </div>
+    <p class="links"><a href="beyond-the-pixel/spatial-particle-prototype/README.md">Read the generator notes ↗</a><a href="beyond-the-pixel/spatial-flow-prototype/README.md">Read the spatial-flow study ↗</a><a href="legacy-press.html">Open the original plotter press ↗</a></p>
   </section>
 </main>
-
-<footer class="foot"><span>A generative press · Computationally Yours · Srishti Manipal Institute · Interim 2026</span><a id="repo-link" href="#">Repository</a></footer>
-
-<script type="module" src="press/press.js"></script>
+<footer><span>BEYOND THE PIXEL / COMPUTATIONALLY YOURS</span><a href="https://github.com/DEATHSTARV/Vedanths-Project" target="_blank" rel="noreferrer">SOURCE REPOSITORY ↗</a></footer>
+<script src="press-shell.js"></script>
 </body>
 </html>

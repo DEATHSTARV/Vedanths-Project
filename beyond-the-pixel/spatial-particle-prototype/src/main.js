@@ -1,4 +1,4 @@
-import { exportPNG, download, png } from "../../pixel-prototype/export.js";
+import { exportPNG, download, png } from "../../../pixel-prototype/export.js";
 import { generateScene } from "./scene.js";
 import { cameraFor, pose, pitch } from "./camera.js";
 import { createRenderer } from "./renderer.js";
