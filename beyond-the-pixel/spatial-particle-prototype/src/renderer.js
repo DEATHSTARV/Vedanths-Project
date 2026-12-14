@@ -9,7 +9,8 @@ layout(location=2) in vec4 material;
 uniform vec3 eye, side, up, direction;
 uniform float focal, height, distance, isolation;
 out float focusBlur;
-uniform int view;\nuniform vec3 tint;
+uniform int view;
+uniform vec3 tint;
 out vec3 ink;
 out float opacity;
 vec3 colors(float id){
@@ -82,7 +83,8 @@ export function createRenderer(gl) {
       gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW);
       count = points.length / 10;
     },
-    setCamera(next, rendering = 0, index = -1) { camera = next; view = rendering; isolation = index; },\n    setTint(next) { tint = next; },
+    setCamera(next, rendering = 0, index = -1) { camera = next; view = rendering; isolation = index; },
+    setTint(next) { tint = next; },
     draw(width, height, destination = null) {
       bindTarget(gl, destination);
       if (destination) {
@@ -105,7 +107,8 @@ export function createRenderer(gl) {
       gl.uniform1f(uniforms.height, height);
       gl.uniform1f(uniforms.distance, camera.distance);
       gl.uniform1f(uniforms.isolation, isolation);
-      gl.uniform1i(uniforms.view, view);\n      gl.uniform3fv(uniforms.tint, tint);
+      gl.uniform1i(uniforms.view, view);
+      gl.uniform3fv(uniforms.tint, tint);
       gl.bindVertexArray(attributes);
       gl.drawArrays(gl.POINTS, 0, count);
       gl.bindVertexArray(null);
