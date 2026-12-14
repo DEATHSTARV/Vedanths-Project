@@ -124,7 +124,7 @@ async function start() {
     requestAnimationFrame(() => {
       try {
         seed = next;
-        scene = generateScene(seed, "interwoven");
+        scene = generateScene(seed, "before");
         tendrils = buildTendrils(scene, seed);
         for (let i = 0; i < tendrils.length; i += 400) {
           scene.framing.push(Array.from(tendrils.subarray(i, i + 3)));
