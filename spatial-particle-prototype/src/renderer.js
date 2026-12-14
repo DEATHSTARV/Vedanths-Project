@@ -46,10 +46,14 @@ in vec3 ink;
 in float opacity;
 out vec4 color;
 void main(){
-  float radial=length(gl_PointCoord-.5)*2.;
-  if(radial>.94) discard;
-  float alpha=opacity*(1.-smoothstep(.59,.94,radial));
-  color=vec4(ink*alpha,alpha);
+  // Pixel identity: retain a square footprint, with only a tiny optical
+  // feather at the edge. The reference reads as luminous discrete pixels,
+  // not round bokeh particles.
+  vec2 cell = abs(gl_PointCoord - .5) * 2.;
+  float edge = max(cell.x, cell.y);
+  if(edge > .985) discard;
+  float alpha = opacity * (1. - smoothstep(.88, .985, edge));
+  color = vec4(ink * alpha, alpha);
 }`;
 
 export function createRenderer(gl) {
