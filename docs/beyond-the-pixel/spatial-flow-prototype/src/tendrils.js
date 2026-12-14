@@ -32,7 +32,7 @@ export function buildTendrils(scene, seed) {
   // with controlled drift, gaps and occasional square-pixel bursts.
   function current(points, family, options={}) {
     const samples = options.samples ?? 190;
-    const lanes = options.lanes ?? random.range(3,7);
+    const lanes = options.lanes ?? random.int(3,6);
     const width = options.width ?? scale * random.range(.018,.075);
     const phase = random.range(0,Math.PI*2);
     const basisAxis = unit(sub(points[3],points[0]));
@@ -78,7 +78,7 @@ export function buildTendrils(scene, seed) {
     const end=add(origin,mul(axis,reach));
     const c1=add(add(start,mul(axis,reach*.34)),mul(side,bend*random.range(-1,1)));
     const c2=add(add(end,mul(axis,-reach*.30)),add(mul(side,bend*random.range(-1,1)),mul(depth,bend*random.range(-.7,.7))));
-    current([start,c1,c2,end],20+i%5,{samples:random.range(155,245),lanes:random.range(3,7),width:scale*random.range(.014,.052)});
+    current([start,c1,c2,end],20+i%5,{samples:random.int(155,245),lanes:random.int(3,6),width:scale*random.range(.014,.052)});
     // Forks peel from the parent current and travel on a different depth plane.
     if(i%2===0){
       const t=random.range(.38,.72), fork=bezier(start,c1,c2,end,t);
@@ -87,7 +87,7 @@ export function buildTendrils(scene, seed) {
       const [fs,fd]=frame(forkAxis);
       current([fork,add(fork,mul(forkAxis,forkReach*.28)),
         add(forkEnd,add(mul(fs,random.range(-1,1)*bend),mul(fd,bend*.35))),forkEnd],
-        25+i%4,{samples:random.range(72,126),lanes:random.range(2,5),width:scale*random.range(.009,.028)});
+        25+i%4,{samples:random.int(72,126),lanes:random.int(2,4),width:scale*random.range(.009,.028)});
     }
   }
 
@@ -98,7 +98,7 @@ export function buildTendrils(scene, seed) {
     const origin=add(center,mul(randDir(),scale*random.range(.12,.46)));
     const radius=scale*random.range(.24,.64), turns=random.range(.72,1.55);
     const phase=random.range(0,Math.PI*2), samples=180;
-    const lanes=random.range(3,6);
+    const lanes=random.int(3,5);
     for(let lane=0;lane<lanes;lane++){
       const laneRadius=radius*(.72+lane*.105);
       for(let j=0;j<samples;j++){
