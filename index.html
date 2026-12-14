@@ -12,7 +12,7 @@
   h1 { font-size: 1.15rem; margin: 0 0 .75rem }
   label, button { margin: .2rem }
   button, select { background: #182131; color: inherit; padding: .4rem .65rem; border: 1px solid #52627b; border-radius: .2rem; font: inherit }
-  canvas { display: block; width: min(92vw, 52vh, 540px); height: auto; margin: .65rem auto; touch-action: none; cursor: grab; outline: 1px solid #293346 }
+  canvas { display: block; width: min(92vw, 72vh, 720px); height: auto; margin: .65rem auto; touch-action: none; cursor: grab; outline: 1px solid #293346 }
   small { color: #adb8ce }
 </style>
 <header>
@@ -32,7 +32,7 @@
   <button id="play" type="button" aria-pressed="false">Play</button>
   <button id="proofs" type="button" hidden>Export proofs</button>
 </header>
-<canvas id="artwork" width="900" height="1600" aria-label="Orbitable three-dimensional point formation"></canvas>
+<canvas id="artwork" width="1200" height="1200" aria-label="Orbitable three-dimensional point formation"></canvas>
 <small id="status" role="status">Preparing seed 863</small>
 <script type="module" src="./beyond-the-pixel/spatial-flow-prototype/src/main.js"></script>
 </html>
