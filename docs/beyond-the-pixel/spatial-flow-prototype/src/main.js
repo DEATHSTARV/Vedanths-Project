@@ -80,7 +80,7 @@ async function start() {
   }
 
   function updateSeedControls() {
-    title.textContent = "Seed " + seed + " · Pixel organism";
+    title.textContent = "Seed " + seed + " · Spatial flow";
     seedInput.value = String(seed);
     element("saveSeed").disabled = collection.includes(seed) || collection.length >= 10;
     element("saveSeed").textContent = collection.includes(seed) ? "Saved" :

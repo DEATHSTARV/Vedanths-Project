@@ -1,5 +1,5 @@
 import { generateScene } from "../../spatial-particle-prototype/src/scene.js";
-import { createRenderer } from "./organism-renderer.js";
+import { createRenderer } from "../../spatial-particle-prototype/src/renderer.js";
 import { cameraFor, pitch } from "../../spatial-particle-prototype/src/camera.js";
 import { pointBuffer, schedule } from "./particles.js";
 import { buildTendrils } from "./tendrils.js";
