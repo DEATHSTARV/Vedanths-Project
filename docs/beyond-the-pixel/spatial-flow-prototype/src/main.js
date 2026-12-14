@@ -8,7 +8,6 @@ import { exportProofs } from "./proofs.js";
 import { buildTendrils } from "./tendrils.js";
 
 const element = id => document.getElementById(id);
-const COLLECTION_KEY = "beyond-the-pixel.collection.v1";
 const HISTORY_KEY = "beyond-the-pixel.seed-history.v1";
 const MAX_SEED = 999999999;
 const readJSON = (key, fallback) => {
@@ -34,44 +33,9 @@ async function start() {
   if (!Array.isArray(history) || !history.every(validSeed)) history = [863];
   let historyIndex = Math.max(0, history.lastIndexOf(seed));
   if (historyIndex === -1) { history = [seed]; historyIndex = 0; }
-  let collection = readJSON(COLLECTION_KEY, []);
-  if (!Array.isArray(collection)) collection = [];
 
   const review = element("proofs"), play = element("play");
-  const controls = [review, layer, view, play, element("prevSeed"), element("nextSeed"),
-    element("randomSeed"), element("goSeed"), element("saveSeed")];
-
-  function updateCollection() {
-    collection = collection.filter(validSeed).slice(0, 10);
-    writeJSON(COLLECTION_KEY, collection);
-    const list = element("collectionList");
-    list.replaceChildren();
-    element("collectionCount").textContent = collection.length + " / 10 saved";
-    if (!collection.length) {
-      const empty = document.createElement("p");
-      empty.className = "empty";
-      empty.textContent = "Your saved artworks will appear here.";
-      list.append(empty);
-      return;
-    }
-    collection.forEach((saved, index) => {
-      const row = document.createElement("div");
-      row.className = "saved-row";
-      const open = document.createElement("button");
-      open.type = "button";
-      open.className = "text-button";
-      open.textContent = String(index + 1).padStart(2, "0") + "  Seed " + saved;
-      open.onclick = () => loadSeed(saved, true);
-      const remove = document.createElement("button");
-      remove.type = "button";
-      remove.className = "remove-button";
-      remove.textContent = "×";
-      remove.setAttribute("aria-label", "Remove seed " + saved);
-      remove.onclick = () => { collection = collection.filter(value => value !== saved); updateCollection(); };
-      row.append(open, remove);
-      list.append(row);
-    });
-  }
+  const controls = [review, layer, view, play, element("prevSeed"), element("nextSeed"), element("randomSeed"), element("seedInput"), element("scatter"), element("rings"), element("palette"), element("downloadSeed")];
 
   function updateHistory() {
     writeJSON(HISTORY_KEY, history.slice(-100));
@@ -80,24 +44,11 @@ async function start() {
   }
 
   function updateSeedControls() {
-    title.textContent = "Seed " + seed + " · Spatial flow";
-    seedInput.value = String(seed);
-    element("saveSeed").disabled = collection.includes(seed) || collection.length >= 10;
-    element("saveSeed").textContent = collection.includes(seed) ? "Saved" :
-      collection.length >= 10 ? "Collection full" : "Save artwork";
-    updateHistory();
+    title.textContent = "UNBOUND"; seedInput.value = String(seed); element("seedLabel").textContent = "SEED " + seed; updateHistory();
   }
 
   function configureLayers(hasFlow) {
-    const options = [...layer.options];
-    options.forEach(option => {
-      if (option.value === "stage-2") {
-        option.disabled = false;
-        option.textContent = hasFlow ? "Stage 2" : "Structure";
-      } else if (option.value !== "structure") option.disabled = !hasFlow;
-    });
-    if (!hasFlow) layer.value = "stage-2";
-    else if (layer.value === "stage-2") layer.value = "combined";
+    layer.value = "combined";
   }
 
   function population(mode, time = 0) {
@@ -191,7 +142,6 @@ async function start() {
         exporting = false;
         for (const control of controls) control.disabled = false;
         updateSeedControls();
-        updateCollection();
       }
     });
   }
@@ -223,19 +173,17 @@ async function start() {
     while (history.includes(next));
     loadSeed(next);
   };
-  element("goSeed").onclick = () => loadSeed(seedInput.value);
-  seedInput.onkeydown = event => { if (event.key === "Enter") loadSeed(seedInput.value); };
-  element("saveSeed").onclick = () => {
-    if (collection.includes(seed)) return;
-    if (collection.length >= 10) {
-      status.textContent = "Your collection is full. Remove a seed before saving another.";
-      return;
-    }
-    collection.push(seed);
-    updateCollection();
-    updateSeedControls();
-    status.textContent = "Seed " + seed + " saved to your collection.";
-  };
+  seedInput.onchange = () => loadSeed(seedInput.value);
+  seedInput.onkeydown = event => { if(event.key==="Enter") loadSeed(seedInput.value); };
+  function applyEffects(){renderer.setEffects(+element("scatter").value/100,+element("rings").value/100,element("palette").value);draw();}
+  element("scatter").oninput=e=>{element("scatterValue").textContent=e.target.value+"%";applyEffects();};
+  element("rings").oninput=e=>{element("ringsValue").textContent=e.target.value+"%";applyEffects();};
+  element("palette").oninput=applyEffects;
+  element("downloadSeed").onclick=()=>{draw();canvas.toBlob(async blob=>{if(!blob)return;const bytes=new Uint8Array(await blob.arrayBuffer());for(let i=2;i<bytes.length-14;i++){if(bytes[i]===0x4a&&bytes[i+1]===0x46&&bytes[i+2]===0x49&&bytes[i+3]===0x46&&bytes[i+4]===0){bytes[i+7]=1;bytes[i+8]=1;bytes[i+9]=44;bytes[i+10]=1;bytes[i+11]=44;break;}}const url=URL.createObjectURL(new Blob([bytes],{type:"image/jpeg"}));const a=document.createElement("a");a.href=url;a.download="UNBOUND-seed-"+seed+"-300dpi.jpg";a.click();URL.revokeObjectURL(url);status.textContent="Downloaded seed "+seed+" · JPEG 300 DPI";},"image/jpeg",.98);};
+  const artworkView=element("artworkView"),sheetView=element("sheetView");
+  function showTab(sheet){artworkView.style.display=sheet?"none":"block";sheetView.classList.toggle("visible",sheet);element("pressTab").classList.toggle("active",!sheet);element("sheetTab").classList.toggle("active",sheet);element("pageLabel").textContent=sheet?"SHEET / SEED INDEX":"PRESS / CURRENT SEED";if(sheet)buildGallery();}
+  element("pressTab").onclick=()=>showTab(false);element("sheetTab").onclick=()=>showTab(true);element("aboutTab").onclick=()=>status.textContent="UNBOUND — a generative system of spatial pixel organisms.";
+  function buildGallery(){const gallery=element("gallery");gallery.replaceChildren();const seeds=[863,...Array.from({length:23},(_,i)=>137578154+i*7919)];seeds.forEach(value=>{const card=document.createElement("button");card.className="seedcard";const thumb=document.createElement("canvas");thumb.width=240;thumb.height=320;const label=document.createElement("span");label.textContent="SEED "+value;card.append(thumb,label);card.onclick=()=>{showTab(false);loadSeed(value);};gallery.append(card);try{const pts=generateScene(value,"interwoven").points,ctx=thumb.getContext("2d");ctx.fillStyle="#030407";ctx.fillRect(0,0,240,320);const step=Math.max(1,Math.floor(pts.length/10/14000));for(let i=0;i<pts.length;i+=10*step){ctx.fillStyle="rgba(135,177,225,.68)";ctx.fillRect(120+pts[i]*66,160-pts[i+1]*66,2,2);}}catch(err){}});}
 
   canvas.onpointerdown = event => {
     canvas.setPointerCapture(event.pointerId);
@@ -282,7 +230,7 @@ async function start() {
     }
   };
 
-  updateCollection();
+  renderer.setEffects(.18,.35,"#6fa8df");
   loadSeed(seed, false);
   if (query.has("export")) review.click();
 }
