@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyond the Pixel — Spatial Seed Studio</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+body{background:#080b12;color:#e1e9f9;font:14px/1.5 system-ui;margin:0;padding:22px}
+main{max-width:1080px;margin:auto}
+header{text-align:center}
+h1{font-size:clamp(20px,3vw,28px);margin:0 0 14px}
+.toolbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button,select,input{background:#182131;color:inherit;border:1px solid #52627b;border-radius:5px;padding:9px 12px;font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:hover:not(:disabled){background:#26354b}
+.seed-entry{display:flex;align-items:center;gap:6px}
+.seed-entry input{width:126px}
+label{color:#b9c6dc}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;align-items:start}
+.stage{text-align:center;min-width:0}
+canvas{display:block;width:min(100%,540px);height:auto;margin:0 auto 10px;touch-action:none;cursor:grab;outline:1px solid #293346;background:#030407}
+#status{color:#adb8ce;min-height:24px;display:block}
+.collection{border:1px solid #29364a;border-radius:8px;padding:14px;text-align:left}
+.collection h2{font-size:15px;margin:0 0 3px}
+#collectionCount,.empty{color:#9eabc2;font-size:12px}
+#collectionList{margin-top:12px}
+.saved-row{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #253044;padding:7px 0;gap:8px}
+.text-button{border:0;background:transparent;padding:3px 0;text-align:left;flex:1}
+.remove-button{padding:2px 8px;color:#c3cede}
+footer{max-width:760px;margin:22px auto 0;color:#8795ad;text-align:center;font-size:12px}
+@media(max-width:760px){body{padding:14px}.workspace{grid-template-columns:1fr}.collection{max-width:540px;width:100%;margin:auto}.toolbar{gap:6px}.toolbar label{display:flex;align-items:center;gap:5px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1 id="title">Seed 863 · Spatial flow</h1>
+<div class="toolbar">
+<button id="prevSeed" type="button" aria-label="Previous seed">←</button>
+<button id="nextSeed" type="button" aria-label="Next seed">→</button>
+<button id="randomSeed" type="button">Random seed</button>
+<div class="seed-entry"><label for="seedInput">Seed</label><input id="seedInput" type="number" min="1" max="999999999" step="1"><button id="goSeed" type="button">Go</button></div>
+<label>Points <select id="layer">
+<option value="combined">Combined</option><option value="stage-2">Stage 2</option>
+<option value="trajectories">Trajectories</option><option value="hero">Opening transit</option>
+<option value="families">Trajectory families</option>
+</select></label>
+<label>View <select id="view">
+<option value="front">Front</option><option value="side">Side</option>
+<option value="three-quarter" selected>Three-quarter</option><option value="rear">Rear</option>
+</select></label>
+<button id="play" type="button" aria-pressed="false">Play</button>
+<button id="saveSeed" type="button">Save artwork</button>
+<button id="proofs" type="button" hidden>Export proofs</button>
+</div>
+</header>
+<div class="workspace">
+<section class="stage">
+<canvas id="artwork" width="900" height="1600" aria-label="Orbitable three-dimensional point formation"></canvas>
+<small id="status" role="status">Preparing seed 863…</small>
+</section>
+<aside class="collection">
+<h2>Selected artworks</h2>
+<div id="collectionCount">0 / 10 saved</div>
+<div id="collectionList"><p class="empty">Your saved artworks will appear here.</p></div>
+</aside>
+</div>
+<footer>Seeds are deterministic. Your browsing history and saved collection are stored in this browser. Seed 863 retains the original fixed-path spatial-flow view; other seeds currently preview their generated spatial structures.</footer>
+</main>
+<script type="module" src="./beyond-the-pixel/spatial-flow-prototype/src/main.js"></script>
+</body>
+</html>

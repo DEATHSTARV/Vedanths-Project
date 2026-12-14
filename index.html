@@ -2,62 +2,64 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Press · Computationally Yours</title>
-<meta name="description" content="A generative press: set the parameters, choose a seed, and print.">
-<link rel="stylesheet" href="press/press.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111110'/%3E%3Crect x='3' y='3' width='14' height='26' fill='%23f7f4ea'/%3E%3Crect x='19' y='3' width='10' height='12' fill='%23db261f'/%3E%3Crect x='19' y='17' width='10' height='12' fill='%23f7f4ea'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spatial Flow Generator</title>
+<meta name="description" content="An interactive generative Spatial Flow artwork system.">
+<style>
+:root{color-scheme:dark;font:14px/1.45 system-ui,sans-serif;background:#080b12;color:#e1e9f9}
+*{box-sizing:border-box}body{margin:0;padding:20px 24px 28px}
+h1{font-size:30px;line-height:1.15;text-align:center;margin:0 0 16px;letter-spacing:-.035em}
+.toolbar{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 auto 14px;max-width:1500px}
+button,input,select{font:inherit;color:inherit;background:#182131;border:1px solid #42516a;border-radius:5px;padding:9px 11px;min-height:40px}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+label{display:flex;align-items:center;gap:6px;color:#cbd6e8}
+#seed{width:138px}#layer{min-width:160px}#view{min-width:155px}
+.layout{display:grid;grid-template-columns:minmax(320px, min(58vw,720px)) minmax(220px,280px);justify-content:center;align-items:start;gap:clamp(24px,5vw,72px)}
+.artwork{min-width:0}canvas{display:block;width:100%;height:auto;aspect-ratio:3/5;background:#000;border:1px solid #263044;touch-action:none;cursor:grab}
+#status{display:block;text-align:center;color:#aebbd0;margin-top:10px;min-height:22px}
+.collection{border:1px solid #293448;border-radius:9px;padding:14px;margin-top:4px}
+.collection h2{font-size:16px;margin:0 0 3px}.muted{color:#9eabc0;font-size:13px;margin:0 0 12px}
+#saved-list{display:grid;gap:7px}.saved-row{display:flex;align-items:center;gap:6px;border-top:1px solid #253044;padding-top:7px}
+.saved-row button:first-child{flex:1;text-align:left;background:transparent;border:0;padding:5px 0}
+.saved-row .remove{min-width:34px;padding:5px}
+@media(max-width:760px){body{padding:14px}.layout{grid-template-columns:1fr;gap:14px}.collection{max-width:none}.toolbar{justify-content:flex-start}h1{font-size:24px}}
+</style>
 </head>
 <body>
-<header class="top">
-  <div class="id"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><div><b id="identity">Loading…</b><span id="title"></span></div></div>
-  <nav class="tabs" role="tablist">
-    <button role="tab" data-tab="press" aria-selected="true">Press</button>
-    <button role="tab" data-tab="sheet" aria-selected="false">Sheet</button>
-    <button role="tab" data-tab="about" aria-selected="false">About</button>
-  </nav>
-</header>
-
-<main>
-  <section id="tab-press" class="tab press">
-    <aside class="controls">
-      <div class="seedbox">
-        <label for="seed">Seed</label>
-        <div class="seedrow">
-          <button type="button" id="seed-prev" aria-label="Previous seed">←</button>
-          <input id="seed" type="text" inputmode="numeric" spellcheck="false">
-          <button type="button" id="seed-next" aria-label="Next seed">→</button>
-          <button type="button" id="seed-rand" aria-label="Random seed" title="Random seed">⚄</button>
-        </div>
-      </div>
-      <div id="params"></div>
-      <button type="button" class="ghost" id="reset">Reset to defaults</button>
-    </aside>
-    <div class="stage-wrap">
-      <div class="stage" id="stage" aria-live="polite"></div>
-      <div class="bar">
-        <span class="status" id="status"></span>
-        <span class="actions">
-          <button type="button" class="primary" id="dl-svg">Download SVG</button>
-          <span class="png"><button type="button" id="dl-png">Download PNG</button><select id="ppi" aria-label="PNG resolution"><option value="72">screen</option><option value="150">150 PPI</option><option value="300" selected>300 PPI</option></select></span>
-          <button type="button" id="copy-link">Copy link</button>
-        </span>
-      </div>
-    </div>
+<h1 id="title">Seed 863 · Spatial flow</h1>
+<div class="toolbar">
+  <button id="prev" type="button" aria-label="Previous seed">←</button>
+  <button id="next" type="button" aria-label="Next seed">→</button>
+  <button id="random" type="button">Random seed</button>
+  <label>Seed <input id="seed" type="number" value="863" min="0" max="4294967295" step="1"></label>
+  <button id="go" type="button">Go</button>
+  <label>Points <select id="layer">
+    <option value="combined" selected>Combined</option>
+    <option value="stage-2">Structure</option>
+    <option value="pixel-organism">Pixel organism</option>
+    <option value="trajectories">Trajectories</option>
+    <option value="hero">Opening transit</option>
+    <option value="families">Trajectory families</option>
+  </select></label>
+  <label>View <select id="view">
+    <option value="front">Front</option><option value="side">Side</option>
+    <option value="three-quarter" selected>Three-quarter</option><option value="rear">Rear</option>
+  </select></label>
+  <button id="play" type="button" aria-pressed="false">Play</button>
+  <button id="save" type="button">Save artwork</button>
+  <button id="proofs" type="button" hidden>Export proofs</button>
+</div>
+<div class="layout">
+  <section class="artwork">
+    <canvas id="artwork" width="900" height="1500" aria-label="Orbitable three-dimensional spatial-flow artwork"></canvas>
+    <small id="status" role="status">Preparing seed 863</small>
   </section>
-
-  <section id="tab-sheet" class="tab sheet" hidden>
-    <div class="sheet-head"><p>Twenty seeds with the current parameters. Choose one to open it in the press.</p><span><button type="button" id="sheet-prev">← Previous 20</button><button type="button" id="sheet-next">Next 20 →</button></span></div>
-    <div class="grid" id="grid"></div>
-  </section>
-
-  <section id="tab-about" class="tab about" hidden>
-    <article id="about"></article>
-  </section>
-</main>
-
-<footer class="foot"><span>A generative press · Computationally Yours · Srishti Manipal Institute · Interim 2026</span><a id="repo-link" href="#">Repository</a></footer>
-
-<script type="module" src="press/press.js"></script>
+  <aside class="collection">
+    <h2>Selected artworks</h2>
+    <p class="muted" id="saved-count">0 / 10 saved</p>
+    <div id="saved-list"></div>
+  </aside>
+</div>
+<script type="module" src="./beyond-the-pixel/spatial-flow-prototype/src/main.js"></script>
 </body>
 </html>

@@ -1,0 +1,283 @@
+{
+  "settings": {
+    "seed": null,
+    "particles": 24000,
+    "resolution": 320,
+    "ticks": 126
+  },
+  "png": [
+    1440,
+    2400
+  ],
+  "preview": [
+    720,
+    1200
+  ],
+  "classes": [
+    "<3.7",
+    "3.7 to <7.1",
+    "≥7.1"
+  ],
+  "coverage": "Sum of square area times instance opacity before blending, in design pixels.",
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+  "samples": [
+    {
+      "seed": 216,
+      "phase1": {
+        "fieldMs": 8.5,
+        "birthMs": 22,
+        "updateMs": 1490.9999998807907,
+        "renderMs": 2.5,
+        "marks": 106465,
+        "hierarchy": [
+          97362,
+          7560,
+          1543
+        ],
+        "coverage": [
+          105659.19935464984,
+          58710.42684082938,
+          71936.94016218005
+        ],
+        "exportMs": 64.59999990463257,
+        "sha256": "27e71480ca3bd1fef1e5ab1e5bc47b3358a8f9b7d296880659bf445912d15fc4"
+      },
+      "phase2": {
+        "fieldMs": 6.399999976158142,
+        "birthMs": 14.5,
+        "updateMs": 1550.0999999046326,
+        "renderMs": 8,
+        "marks": 73714,
+        "hierarchy": [
+          57946,
+          15496,
+          272
+        ],
+        "coverage": [
+          66777.21607140356,
+          138052.45730406846,
+          13674.907662580861
+        ],
+        "exportMs": 58.39999997615814,
+        "sha256": "f523b093781cffacad889d1e8a6f51c697fd4cb56e4196f7761a832c150f60af"
+      },
+      "baselineMatches": true,
+      "phase2Matches": true
+    },
+    {
+      "seed": 337,
+      "phase1": {
+        "fieldMs": 3.6999999284744263,
+        "birthMs": 18.700000047683716,
+        "updateMs": 1467.6000000238419,
+        "renderMs": 2.200000047683716,
+        "marks": 110252,
+        "hierarchy": [
+          101239,
+          7421,
+          1592
+        ],
+        "coverage": [
+          109500.78986753289,
+          58525.47051413105,
+          72261.80880886648
+        ],
+        "exportMs": 67.89999997615814,
+        "sha256": "a54a4f325b20c4ee5bf6002f77f47b79759980dc5b955ceab601cba46c5fbba3"
+      },
+      "phase2": {
+        "fieldMs": 4.300000071525574,
+        "birthMs": 12.699999928474426,
+        "updateMs": 1534.6000001430511,
+        "renderMs": 7.299999952316284,
+        "marks": 78021,
+        "hierarchy": [
+          57705,
+          19906,
+          410
+        ],
+        "coverage": [
+          67464.77275625552,
+          198047.7070592914,
+          20088.205189411106
+        ],
+        "exportMs": 59.10000002384186,
+        "sha256": "7e645507b36dee4584f132d08acd1ae41e1ccac4bee15c2bd6854f043284a931"
+      },
+      "baselineMatches": true,
+      "phase2Matches": true
+    },
+    {
+      "seed": 482,
+      "phase1": {
+        "fieldMs": 3.899999976158142,
+        "birthMs": 15.199999928474426,
+        "updateMs": 1492.799999833107,
+        "renderMs": 3.200000047683716,
+        "marks": 101894,
+        "hierarchy": [
+          92964,
+          7323,
+          1607
+        ],
+        "coverage": [
+          100873.93468260443,
+          57763.60232715352,
+          76249.07090454065
+        ],
+        "exportMs": 62.89999997615814,
+        "sha256": "0ad73010157f527ebcda483a6ccf9c8f05e2c0d802ae5285ba16decd577b40f2"
+      },
+      "phase2": {
+        "fieldMs": 4.299999952316284,
+        "birthMs": 12.600000023841858,
+        "updateMs": 1499.8999997377396,
+        "renderMs": 5.899999976158142,
+        "marks": 71865,
+        "hierarchy": [
+          55578,
+          16070,
+          217
+        ],
+        "coverage": [
+          64814.18003793046,
+          132603.35847764375,
+          10632.093545044027
+        ],
+        "exportMs": 63.60000002384186,
+        "sha256": "92f06666f0de462743c8b7e2106bdac63c81622d8376ba64a2a767d256f48af8"
+      },
+      "baselineMatches": true,
+      "phase2Matches": true
+    },
+    {
+      "seed": 597,
+      "phase1": {
+        "fieldMs": 6.899999976158142,
+        "birthMs": 14.299999952316284,
+        "updateMs": 1503.0000001192093,
+        "renderMs": 1.8000000715255737,
+        "marks": 112263,
+        "hierarchy": [
+          102802,
+          7844,
+          1617
+        ],
+        "coverage": [
+          109224.20666998567,
+          61016.82188666248,
+          74731.35867282553
+        ],
+        "exportMs": 65.39999997615814,
+        "sha256": "25b9de6e98f20b192a180c023bfc61c2443754c309e60daeba98f738f40eea7c"
+      },
+      "phase2": {
+        "fieldMs": 6.599999904632568,
+        "birthMs": 12.300000071525574,
+        "updateMs": 1533.299999833107,
+        "renderMs": 6.400000095367432,
+        "marks": 79834,
+        "hierarchy": [
+          62237,
+          17330,
+          267
+        ],
+        "coverage": [
+          70549.11668386565,
+          151625.38930099798,
+          13123.165073511267
+        ],
+        "exportMs": 59.700000047683716,
+        "sha256": "2862d6cb916fc35678a403e7f98c52d49b56061a4c508942a18f679ffd86146e"
+      },
+      "baselineMatches": true,
+      "phase2Matches": true
+    },
+    {
+      "seed": 718,
+      "phase1": {
+        "fieldMs": 5.899999976158142,
+        "birthMs": 14.200000047683716,
+        "updateMs": 1536.4000000953674,
+        "renderMs": 3.0999999046325684,
+        "marks": 115256,
+        "hierarchy": [
+          105717,
+          7993,
+          1546
+        ],
+        "coverage": [
+          112857.19911293717,
+          61389.329385444245,
+          71301.59401552369
+        ],
+        "exportMs": 62,
+        "sha256": "ea3002025388211a433500e9e55553da4b4b6957599f454d4ca201486b143797"
+      },
+      "phase2": {
+        "fieldMs": 4.399999976158142,
+        "birthMs": 12.800000071525574,
+        "updateMs": 1543.4999997615814,
+        "renderMs": 6.599999904632568,
+        "marks": 81686,
+        "hierarchy": [
+          58679,
+          22659,
+          348
+        ],
+        "coverage": [
+          65165.38625758843,
+          225926.1315958229,
+          17050.028071213317
+        ],
+        "exportMs": 65.69999992847443,
+        "sha256": "9546cb230bd0bb9b0255858a25b9bf82c057bc57fdb61e7202280d56c8d4d680"
+      },
+      "baselineMatches": true,
+      "phase2Matches": true
+    },
+    {
+      "seed": 863,
+      "phase1": {
+        "fieldMs": 4.699999928474426,
+        "birthMs": 13.400000095367432,
+        "updateMs": 1451.799999833107,
+        "renderMs": 1.8000000715255737,
+        "marks": 94854,
+        "hierarchy": [
+          86443,
+          6886,
+          1525
+        ],
+        "coverage": [
+          97405.67355518612,
+          56373.056181309745,
+          72266.38452070992
+        ],
+        "exportMs": 56.39999997615814,
+        "sha256": "aa0826cb7f443b54cac202e29e6aede9914116d0365f323252dac34d64d3342a"
+      },
+      "phase2": {
+        "fieldMs": 3.8000000715255737,
+        "birthMs": 12.599999904632568,
+        "updateMs": 1504.8000003099442,
+        "renderMs": 5.299999952316284,
+        "marks": 64752,
+        "hierarchy": [
+          52787,
+          11831,
+          134
+        ],
+        "coverage": [
+          64768.52583952504,
+          85725.23268539799,
+          6434.100154420066
+        ],
+        "exportMs": 54.5,
+        "sha256": "349d1186bd9b299a12f0b37eaee9b1649f57c3de6236c4a5e45406de567c5676"
+      },
+      "baselineMatches": true,
+      "phase2Matches": true
+    }
+  ]
+}

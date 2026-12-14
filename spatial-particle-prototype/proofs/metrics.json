@@ -1,0 +1,144 @@
+{
+  "preview": [
+    720,
+    1200
+  ],
+  "png": [
+    1440,
+    2400
+  ],
+  "metrics": [
+    {
+      "seed": 216,
+      "layout": "Suspended",
+      "primary": 3,
+      "surfaces": 14,
+      "triangles": 13012,
+      "points": 62000,
+      "contacts": {
+        "crossing": 1151,
+        "tangent": 0,
+        "overlap": 0,
+        "close": 131,
+        "major": 142
+      },
+      "pointsSHA256": "0a48e8b1cecb593281f8234c90158fb621faf85d0f281fc4cd472e02dd6616a7",
+      "geometrySHA256": "d618205797ff8065d51684efe6115ef9eaf9b63cb6633753885517b049608bac",
+      "pngSHA256": "ef43100ab21b4bb105b703298f47f58fb494e781a127699ae259036b709b4b6f",
+      "exactRepeat": true,
+      "orbitRepeat": true,
+      "exactPoints": true,
+      "exactMesh": true
+    },
+    {
+      "seed": 337,
+      "layout": "Stacked",
+      "primary": 5,
+      "surfaces": 23,
+      "triangles": 21420,
+      "points": 62000,
+      "contacts": {
+        "crossing": 2221,
+        "tangent": 0,
+        "overlap": 0,
+        "close": 339,
+        "major": 474
+      },
+      "pointsSHA256": "34c5c02334d8b4694fe18445a931369360530229ccff5d22b9cbf997b0c8bfa7",
+      "geometrySHA256": "00db512bb991d7f7ce6fcb2fca3d00ccedafe32f1adfd9c5395ea7c9506537d3",
+      "pngSHA256": "c3f743c32bd982fb6b6945da56af3cae356519ed962db7c4a2af73c651d02300",
+      "exactRepeat": true,
+      "orbitRepeat": true,
+      "exactPoints": true,
+      "exactMesh": true
+    },
+    {
+      "seed": 482,
+      "layout": "Stacked",
+      "primary": 3,
+      "surfaces": 14,
+      "triangles": 12825,
+      "points": 62000,
+      "contacts": {
+        "crossing": 724,
+        "tangent": 0,
+        "overlap": 0,
+        "close": 28,
+        "major": 158
+      },
+      "pointsSHA256": "156138c76083ee2baf5f8fefc7ad15679366fd1f13f57366fce95eae561b4881",
+      "geometrySHA256": "696d0254735bf398062b509f4da8cca5808ffea5c8c65478facd5b4cc5c59d48",
+      "pngSHA256": "ec2cb9a7b0c0f64c9a6ffa0d213055046e46d960a14b0d4f0524ca82ca144630",
+      "exactRepeat": true,
+      "orbitRepeat": true,
+      "exactPoints": true,
+      "exactMesh": true
+    },
+    {
+      "seed": 597,
+      "layout": "Interleaved",
+      "primary": 2,
+      "surfaces": 12,
+      "triangles": 7340,
+      "points": 62000,
+      "contacts": {
+        "crossing": 696,
+        "tangent": 0,
+        "overlap": 0,
+        "close": 164,
+        "major": 338
+      },
+      "pointsSHA256": "15a5766d8b1dcafb3128307f17f31d14c27a09f1d42a4d9d95a5436074d6d13d",
+      "geometrySHA256": "95e979040a46c518b78aa1f691fff9d756c37ff8c645e1417d61b794ad59c036",
+      "pngSHA256": "45790c957e5e6ebfd4b3d51a2e3394d3863e0b871f327d530c224d8841854fcd",
+      "exactRepeat": true,
+      "orbitRepeat": true,
+      "exactPoints": true,
+      "exactMesh": true
+    },
+    {
+      "seed": 718,
+      "layout": "Offset",
+      "primary": 3,
+      "surfaces": 14,
+      "triangles": 11684,
+      "points": 62000,
+      "contacts": {
+        "crossing": 840,
+        "tangent": 0,
+        "overlap": 0,
+        "close": 119,
+        "major": 164
+      },
+      "pointsSHA256": "e9f265ea942a881532b2e79221798560ebbf49d8785f432ad8200b1bcdd02c22",
+      "geometrySHA256": "7d7d0db0a80ed8bbda91913038a495f824c45cc9b8203ca5fd1e54c2628d2a3d",
+      "pngSHA256": "b4793678a13fa339e03f5009d7858bd0a44c4376e827ad191a3604e811a8587e",
+      "exactRepeat": true,
+      "orbitRepeat": true,
+      "exactPoints": true,
+      "exactMesh": true
+    },
+    {
+      "seed": 863,
+      "layout": "Offset",
+      "primary": 4,
+      "surfaces": 17,
+      "triangles": 15388,
+      "points": 62000,
+      "contacts": {
+        "crossing": 1931,
+        "tangent": 0,
+        "overlap": 0,
+        "close": 582,
+        "major": 311
+      },
+      "pointsSHA256": "ec3b46f87a6fda5a6e2d3b0731a441990b3d55bb40d5881c8f4180bad8cce393",
+      "geometrySHA256": "8c047014f5d96c9996f8998e7af6f68e3a6165ca51dd39e77f1264c2687564ae",
+      "pngSHA256": "9948d2f688c8ac6a03155a37d4dd67aa162fcd4e99f6954565ab5c0f66bb7f89",
+      "exactRepeat": true,
+      "orbitRepeat": true,
+      "exactPoints": true,
+      "exactMesh": true
+    }
+  ]
+}
