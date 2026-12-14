@@ -1,6 +1,7 @@
 import { bindTarget, program } from "../../pixel-prototype/gl.js";
 
-// Monochrome organism renderer: the existing XYZ geometry and trajectories remain unchanged.
+// High-contrast monochrome particle renderer. The spatial-flow coordinates,
+// mesh, seeds and camera model are unchanged.
 const vertex = `#version 300 es
 precision highp float;
 layout(location=0) in vec3 position;
@@ -12,7 +13,6 @@ uniform int view;
 out vec3 ink;
 out float opacity;
 out float softness;
-float hash(float n){ return fract(sin(n*127.1+311.7)*43758.5453123); }
 void main(){
   vec3 q=position-eye;
   float z=-dot(q,direction);
@@ -23,17 +23,16 @@ void main(){
   float depth=clamp((z-.35)/8.0,0.0,1.0);
   float facing=.72+.28*abs(dot(normal,normalize(vec3(-.49,.68,.50))));
   float signal=clamp(material.y*facing,0.0,1.0);
-  float white=mix(.38,1.0,smoothstep(.08,.94,signal));
-  float accent=step(.9986,hash(float(gl_VertexID)+material.w*19.17));
-  vec3 silver=vec3(white*(.82-.18*depth));
-  vec3 mint=vec3(.35,.92,.57)*(.62+.38*signal);
-  ink=mix(silver,mint,accent);
+  vec3 iceBlue=vec3(.48,.66,.94);
+  vec3 coldWhite=vec3(.96,.98,1.0);
+  ink=mix(iceBlue,coldWhite,smoothstep(.24,.78,signal));
   float forward=clamp(1.12+(distance-z)*.16,.62,1.28);
-  opacity=material.z*(.58+.52*signal)*forward*(1.0-.34*depth);
-  softness=smoothstep(.08,.94,depth);
-  gl_PointSize=clamp(material.x*height/1000.0*scale*(1.0+.82*depth),.62,11.5);
-  if(view==1){ ink=vec3(.54+.42*signal); opacity=.72; gl_PointSize=max(gl_PointSize,1.15*height/1000.0); }
-  if(view==2){ ink=vec3(.48+.48*clamp((distance-z)*.25,0.0,1.0)); opacity=.82; }
+  opacity=material.z*(.76+.52*signal)*forward*(1.0-.24*depth);
+  softness=smoothstep(.10,.92,depth);
+  // Increase the visible footprint without turning the points into solid ribbons.
+  gl_PointSize=clamp((.78+material.x*1.34)*height/1000.0*scale*(1.0+.48*depth),.82,12.0);
+  if(view==1){ ink=mix(vec3(.40,.55,.78),vec3(.98,.99,1.),signal); opacity=.86; gl_PointSize=max(gl_PointSize,1.25*height/1000.0); }
+  if(view==2){ ink=mix(vec3(.24,.39,.72),vec3(.96,.98,1.),clamp((distance-z)*.28+.4,0.,1.)); opacity=.90; }
   if(isolation>=0.0 && isolation!=material.w) gl_Position=vec4(2.,2.,2.,1.);
 }`;
 const fragment = `#version 300 es
@@ -45,10 +44,10 @@ out vec4 color;
 void main(){
   vec2 p=gl_PointCoord-.5;
   float r=length(p)*2.0;
-  float core=1.0-smoothstep(.30,.88,r);
-  float haze=exp(-r*r*4.2)*(.04+.24*softness);
-  float alpha=opacity*(core+haze);
-  if(alpha<.009) discard;
+  float core=1.0-smoothstep(.34,.88,r);
+  float halo=exp(-r*r*4.0)*(.055+.22*softness);
+  float alpha=opacity*(core+halo);
+  if(alpha<.012) discard;
   color=vec4(ink*alpha,alpha);
 }`;
 export function createRenderer(gl){
