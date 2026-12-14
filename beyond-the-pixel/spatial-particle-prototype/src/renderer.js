@@ -11,8 +11,16 @@ uniform float focal, height, distance, isolation;
 uniform int view;
 out vec3 ink;
 out float opacity;
-vec3 colors(float id){
-  return .42+.54*cos(6.283*(id*.174+vec3(.02,.31,.62)));
+out float defocus;
+out float pointShape;
+vec3 palette(float strength, float family){
+  vec3 shadow = vec3(.20,.32,.50);
+  vec3 mid = vec3(.48,.65,.84);
+  vec3 highlight = vec3(.94,.98,1.0);
+  vec3 base = mix(shadow, mid, smoothstep(.08,.55,strength));
+  base = mix(base, highlight, smoothstep(.48,.98,strength));
+  float accent = step(.965, fract(sin(family*127.1)*43758.5453));
+  return mix(base, vec3(.36,.96,.68), accent*.72);
 }
 void main(){
   vec3 q=position-eye;
@@ -20,23 +28,27 @@ void main(){
   float near=.12, far=70.;
   gl_Position=vec4(dot(q,side)*focal/${aspect.toFixed(2)}, dot(q,up)*focal,
     (far+near)/(far-near)*z-2.*far*near/(far-near),z);
+
   float scale=clamp(distance/max(.14,z),.44,2.4);
-  float forward=clamp(1.10+(distance-z)*.20,.63,1.31);
-  float light=.52+.48*abs(dot(normal,normalize(vec3(-.49,.68,.50))));
+  float depthDelta=abs(z-distance*.91);
+  defocus=smoothstep(.85,4.2,depthDelta);
+  float light=.56+.44*abs(dot(normal,normalize(vec3(-.49,.68,.50))));
+  float forward=clamp(1.12+(distance-z)*.22,.58,1.38);
   float strength=clamp(material.y*light*forward,0.,1.);
-  float cool=smoothstep(.22,.90,strength);
-  ink=mix(vec3(.16,.29,.49),vec3(.86,.94,1.),cool);
-  opacity=material.z*(.50+strength*.63)*clamp(forward,.45,1.16);
-  gl_PointSize=clamp(material.x*height/1000.*scale,1.05,15.);
+  ink=palette(strength,material.w);
+  opacity=clamp(material.z*(.68+strength*.70)*clamp(forward,.52,1.22),0.,1.);
+  pointShape=1.-defocus;
+  gl_PointSize=clamp(material.x*height/1000.*scale*(1.+defocus*.72),1.05,19.);
+
   if(view==1){
     float family=fract(material.w*.173);
-    ink=mix(vec3(.20,.36,.59),vec3(.72,.86,1.),smoothstep(.12,.88,family));
-    opacity=.72;
+    ink=mix(vec3(.30,.48,.69),vec3(.88,.96,1.),smoothstep(.12,.88,family));
+    opacity=.82;
     gl_PointSize=max(gl_PointSize,1.5*height/1000.);
   }
   if(view==2){
-    ink=mix(vec3(.12,.27,.52),vec3(.82,.93,1.),clamp(.50+(distance-z)*.28,0.,1.));
-    opacity=.86;
+    ink=mix(vec3(.18,.34,.57),vec3(.90,.97,1.),clamp(.52+(distance-z)*.30,0.,1.));
+    opacity=.90;
   }
   if(isolation>=0. && isolation!=material.w) gl_Position=vec4(2.,2.,2.,1.);
 }`;
@@ -45,15 +57,22 @@ const fragment = `#version 300 es
 precision highp float;
 in vec3 ink;
 in float opacity;
+in float defocus;
+in float pointShape;
 out vec4 color;
 void main(){
-  // Pixel-first marks: crisp square fragments with a restrained luminous fringe.
-  vec2 pixel=abs(gl_PointCoord-.5)*2.;
-  float edge=max(pixel.x,pixel.y);
-  if(edge>.94) discard;
-  float core=1.-smoothstep(.82,.94,edge);
-  float fringe=(1.-smoothstep(.72,1.0,edge))*.10;
-  float alpha=opacity*(core+fringe);
+  vec2 p=abs(gl_PointCoord-.5)*2.;
+  float radius=length(p);
+  float squareEdge=max(p.x,p.y);
+
+  // In-focus fragments retain a crisp pixel centre; defocused fragments
+  // turn into soft photographic bokeh rather than hard square points.
+  float squareCore=1.-smoothstep(.78,.97,squareEdge);
+  float roundCore=1.-smoothstep(.56,.96,radius);
+  float core=mix(roundCore,squareCore,pointShape);
+  float halo=exp(-radius*radius*4.6)*(.12+.30*defocus);
+  float alpha=clamp(opacity*(core*1.18+halo),0.,.98);
+  if(alpha<.012) discard;
   color=vec4(ink*alpha,alpha);
 }`;
 
@@ -91,6 +110,7 @@ export function createRenderer(gl) {
       gl.clearColor(...background);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.enable(gl.DEPTH_TEST);
+      gl.depthMask(false);
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.useProgram(shader);
@@ -104,6 +124,7 @@ export function createRenderer(gl) {
       gl.drawArrays(gl.POINTS, 0, count);
       gl.bindVertexArray(null);
       gl.disable(gl.BLEND);
+      gl.depthMask(true);
       gl.disable(gl.DEPTH_TEST);
       if (destination) gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, null);
     }
