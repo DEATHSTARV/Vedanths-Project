@@ -47,12 +47,13 @@ in vec3 ink;
 in float opacity;
 out vec4 color;
 void main(){
+  // Pixel-first marks: crisp square fragments with a restrained luminous fringe.
   vec2 pixel=abs(gl_PointCoord-.5)*2.;
   float edge=max(pixel.x,pixel.y);
-  if(edge>.96) discard;
-  float core=1.-smoothstep(.72,.96,edge);
-  float halo=(1.-smoothstep(.70,1.0,length(pixel)))*.16;
-  float alpha=opacity*(core+halo)*(1.-.08*step(.82,edge));
+  if(edge>.94) discard;
+  float core=1.-smoothstep(.82,.94,edge);
+  float fringe=(1.-smoothstep(.72,1.0,edge))*.10;
+  float alpha=opacity*(core+fringe);
   color=vec4(ink*alpha,alpha);
 }`;
 
