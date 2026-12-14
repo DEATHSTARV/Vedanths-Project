@@ -2,6 +2,7 @@ import { generateScene } from "../../spatial-particle-prototype/src/scene.js";
 import { createRenderer } from "../../spatial-particle-prototype/src/renderer.js";
 import { cameraFor, pitch } from "../../spatial-particle-prototype/src/camera.js";
 import { pointBuffer, schedule } from "./particles.js";
+import { buildTendrils } from "./tendrils.js";
 import { buildFlow } from "./trajectories.js";
 import { reframe, reviewCamera, stillDistance } from "./review.js";
 import { exportProofs } from "./proofs.js";
@@ -14,7 +15,7 @@ async function start() {
   const gl = canvas.getContext("webgl2", { antialias: true });
   if (!gl) throw new Error("WebGL2 is required for this preview.");
   const scene = generateScene(863, "interwoven"), flow = buildFlow(scene);
-  const agents = schedule(flow.paths, 863), renderer = createRenderer(gl);
+  const agents = schedule(flow.paths, 863), tendrils = buildTendrils(scene, 863), renderer = createRenderer(gl);
   const density = element("density");
   const controls = [element("proofs"),layer,view,element("play"),density];
   let stage;
@@ -32,7 +33,7 @@ async function start() {
     layer.replaceChildren(...[["developed-combined","Stage 2 + Stage 3.1"],["stage-2","Stage 2"],
       ["trajectories","Original Stage 3"],["developed","Stage 3.1"]].map(([value,label])=>new Option(label,value)));
   }
-  const combined = new Float32Array(scene.points.length + (stage ? 8000 : agents.length) * 10);
+  const combined = new Float32Array(scene.points.length + (stage ? 8000 : agents.length + tendrils.length / 10) * 10);
   combined.set(scene.points);
   const review = element("proofs"), play = element("play"), status = element("status");
   let camera = reviewCamera(scene, view.value), drag;
@@ -40,11 +41,18 @@ async function start() {
 
   function population(mode, time = 0) {
     if (mode === "stage-2") return scene.points;
+    if (mode === "pixel-organism") {
+      const dots = pointBuffer(agents, time);
+      combined.set(dots, scene.points.length);
+      combined.set(tendrils, scene.points.length + dots.length);
+      return combined.subarray(0, scene.points.length + dots.length + tendrils.length);
+    }
     const dots = mode.startsWith("developed") ? stage.streamPoints(stage.samples.get(Number(density.value)),time) :
       pointBuffer(agents, time, { hero: mode === "hero" });
     if (mode !== "combined" && mode !== "developed-combined") return dots;
     combined.set(dots, scene.points.length);
-    return combined.subarray(0,scene.points.length+dots.length);
+    if (mode === "combined") combined.set(tendrils, scene.points.length + dots.length);
+    return combined.subarray(0,scene.points.length+dots.length+(mode === "combined" ? tendrils.length : 0));
   }
   function draw(upload = true) {
     if (upload) renderer.upload(population(layer.value, seconds));
