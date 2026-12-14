@@ -8,6 +8,7 @@ layout(location=1) in vec3 normal;
 layout(location=2) in vec4 material;
 uniform vec3 eye, side, up, direction;
 uniform float focal, height, distance, isolation;
+out float focusBlur;
 uniform int view;
 out vec3 ink;
 out float opacity;
@@ -20,13 +21,16 @@ void main(){
   float near=.12, far=70.;
   gl_Position=vec4(dot(q,side)*focal/${aspect.toFixed(2)}, dot(q,up)*focal,
     (far+near)/(far-near)*z-2.*far*near/(far-near),z);
-  float scale=clamp(distance/max(.14,z),.44,2.4);
+  float scale=clamp(distance/max(.14,z),.48,2.9);
+  float depth01=clamp(z/max(distance*1.55,.1),0.,1.);
+  float depthLight=mix(1.10,.52,depth01);
   float forward=clamp(1.10+(distance-z)*.20,.63,1.31);
   float light=.52+.48*abs(dot(normal,normalize(vec3(-.49,.68,.50))));
-  float strength=clamp(material.y*light*forward,0.,1.);
+  float strength=clamp(material.y*light*forward*depthLight,0.,1.);
+  focusBlur=clamp(abs(z-distance*.96)/(distance*.52),0.,1.);
   float cool=smoothstep(.22,.90,strength);
   ink=mix(vec3(.16,.29,.49),vec3(.86,.94,1.),cool);
-  opacity=material.z*(.50+strength*.63)*clamp(forward,.45,1.16);
+  opacity=material.z*(.54+strength*.68)*mix(1.04,.40,depth01);
   gl_PointSize=clamp(material.x*height/1000.*scale,1.05,15.);
   if(view==1){
     float family=fract(material.w*.173);
@@ -45,6 +49,7 @@ const fragment = `#version 300 es
 precision highp float;
 in vec3 ink;
 in float opacity;
+in float focusBlur;
 out vec4 color;
 void main(){
   // Pixel-first marks: crisp square fragments with a restrained luminous fringe.
@@ -91,6 +96,7 @@ export function createRenderer(gl) {
       gl.clearColor(...background);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.enable(gl.DEPTH_TEST);
+      gl.depthMask(false);
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.useProgram(shader);
@@ -103,6 +109,7 @@ export function createRenderer(gl) {
       gl.bindVertexArray(attributes);
       gl.drawArrays(gl.POINTS, 0, count);
       gl.bindVertexArray(null);
+      gl.depthMask(true);
       gl.disable(gl.BLEND);
       gl.disable(gl.DEPTH_TEST);
       if (destination) gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, null);
