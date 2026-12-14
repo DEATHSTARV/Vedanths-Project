@@ -1,6 +1,6 @@
 import { add, sub, mul, dot, cross, unit, clamp, length } from "./math.js";
 
-export const aspect = 3 / 5;
+export const aspect = 1;
 const lens = 1 / Math.tan(Math.PI / 9);
 
 export function cameraFor(scene, azimuth, elevation, mode = "whole") {
@@ -13,10 +13,10 @@ export function cameraFor(scene, azimuth, elevation, mode = "whole") {
   const need = scene.framing.map(point => {
     const delta = sub(point, target);
     const projected = Math.max(Math.abs(dot(delta, side)) / aspect, Math.abs(dot(delta, up)));
-    return dot(delta, direction) + projected * lens / .90;
+    return dot(delta, direction) + projected * lens / .96;
   }).sort((a, b) => a - b);
-  const fit = need[Math.floor(need.length * .994)] ?? 5;
-  const distance = mode === "detail" ? Math.max(2.15, half * .95) : Math.max(fit, half * 1.55);
+  const fit = need[Math.floor(need.length * .985)] ?? 5;
+  const distance = mode === "detail" ? Math.max(2.15, half * .95) : Math.max(fit, half * 1.28);
   const eye = add(target, mul(direction, distance));
   return { eye, side, up, direction, distance, lens, target };
 }
