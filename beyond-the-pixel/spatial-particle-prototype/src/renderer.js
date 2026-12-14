@@ -25,17 +25,18 @@ void main(){
   float light=.52+.48*abs(dot(normal,normalize(vec3(-.49,.68,.50))));
   float strength=clamp(material.y*light*forward,0.,1.);
   float cool=smoothstep(.22,.90,strength);
-  ink=mix(vec3(.38,.51,.72),vec3(.94,.97,1.),cool);
+  ink=mix(vec3(.16,.29,.49),vec3(.86,.94,1.),cool);
   opacity=material.z*(.50+strength*.63)*clamp(forward,.45,1.16);
-  gl_PointSize=clamp(material.x*height/1000.*scale,.90,13.);
+  gl_PointSize=clamp(material.x*height/1000.*scale,1.05,15.);
   if(view==1){
-    ink=colors(material.w)*.82+.18;
-    opacity=.62;
-    gl_PointSize=max(gl_PointSize,1.35*height/1000.);
+    float family=fract(material.w*.173);
+    ink=mix(vec3(.20,.36,.59),vec3(.72,.86,1.),smoothstep(.12,.88,family));
+    opacity=.72;
+    gl_PointSize=max(gl_PointSize,1.5*height/1000.);
   }
   if(view==2){
-    ink=mix(vec3(.24,.32,.88),vec3(1.,.78,.30),clamp(.50+(distance-z)*.28,0.,1.));
-    opacity=.82;
+    ink=mix(vec3(.12,.27,.52),vec3(.82,.93,1.),clamp(.50+(distance-z)*.28,0.,1.));
+    opacity=.86;
   }
   if(isolation>=0. && isolation!=material.w) gl_Position=vec4(2.,2.,2.,1.);
 }`;
@@ -46,9 +47,12 @@ in vec3 ink;
 in float opacity;
 out vec4 color;
 void main(){
-  float radial=length(gl_PointCoord-.5)*2.;
-  if(radial>.94) discard;
-  float alpha=opacity*(1.-smoothstep(.59,.94,radial));
+  vec2 pixel=abs(gl_PointCoord-.5)*2.;
+  float edge=max(pixel.x,pixel.y);
+  if(edge>.96) discard;
+  float core=1.-smoothstep(.72,.96,edge);
+  float halo=(1.-smoothstep(.70,1.0,length(pixel)))*.16;
+  float alpha=opacity*(core+halo)*(1.-.08*step(.82,edge));
   color=vec4(ink*alpha,alpha);
 }`;
 
@@ -57,7 +61,7 @@ export function createRenderer(gl) {
   const attributes = gl.createVertexArray(), buffer = gl.createBuffer(), depth = gl.createRenderbuffer();
   const uniforms = Object.fromEntries(["eye", "side", "up", "direction", "focal", "height",
     "distance", "isolation", "view"].map(name => [name, gl.getUniformLocation(shader, name)]));
-  const background = [.012, .015, .022, 1];
+  const background = [0, 0, 0, 1];
   let count = 0, camera, view = 0, isolation = -1, depthWidth = 0, depthHeight = 0;
   gl.bindVertexArray(attributes);
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
