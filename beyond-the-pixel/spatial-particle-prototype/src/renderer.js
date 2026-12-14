@@ -9,7 +9,7 @@ layout(location=2) in vec4 material;
 uniform vec3 eye, side, up, direction;
 uniform float focal, height, distance, isolation;
 out float focusBlur;
-uniform int view;
+uniform int view;\nuniform vec3 tint;
 out vec3 ink;
 out float opacity;
 vec3 colors(float id){
@@ -29,7 +29,7 @@ void main(){
   float strength=clamp(material.y*light*forward*depthLight,0.,1.);
   focusBlur=clamp(abs(z-distance*.96)/(distance*.52),0.,1.);
   float cool=smoothstep(.22,.90,strength);
-  ink=mix(vec3(.16,.29,.49),vec3(.86,.94,1.),cool);
+  ink=mix(vec3(.16,.29,.49),vec3(.86,.94,1.),cool)*tint;
   opacity=material.z*(.54+strength*.68)*mix(1.04,.40,depth01);
   gl_PointSize=clamp(material.x*height/1000.*scale,1.05,15.);
   if(view==1){
@@ -66,9 +66,9 @@ export function createRenderer(gl) {
   const shader = program(gl, vertex, fragment);
   const attributes = gl.createVertexArray(), buffer = gl.createBuffer(), depth = gl.createRenderbuffer();
   const uniforms = Object.fromEntries(["eye", "side", "up", "direction", "focal", "height",
-    "distance", "isolation", "view"].map(name => [name, gl.getUniformLocation(shader, name)]));
+    "distance", "isolation", "view", "tint"].map(name => [name, gl.getUniformLocation(shader, name)]));
   const background = [0, 0, 0, 1];
-  let count = 0, camera, view = 0, isolation = -1, depthWidth = 0, depthHeight = 0;
+  let count = 0, camera, view = 0, isolation = -1, depthWidth = 0, depthHeight = 0, tint = [1,1,1];
   gl.bindVertexArray(attributes);
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
   [[3, 0], [3, 12], [4, 24]].forEach(([size, offset], i) => {
@@ -82,7 +82,7 @@ export function createRenderer(gl) {
       gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW);
       count = points.length / 10;
     },
-    setCamera(next, rendering = 0, index = -1) { camera = next; view = rendering; isolation = index; },
+    setCamera(next, rendering = 0, index = -1) { camera = next; view = rendering; isolation = index; },\n    setTint(next) { tint = next; },
     draw(width, height, destination = null) {
       bindTarget(gl, destination);
       if (destination) {
@@ -105,7 +105,7 @@ export function createRenderer(gl) {
       gl.uniform1f(uniforms.height, height);
       gl.uniform1f(uniforms.distance, camera.distance);
       gl.uniform1f(uniforms.isolation, isolation);
-      gl.uniform1i(uniforms.view, view);
+      gl.uniform1i(uniforms.view, view);\n      gl.uniform3fv(uniforms.tint, tint);
       gl.bindVertexArray(attributes);
       gl.drawArrays(gl.POINTS, 0, count);
       gl.bindVertexArray(null);
