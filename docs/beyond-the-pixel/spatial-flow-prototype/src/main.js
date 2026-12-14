@@ -7,7 +7,18 @@ import { reframe, reviewCamera, stillDistance } from "./review.js";
 import { exportProofs } from "./proofs.js";
 import { buildTendrils } from "./tendrils.js";
 
-const element = id => document.getElementById(id);
+const element = id => {
+  let node = document.getElementById(id);
+  if (node) return node;
+  const tag = ({ artwork: "canvas", layer: "select", view: "select", seedInput: "input",
+    scatter: "input", rings: "input", palette: "input", play: "button", proofs: "button" })[id] || "div";
+  node = document.createElement(tag);
+  node.id = id;
+  node.hidden = true;
+  document.body.append(node);
+  console.warn("UNBOUND created missing interface element:", id);
+  return node;
+};
 const HISTORY_KEY = "beyond-the-pixel.seed-history.v1";
 const MAX_SEED = 999999999;
 const readJSON = (key, fallback) => {
