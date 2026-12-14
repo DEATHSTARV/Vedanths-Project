@@ -1,39 +1,34 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Beyond the Pixel · Spatial formations</title>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UNBOUND — Generative Press</title>
+<meta name="description" content="UNBOUND — a generative instrument for spatial pixel organisms.">
 <style>
-:root{color-scheme:dark;font:15px/1.45 system-ui,sans-serif;background:#080c14;color:#e7edf8}
-*{box-sizing:border-box}body{margin:0;display:grid;grid-template-columns:260px 1fr;min-height:100svh}
-aside{padding:26px 22px;background:#0b111c;border-right:1px solid #253146}
-h1{font-size:25px;line-height:1.1;letter-spacing:-.04em;margin:0 0 25px}
-form,label{display:grid;gap:6px}form{gap:12px}
-input,button,select{font:inherit;color:inherit;background:#131e2e;border:1px solid #3d526a;border-radius:5px;padding:6px 8px;min-width:0}
-button{cursor:pointer}button[disabled]{opacity:.5}button[hidden],canvas[hidden]{display:none}
-#status{min-height:3em;color:#b9cce6}p{font-size:13px;color:#a8bad1}
-a{color:#bad6ff}main{display:grid;place-items:center;min-width:0;padding:12px}
-canvas{width:auto;height:auto;max-width:100%;max-height:calc(100svh - 24px);object-fit:contain;touch-action:none}
-.actions{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
-@media(max-width:680px){body{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid #253146}}
-</style>
-<aside>
-  <h1>Beyond the Pixel<br>Spatial formations</h1>
-  <form id="controls">
-    <label>Seed<input id="seed" type="number" value="216" min="0" max="4294967295" required></label>
-    <label>Camera<select id="camera"><option value="three-quarter">Three-quarter</option><option value="front">Front</option><option value="side">Side</option><option value="rear">Rear</option><option value="detail">Close-up</option></select></label>
-    <label>Version<select id="version"><option value="before">Original</option><option value="after">Refined</option><option value="corrected">Refined · 863 corrected</option><option value="folded">Refined · 863 folded seam</option><option value="interwoven">Refined · 863 interwoven fold</option></select></label>
-    <label>View<select id="view"><option value="art">Artwork</option><option value="layers">Surface layers</option><option value="depth">Depth</option><option value="normals">Normals</option><option value="curvature">Curvature and folds</option><option value="ridges">Ridges</option><option value="boundaries">Boundaries and openings</option><option value="intersections">Intersections</option><option value="density">Point density</option></select></label>
-    <label>Surface<select id="surface"><option value="-1">All surfaces</option></select></label>
-    <button type="submit" disabled>Generate seed</button>
-  </form>
-  <div class="actions"><button id="export" disabled>Export PNG</button><button id="first" hidden disabled>Compare seed 597</button><button id="second" hidden disabled>Compare seed 863</button><button id="proofs" hidden disabled>Compare all six</button><button id="correction" hidden disabled>Export 863 correction</button><button id="fold" hidden disabled>Export 863 folded seam</button><button id="interwoven" hidden disabled>Export 863 interwoven fold</button></div>
-  <p id="status" role="status">Preparing the preview…</p>
-  <p>Drag the artwork to orbit. Use the arrow keys when the artwork is focused.</p>
+:root{color-scheme:dark;--bg:#1c1b19;--panel:#121210;--line:#494742;--muted:#96938a;--paper:#f3f0e5;--red:#d92f25;font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#e8e5dc;min-height:100vh;display:grid;grid-template-rows:50px minmax(0,1fr) 38px}
+header{display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid #c9c5ba;gap:16px}
+.brand{display:flex;align-items:center;gap:10px}.mark{width:22px;height:22px;border:1px solid #eee;position:relative}.mark:after{content:"";position:absolute;right:2px;top:2px;width:7px;height:16px;background:var(--red)}.brand strong{font:700 14px Arial,sans-serif;letter-spacing:.02em}.brand small{display:block;color:#aaa69c;font-size:9px}
+nav{display:flex;gap:4px}button,select,input{font:inherit;color:inherit;background:#242320;border:1px solid #59564f;border-radius:0;padding:7px 9px}button{cursor:pointer;text-transform:uppercase;font-size:10px}button.active{background:#e9e5d9;color:#171614}button:disabled{opacity:.4;cursor:default}
+.workspace{min-height:0;display:grid;grid-template-columns:244px minmax(0,1fr)}aside{background:var(--panel);border-right:1px solid var(--line);padding:14px;overflow:auto}main{min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) 38px}
+.section{padding:0 0 13px;margin-bottom:13px;border-bottom:1px solid #302f2b}.eyebrow{font-size:9px;color:#aaa69c;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}.seedrow{display:grid;grid-template-columns:30px 1fr 30px 30px;gap:4px}.seedrow button{padding:6px 0}.seedrow input{min-width:0}.control{display:grid;grid-template-columns:1fr 60px;gap:9px;align-items:center;margin:9px 0 12px}.control label{grid-column:1/-1;color:#aaa69c;font-size:9px;text-transform:uppercase;letter-spacing:.1em}.control input[type=range]{padding:0;width:100%;accent-color:var(--red)}.control output{background:#242320;border:1px solid #302f2b;padding:4px;text-align:center}.hint{font:10px/1.45 Arial,sans-serif;color:#77746d;margin:6px 0 0}.color-row{display:flex;align-items:center;gap:10px}.color-row input{width:100%;height:34px;padding:2px}
+.stage{min-height:0;display:grid;place-items:center;padding:18px;overflow:auto}.artboard{height:min(100%,calc(100vh - 130px));aspect-ratio:3/5;background:#000;box-shadow:0 2px 18px #0005;max-width:100%}canvas{display:block;width:100%;height:100%;touch-action:none}.sheet{display:none;width:100%;height:100%;overflow:auto;grid-template-columns:repeat(4,minmax(120px,1fr));gap:14px;padding:16px;align-content:start}.sheet-card{min-width:0;cursor:pointer}.sheet-card canvas{width:100%;aspect-ratio:3/5;background:#000;border:1px solid #36342f}.sheet-card span{display:block;color:#aaa69c;font-size:10px;padding-top:5px}.statusbar{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:#aaa69c;font-size:10px;gap:10px}.exports{display:flex;gap:5px}.exports button{padding:5px 9px}footer{border-top:1px solid #35332f;color:#77746d;font-size:9px;display:flex;align-items:center;justify-content:space-between;padding:0 15px}
+@media(max-width:760px){.workspace{grid-template-columns:190px minmax(0,1fr)}aside{padding:10px}.sheet{grid-template-columns:repeat(2,minmax(100px,1fr))}.stage{padding:8px}.artboard{height:auto;width:min(100%,55vh);aspect-ratio:3/5}}
+</style></head>
+<body>
+<header><div class="brand"><div class="mark"></div><div><strong>UNBOUND</strong><small>Generative system · Spatial organisms</small></div></div><nav><button id="pressTab" class="active">Press</button><button id="sheetTab">Sheet</button><button id="aboutTab">About</button></nav></header>
+<div class="workspace">
+<aside id="controlsPanel">
+ <section class="section"><div class="eyebrow">Seed</div><div class="seedrow"><button id="prev" aria-label="Previous seed">−</button><input id="seed" type="number" min="0" max="4294967295" value="863"><button id="next" aria-label="Next seed">+</button><button id="random">↻</button></div></section>
+ <section class="section"><div class="eyebrow">Spatial field</div><div class="control"><label for="spatial">01 · Spatial dispersion</label><input id="spatial" type="range" min="0" max="100" value="0"><output id="spatialOut">0</output></div><p class="hint">Scatter the spatial-flow pixel formations away from their original structure.</p></section>
+ <section class="section"><div class="eyebrow">Tendrils</div><div class="control"><label for="tendrils">02 · Tendril dispersion</label><input id="tendrils" type="range" min="0" max="100" value="0"><output id="tendrilsOut">0</output></div><p class="hint">Fragment and disperse the fine tendril populations.</p></section>
+ <section class="section"><div class="eyebrow">Palette</div><div class="color-row"><input id="ink" type="color" value="#9ebce8"><span id="inkValue">#9EBCE8</span></div><p class="hint">Choose the dominant colour of the organism.</p></section>
+ <section class="section"><button id="reset" style="width:100%">Reset controls</button></section>
+ <p class="hint">Drag the artwork to orbit. Seeds are deterministic: the same seed and settings always reproduce the same composition.</p>
 </aside>
-<main>
-  <canvas id="art" width="720" height="1200" tabindex="0" aria-label="Orbitable spatial particle artwork"></canvas>
-  <canvas id="diagnostics" width="720" height="1200" tabindex="0" aria-label="Orbitable geometry diagnostic" hidden></canvas>
-</main>
+<main><div class="stage"><div class="artboard" id="artboard"><canvas id="art" width="720" height="1200" tabindex="0"></canvas></div><div class="sheet" id="sheet"></div></div>
+<div class="statusbar"><span id="status">Preparing UNBOUND…</span><div class="exports"><button id="downloadJpeg">Download JPEG · 300 DPI</button><button id="downloadPng">PNG</button><button id="sheetJpeg" hidden>Download sheet · JPEG</button></div></div></main>
+</div>
+<footer><span>UNBOUND · A generative press for escaped pixels</span><span>Spatial particle system · 2026</span></footer>
 <script type="module" src="src/main.js"></script>
-</html>
+</body></html>
