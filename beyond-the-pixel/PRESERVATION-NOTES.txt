@@ -1,0 +1,7 @@
+Codex source preservation package.
+
+The original uploaded source files are preserved in this directory structure. No renderer logic was intentionally rewritten. The package includes the spatial-flow prototype, spatial-particle prototype, pixel-prototype stages 1-6, shared src/ and press/ directories, package.json, and project docs.
+
+Known dependency gap: the shared gesture-lab/curves.mjs dependency referenced by beyond-the-pixel/render.mjs was not included in the uploaded source package. Upload the original gesture-lab directory to restore that renderer dependency.
+
+Generated proof media is retained locally in the source package but may be too large / unsuitable for a normal Git push. This branch commit is intended for source files; large generated proof media should be considered separately (Git LFS or release assets).
