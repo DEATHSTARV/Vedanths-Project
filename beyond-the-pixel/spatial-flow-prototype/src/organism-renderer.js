@@ -24,14 +24,14 @@ void main(){
   float facing=.72+.28*abs(dot(normal,normalize(vec3(-.49,.68,.50))));
   float signal=clamp(material.y*facing,0.0,1.0);
   float white=mix(.38,1.0,smoothstep(.08,.94,signal));
-  float accent=step(.9974,hash(float(gl_VertexID)+material.w*19.17));
+  float accent=step(.9986,hash(float(gl_VertexID)+material.w*19.17));
   vec3 silver=vec3(white*(.82-.18*depth));
   vec3 mint=vec3(.35,.92,.57)*(.62+.38*signal);
   ink=mix(silver,mint,accent);
   float forward=clamp(1.12+(distance-z)*.16,.62,1.28);
-  opacity=material.z*(.50+.55*signal)*forward*(1.0-.22*depth);
-  softness=depth;
-  gl_PointSize=clamp(material.x*height/1000.0*scale,.72,9.0);
+  opacity=material.z*(.58+.52*signal)*forward*(1.0-.34*depth);
+  softness=smoothstep(.08,.94,depth);
+  gl_PointSize=clamp(material.x*height/1000.0*scale*(1.0+.82*depth),.62,11.5);
   if(view==1){ ink=vec3(.54+.42*signal); opacity=.72; gl_PointSize=max(gl_PointSize,1.15*height/1000.0); }
   if(view==2){ ink=vec3(.48+.48*clamp((distance-z)*.25,0.0,1.0)); opacity=.82; }
   if(isolation>=0.0 && isolation!=material.w) gl_Position=vec4(2.,2.,2.,1.);
@@ -45,10 +45,10 @@ out vec4 color;
 void main(){
   vec2 p=gl_PointCoord-.5;
   float r=length(p)*2.0;
-  float core=1.0-smoothstep(.50,.92,r);
-  float haze=(1.0-smoothstep(.18,1.0,r))*.16*softness;
+  float core=1.0-smoothstep(.30,.88,r);
+  float haze=exp(-r*r*4.2)*(.04+.24*softness);
   float alpha=opacity*(core+haze);
-  if(alpha<.012) discard;
+  if(alpha<.009) discard;
   color=vec4(ink*alpha,alpha);
 }`;
 export function createRenderer(gl){
