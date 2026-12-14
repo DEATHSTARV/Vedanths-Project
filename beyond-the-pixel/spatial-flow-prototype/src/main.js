@@ -33,7 +33,7 @@ async function start() {
     layer.replaceChildren(...[["developed-combined","Stage 2 + Stage 3.1"],["stage-2","Stage 2"],
       ["trajectories","Original Stage 3"],["developed","Stage 3.1"]].map(([value,label])=>new Option(label,value)));
   }
-  const combined = new Float32Array(scene.points.length + (stage ? 8000 : agents.length + tendrils.length / 10) * 10);
+  const combined = new Float32Array(scene.points.length + (stage ? 8000 : agents.length * 3.5 + tendrils.length / 10) * 10);
   combined.set(scene.points);
   const review = element("proofs"), play = element("play"), status = element("status");
   let camera = reviewCamera(scene, view.value), drag;
