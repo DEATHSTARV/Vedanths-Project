@@ -54,7 +54,9 @@ async function buildSheet(){
   const seed=(start+i)>>>0,card=document.createElement("div"),canvas=document.createElement("canvas"),label=document.createElement("span");
   card.className="sheet-card";canvas.width=thumbW;canvas.height=thumbH;label.textContent="SEED "+seed;
   card.append(canvas,label);sheet.append(card);
-  const s=generateScene(seed,"before");const cam=pose(s,"three-quarter");renderer.upload(s.points);renderer.setCamera(cam,0,-1);\n  const shot=await exportPNG(gl,renderer,thumbW,thumbH);\n  const bitmap=await createImageBitmap(shot.blob);const ctx=canvas.getContext("2d");ctx.drawImage(bitmap,0,0,thumbW,thumbH);bitmap.close();
+  const s=generateScene(seed,"before");const cam=pose(s,"three-quarter");renderer.upload(s.points);renderer.setCamera(cam,0,-1);
+  const shot=await exportPNG(gl,renderer,thumbW,thumbH);
+  const bitmap=await createImageBitmap(shot.blob);const ctx=canvas.getContext("2d");ctx.drawImage(bitmap,0,0,thumbW,thumbH);bitmap.close();
   card.addEventListener("click",()=>{setMode("press");load(seed);});
   if(i%3===2)await new Promise(r=>requestAnimationFrame(r));
  }
@@ -64,7 +66,8 @@ function orbit(dx,dy){azimuth+=dx;elevation=pitch(elevation+dy);currentCamera=ca
 function setDpi(blob,dpi=300){return blob.arrayBuffer().then(buf=>{const src=new Uint8Array(buf);if(src[0]!==255||src[1]!==216)return blob;let app=new Uint8Array([255,224,0,16,74,70,73,70,0,1,1,1,(dpi>>8)&255,dpi&255,(dpi>>8)&255,dpi&255,0,0]);const out=new Uint8Array(src.length+app.length);out.set(src.slice(0,2),0);out.set(app,2);out.set(src.slice(2),2+app.length);return new Blob([out],{type:"image/jpeg"});});}
 async function exportJpeg(){
  status.textContent="RENDERING PRINT MASTER…";
- const shot=await exportPNG(gl,renderer,3600,6000);\n const bitmap=await createImageBitmap(shot.blob),canvas=document.createElement("canvas");canvas.width=3600;canvas.height=6000;
+ const shot=await exportPNG(gl,renderer,3600,6000);
+ const bitmap=await createImageBitmap(shot.blob),canvas=document.createElement("canvas");canvas.width=3600;canvas.height=6000;
  const ctx=canvas.getContext("2d");ctx.fillStyle="#000";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0);
  const jpeg=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.98));
  const tagged=await setDpi(jpeg,300);download(tagged,"UNBOUND-seed-"+currentSeed+"-300dpi.jpg");render();status.textContent="EXPORTED · SEED "+currentSeed+" · 3600 × 6000 · 300 DPI";
