@@ -3,7 +3,7 @@ import { cameraFor, pose, project } from "../../spatial-particle-prototype/src/c
 import { locate } from "./trajectories.js";
 
 export const views = ["front", "side", "three-quarter", "rear"];
-export const stillDistance = 10.933;
+export const stillDistance = 7.9;
 export function reviewCamera(scene, view) {
   return reframe(pose(scene, view), scene.target, stillDistance);
 }

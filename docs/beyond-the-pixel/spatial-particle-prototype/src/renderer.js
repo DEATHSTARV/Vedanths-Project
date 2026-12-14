@@ -12,9 +12,7 @@ uniform int view;
 out vec3 ink;
 out float opacity;
 out float focusBlur;
-vec3 colors(float id){
-  return .42+.54*cos(6.283*(id*.174+vec3(.02,.31,.62)));
-}
+vec3 colors(float id){ return vec3(.45,.62,.90); }
 void main(){
   vec3 q=position-eye;
   float z=-dot(q,direction);
@@ -22,27 +20,27 @@ void main(){
   gl_Position=vec4(dot(q,side)*focal/${aspect.toFixed(2)}, dot(q,up)*focal,
     (far+near)/(far-near)*z-2.*far*near/(far-near),z);
   float scale=clamp(distance/max(.14,z),.48,2.9);
-  float depth01=clamp(z/max(distance*1.55,.1),0.,1.);
+  float depth01=clamp(z/max(distance*1.60,.1),0.,1.);
   float front=1.-smoothstep(.12,.52,depth01);
   float back=smoothstep(.48,.96,depth01);
-  float depthLight=mix(1.10,.52,depth01);
+  float depthLight=mix(1.12,.68,depth01);
   float light=.52+.48*abs(dot(normal,normalize(vec3(-.49,.68,.50))));
-  float strength=clamp(material.y*light*depthLight,0.,1.);
-  float cool=smoothstep(.22,.90,strength);
-  ink=mix(vec3(.12,.23,.39),vec3(.88,.94,1.),cool);
+  float strength=clamp(material.y*light,0.,1.);
+  float cool=smoothstep(.18,.76,strength);
+  ink=mix(vec3(.43,.61,.88),vec3(.97,.985,1.),cool);
   // A restrained photographic focus plane: foreground and far field soften,
   // while the central volume retains crisp square pixel edges.
-  focusBlur=clamp(abs(z-distance*.96)/(distance*.52),0.,1.);
-  opacity=material.z*(.54+strength*.68)*mix(1.04,.40,depth01);
-  gl_PointSize=clamp(material.x*height/1000.*scale,1.0,19.);
+  focusBlur=clamp(abs(z-distance*.96)/(distance*.58),0.,1.);
+  opacity=material.z*(.82+strength*.48)*mix(1.12,.66,depth01);
+  gl_PointSize=clamp((.88+material.x*1.28)*height/1000.*scale*(1.+.52*depth01),.9,14.);
   if(view==1){
     float family=fract(material.w*.173);
-    ink=mix(vec3(.20,.36,.59),vec3(.72,.86,1.),smoothstep(.12,.88,family));
+    ink=mix(vec3(.35,.51,.77),vec3(.98,.99,1.),smoothstep(.12,.88,family));
     opacity=.72;
     gl_PointSize=max(gl_PointSize,1.5*height/1000.);
   }
   if(view==2){
-    ink=mix(vec3(.12,.27,.52),vec3(.82,.93,1.),clamp(.50+(distance-z)*.28,0.,1.));
+    ink=mix(vec3(.25,.40,.69),vec3(.97,.985,1.),clamp(.45+(distance-z)*.28,0.,1.));
     opacity=.86;
   }
   if(isolation>=0. && isolation!=material.w) gl_Position=vec4(2.,2.,2.,1.);
@@ -59,8 +57,9 @@ void main(){
   float edge=max(pixel.x,pixel.y);
   float softness=mix(.96,.72,focusBlur);
   if(edge>1.0) discard;
-  float core=1.-smoothstep(softness,1.0,edge);
-  float halo=(1.-smoothstep(.56,1.0,length(pixel)))*mix(.12,.27,focusBlur);
+  float radius=length(pixel);
+  float core=1.-smoothstep(.34,.88,radius);
+  float halo=exp(-radius*radius*1.0)*mix(.045,.22,focusBlur);
   float alpha=opacity*(core+halo);
   color=vec4(ink*alpha,alpha);
 }`;

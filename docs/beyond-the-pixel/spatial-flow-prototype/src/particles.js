@@ -7,14 +7,15 @@ export function schedule(paths, seed) {
   return paths.flatMap(path => {
     const phases = [.9, 1.6, 2.3].map(() => chance.range(0, Math.PI * 2));
     const agents = [];
-    for (let i = 0; i < path.count; i++) {
-      const t = (i + chance.range(.06, .94)) / path.count;
+    const population = Math.round(path.count * 3.25);
+    for (let i = 0; i < population; i++) {
+      const t = (i + chance.range(.06, .94)) / population;
       const envelope = Math.sin(t * 19 + phases[0]) * .32 + Math.sin(t * 43 + phases[1]) * .16;
       const broken = path.family === 2 || path.family === 3;
       if (broken && chance.random() > .83 + envelope && i % 7 !== 0) continue;
       const s = t + .035 * Math.sin(t * 19 + phases[0]) * Math.sin(t * Math.PI);
       const anchor = chance.chance(path.family === 1 ? .11 : .06);
-      agents.push({ path, s, size: anchor ? chance.range(3.4, 4.7) : chance.range(1.42, 3.06),
+      agents.push({ path, s, size: anchor ? chance.range(2.8, 4.2) : chance.range(.85, 2.15),
         light: anchor ? .96 : chance.range(.55, .96), opacity: chance.range(.61, .97),
         variance: chance.range(.91, 1.09), phase: phases[2] });
     }
