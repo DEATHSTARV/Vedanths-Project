@@ -43,9 +43,9 @@ async function start() {
     if (mode === "stage-2") return scene.points;
     if (mode === "pixel-organism") {
       const dots = pointBuffer(agents, time);
-      combined.set(dots, scene.points.length);
-      combined.set(tendrils, scene.points.length + dots.length);
-      return combined.subarray(0, scene.points.length + dots.length + tendrils.length);
+      combined.set(dots, 0);
+      combined.set(tendrils, dots.length);
+      return combined.subarray(0, dots.length + tendrils.length);
     }
     const dots = mode.startsWith("developed") ? stage.streamPoints(stage.samples.get(Number(density.value)),time) :
       pointBuffer(agents, time, { hero: mode === "hero" });
