@@ -7,8 +7,9 @@ export function schedule(paths, seed) {
   return paths.flatMap(path => {
     const phases = [.9, 1.6, 2.3].map(() => chance.range(0, Math.PI * 2));
     const agents = [];
-    for (let i = 0; i < path.count; i++) {
-      const t = (i + chance.range(.06, .94)) / path.count;
+    const population = path.count * 3.5;
+    for (let i = 0; i < population; i++) {
+      const t = (i + chance.range(.06, .94)) / population;
       const envelope = Math.sin(t * 19 + phases[0]) * .32 + Math.sin(t * 43 + phases[1]) * .16;
       const broken = path.family === 2 || path.family === 3;
       if (broken && chance.random() > .83 + envelope && i % 7 !== 0) continue;
