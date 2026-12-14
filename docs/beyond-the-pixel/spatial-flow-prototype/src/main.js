@@ -5,6 +5,7 @@ import { pointBuffer, schedule } from "./particles.js";
 import { buildFlow } from "./trajectories.js";
 import { reframe, reviewCamera, stillDistance } from "./review.js";
 import { exportProofs } from "./proofs.js";
+import { buildTendrils } from "./tendrils.js";
 
 const element = id => document.getElementById(id);
 const COLLECTION_KEY = "beyond-the-pixel.collection.v1";
@@ -27,7 +28,7 @@ async function start() {
   const status = element("status"), title = element("title");
   const seedInput = element("seedInput");
   let seed = validSeed(query.get("seed")) ? Number(query.get("seed")) : 863;
-  let scene, flow, agents, stage, camera;
+  let scene, flow, agents, stage, camera, tendrils;
   let seconds = 0, last = 0, request = 0, playing = false, exporting = false;
   let history = readJSON(HISTORY_KEY, [863]);
   if (!Array.isArray(history) || !history.every(validSeed)) history = [863];
@@ -100,16 +101,23 @@ async function start() {
   }
 
   function population(mode, time = 0) {
-    if (!flow || !agents) return scene.points;
-    if (mode === "stage-2") return scene.points;
-    const dots = mode === "hero" || mode === "trajectories" || mode === "families"
-      ? pointBuffer(agents, time, { hero: mode === "hero" })
-      : pointBuffer(agents, time);
-    if (mode !== "combined") return dots;
-    const combined = new Float32Array(scene.points.length + dots.length);
-    combined.set(scene.points);
-    combined.set(dots, scene.points.length);
-    return combined;
+    let base = scene.points;
+    if (flow && agents && mode !== "stage-2") {
+      const dots = mode === "hero" || mode === "trajectories" || mode === "families"
+        ? pointBuffer(agents, time, { hero: mode === "hero" })
+        : pointBuffer(agents, time);
+      if (mode !== "combined") base = dots;
+      else {
+        base = new Float32Array(scene.points.length + dots.length);
+        base.set(scene.points);
+        base.set(dots, scene.points.length);
+      }
+    }
+    if (!tendrils || mode === "stage-2") return base;
+    const result = new Float32Array(base.length + tendrils.length);
+    result.set(base);
+    result.set(tendrils, base.length);
+    return result;
   }
 
   function draw() {
@@ -155,6 +163,10 @@ async function start() {
       try {
         seed = next;
         scene = generateScene(seed, "interwoven");
+        tendrils = buildTendrils(scene, seed);
+        for (let i = 0; i < tendrils.length; i += 400) {
+          scene.framing.push(Array.from(tendrils.subarray(i, i + 3)));
+        }
         flow = seed === 863 ? buildFlow(scene) : null;
         agents = flow ? schedule(flow.paths, seed) : null;
         stage = null;
