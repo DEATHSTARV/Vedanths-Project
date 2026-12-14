@@ -12,38 +12,43 @@ uniform int view;
 out vec3 ink;
 out float opacity;
 out float focusBlur;
-vec3 colors(float id){
-  return .42+.54*cos(6.283*(id*.174+vec3(.02,.31,.62)));
-}
 void main(){
   vec3 q=position-eye;
   float z=-dot(q,direction);
   float near=.12, far=70.;
   gl_Position=vec4(dot(q,side)*focal/${aspect.toFixed(2)}, dot(q,up)*focal,
     (far+near)/(far-near)*z-2.*far*near/(far-near),z);
+
   float scale=clamp(distance/max(.14,z),.48,2.9);
   float depth01=clamp(z/max(distance*1.55,.1),0.,1.);
-  float front=1.-smoothstep(.12,.52,depth01);
-  float back=smoothstep(.48,.96,depth01);
-  float depthLight=mix(1.10,.52,depth01);
   float light=.52+.48*abs(dot(normal,normalize(vec3(-.49,.68,.50))));
-  float strength=clamp(material.y*light*depthLight,0.,1.);
-  float cool=smoothstep(.22,.90,strength);
-  ink=mix(vec3(.12,.23,.39),vec3(.88,.94,1.),cool);
-  // A restrained photographic focus plane: foreground and far field soften,
-  // while the central volume retains crisp square pixel edges.
-  focusBlur=clamp(abs(z-distance*.96)/(distance*.52),0.,1.);
-  opacity=material.z*(.54+strength*.68)*mix(1.04,.40,depth01);
-  gl_PointSize=clamp(material.x*height/1000.*scale,1.0,19.);
+  float strength=clamp(material.y*light,0.,1.);
+
+  // A brighter silver / ice-blue response, with a very sparse mint signal.
+  vec3 shadow=vec3(.22,.31,.46);
+  vec3 ice=vec3(.57,.72,.91);
+  vec3 white=vec3(1.0,.99,.97);
+  vec3 tone=mix(shadow,ice,smoothstep(.06,.58,strength));
+  tone=mix(tone,white,smoothstep(.46,.96,strength));
+  float accent=step(.997,fract(sin(float(gl_VertexID)*12.9898+material.w*78.233)*43758.5453));
+  ink=mix(tone,vec3(.39,.94,.68),accent*.62);
+
+  // The focal plane stays crisp; foreground and background acquire optical depth.
+  focusBlur=clamp(abs(z-distance*.96)/(distance*.44),0.,1.);
+  float depthLight=mix(1.16,.76,depth01);
+  float forward=clamp(1.10+(distance-z)*.18,.62,1.34);
+  opacity=clamp(material.z*(.70+strength*.76)*depthLight*forward,0.,.98);
+  gl_PointSize=clamp(material.x*height/1000.*scale*(1.+focusBlur*.30),1.0,19.);
+
   if(view==1){
     float family=fract(material.w*.173);
-    ink=mix(vec3(.20,.36,.59),vec3(.72,.86,1.),smoothstep(.12,.88,family));
-    opacity=.72;
+    ink=mix(vec3(.36,.52,.76),vec3(.98,.99,1.),smoothstep(.12,.88,family));
+    opacity=.82;
     gl_PointSize=max(gl_PointSize,1.5*height/1000.);
   }
   if(view==2){
-    ink=mix(vec3(.12,.27,.52),vec3(.82,.93,1.),clamp(.50+(distance-z)*.28,0.,1.));
-    opacity=.86;
+    ink=mix(vec3(.25,.40,.66),vec3(.99,.99,1.),clamp(.50+(distance-z)*.30,0.,1.));
+    opacity=.90;
   }
   if(isolation>=0. && isolation!=material.w) gl_Position=vec4(2.,2.,2.,1.);
 }`;
@@ -57,11 +62,15 @@ out vec4 color;
 void main(){
   vec2 pixel=abs(gl_PointCoord-.5)*2.;
   float edge=max(pixel.x,pixel.y);
-  float softness=mix(.96,.72,focusBlur);
-  if(edge>1.0) discard;
-  float core=1.-smoothstep(softness,1.0,edge);
-  float halo=(1.-smoothstep(.56,1.0,length(pixel)))*mix(.12,.27,focusBlur);
-  float alpha=opacity*(core+halo);
+  float radius=length(pixel);
+
+  // Keep the square pixel identity at the focal plane; soften only the depth layers.
+  float crispCore=1.-smoothstep(.84,.99,edge);
+  float softCore=1.-smoothstep(.54,.99,edge);
+  float core=mix(crispCore,softCore,focusBlur*.78);
+  float halo=exp(-radius*radius*1.9)*mix(.13,.38,focusBlur);
+  float alpha=clamp(opacity*(core*1.16+halo),0.,.98);
+  if(alpha<.012) discard;
   color=vec4(ink*alpha,alpha);
 }`;
 
