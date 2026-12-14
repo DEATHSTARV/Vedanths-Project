@@ -133,6 +133,8 @@ try {
       }));
     }
   }
+  const requestedSeed = Number(new URLSearchParams(location.search).get("seed"));
+  if (Number.isSafeInteger(requestedSeed) && requestedSeed >= 0) $("seed").value = requestedSeed;
   await guarded(() => load(Number($("seed").value)))();
 } catch (error) {
   status.textContent = error.message;
