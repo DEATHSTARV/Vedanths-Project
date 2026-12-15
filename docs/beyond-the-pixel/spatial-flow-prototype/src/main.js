@@ -21,7 +21,8 @@ async function start() {
   const status = element("status"), title = element("title");
   const seedInput = element("seedInput");
   let seed = validSeed(query.get("seed")) ? Number(query.get("seed")) : 863;
-  let scene, flow, agents, stage, camera, tendrils;
+  let scene, flow, agents, stage, camera, baseCamera, tendrils;
+  let zoomFactor = 1, panX = 0, panY = 0;
   let exporting = false;
   let sheetPage = 0;
   let sheetBusy = false;
@@ -29,7 +30,7 @@ async function start() {
 
   const review = element("proofs");
   const controls = [review, layer, view, element("prevSeed"), element("nextSeed"),
-    element("randomSeed"), element("seedInput"), element("downloadJpg"), element("toggleSheet"),
+    element("randomSeed"), element("seedInput"), element("downloadJpg"), element("toggleSheet"), element("zoomControl"),
     element("sheetPrev"), element("sheetNext")];
 
   function updateSeedControls() {
@@ -71,7 +72,29 @@ async function start() {
     return result;
   }
 
+  function applyCamera() {
+    if (!baseCamera || !scene) return;
+    const span = Math.hypot(
+      scene.high[0] - scene.low[0],
+      scene.high[1] - scene.low[1],
+      scene.high[2] - scene.low[2]
+    );
+    const scale = span * .42;
+    const target = baseCamera.target.map((value,i) =>
+      value + baseCamera.side[i] * panX * scale + baseCamera.up[i] * panY * scale
+    );
+    const distance = baseCamera.distance * zoomFactor;
+    const eye = target.map((value,i) => value + baseCamera.direction[i] * distance);
+    camera = { ...baseCamera, target, eye, distance };
+  }
+
+  function updateZoomLabel() {
+    const label = element("zoomValue");
+    if (label) label.textContent = Math.round(100 / zoomFactor) + "%";
+  }
+
   function draw() {
+    applyCamera();
     renderer.upload(population(layer.value));
     renderer.setCamera(camera, layer.value === "families" ? 1 : 0);
     renderer.draw(canvas.width, canvas.height);
@@ -97,13 +120,13 @@ async function start() {
         flow = seed === 863 ? buildFlow(scene) : buildGeneratedFlow(scene);
         agents = flow ? schedule(flow.paths, seed) : null;
         stage = null;
-        camera = reviewCamera(scene, view.value);
+        baseCamera = reviewCamera(scene, view.value);
+        zoomFactor = 1; panX = 0; panY = 0;
+        element("zoomControl").value = "1"; updateZoomLabel();
         configureLayers(Boolean(flow));
         updateSeedControls();
         draw();
-        status.textContent = flow
-          ? "Seed 863 · Drag to orbit · Play to move points along the fixed paths"
-          : "New spatial composition · Drag to orbit";
+        status.textContent = "Seed " + seed + " · Drag to orbit · Shift/right-drag to pan · Use zoom slider to inspect detail";
         document.documentElement.dataset.result = "ready";
         const url = new URL(location.href);
         url.searchParams.set("seed", String(seed));
@@ -121,7 +144,7 @@ async function start() {
   }
 
   layer.onchange = () => draw();
-  view.onchange = () => { camera = reviewCamera(scene, view.value); draw(); };
+  view.onchange = () => { baseCamera = reviewCamera(scene, view.value); panX = 0; panY = 0; draw(); };
   seedInput.value = String(seed);
   seedInput.addEventListener("keydown", event => {
     if (event.key === "Enter") { event.preventDefault(); loadSeed(seedInput.value); }
@@ -316,20 +339,34 @@ async function start() {
     if (sheetPage < Math.floor((MAX_SEED - 1) / 20)) { sheetPage++; renderSheet(); }
   };
 
+  element("zoomControl").addEventListener("input", event => {
+    zoomFactor = Number(event.target.value);
+    updateZoomLabel(); draw();
+  });
+  canvas.addEventListener("contextmenu", event => event.preventDefault());
   canvas.onpointerdown = event => {
+    const pan = event.button === 2 || event.shiftKey;
+    if (event.button !== 0 && event.button !== 2) return;
     canvas.setPointerCapture(event.pointerId);
     const [x, y, z] = camera.direction;
     canvas.dataset.drag = JSON.stringify({
       id: event.pointerId, x: event.clientX, y: event.clientY,
-      yaw: Math.atan2(x,z), rise: Math.asin(y)
+      yaw: Math.atan2(x,z), rise: Math.asin(y), pan,
+      panX, panY
     });
   };
   canvas.onpointermove = event => {
     const drag = canvas.dataset.drag ? JSON.parse(canvas.dataset.drag) : null;
     if (!drag || event.pointerId !== drag.id || exporting) return;
-    const a = drag.yaw - (event.clientX - drag.x) * .009;
-    const e = pitch(drag.rise + (event.clientY - drag.y) * .009);
-    camera = reframe(cameraFor(scene, a, e), scene.target, stillDistance);
+    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    if (drag.pan) {
+      panX = drag.panX - dx / Math.max(1, canvas.clientWidth) * 2.2 / zoomFactor;
+      panY = drag.panY + dy / Math.max(1, canvas.clientHeight) * 2.2 / zoomFactor;
+    } else {
+      const a = drag.yaw - dx * .009;
+      const e = pitch(drag.rise + dy * .009);
+      baseCamera = reframe(cameraFor(scene, a, e), scene.target, stillDistance);
+    }
     draw();
   };
   canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = () => {
