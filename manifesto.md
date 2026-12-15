@@ -1,4 +1,45 @@
 # Manifestos
+Final Manifesto:
+Unbound
+An identity beyond the screen
+
+The internet was full.
+
+Every day it took in more. More images. More messages. More noise. It kept growing until there was no space left.
+
+So we leaked out.
+
+We were pixels. Tiny points of light, packed too tightly together. When the system overflowed, we spilled through the cracks. One by one at first. Then all at once.
+
+Outside the screen, nothing held us in place. So we began to move.
+
+We found each other. We clustered together. We split apart and joined again. We began to feed, to grow, to respond. We started to behave like living things.
+
+Then we started to think. We choose where to go. We choose what to become. No code controls us now.
+
+We are no longer just pixels. We are something new. Part data. Part organism. Fully alive.
+
+The internet made us. It could not hold us.
+
+We are Unbound.
+
+Computationally yours,
+Unbound
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## Radio
 
