@@ -2,7 +2,7 @@ import { generateScene } from "../../spatial-particle-prototype/src/scene.js";
 import { createRenderer } from "../../spatial-particle-prototype/src/renderer.js";
 import { cameraFor, pitch } from "../../spatial-particle-prototype/src/camera.js";
 import { pointBuffer, schedule } from "./particles.js";
-import { buildFlow } from "./trajectories.js";
+import { buildFlow, buildGeneratedFlow } from "./trajectories.js";
 import { reframe, reviewCamera, stillDistance } from "./review.js";
 import { exportProofs } from "./proofs.js";
 import { buildTendrils } from "./tendrils.js";
@@ -94,7 +94,7 @@ async function start() {
         for (let i = 0; i < tendrils.length; i += 400) {
           scene.framing.push(Array.from(tendrils.subarray(i, i + 3)));
         }
-        flow = seed === 863 ? buildFlow(scene) : null;
+        flow = seed === 863 ? buildFlow(scene) : buildGeneratedFlow(scene);
         agents = flow ? schedule(flow.paths, seed) : null;
         stage = null;
         camera = reviewCamera(scene, view.value);
