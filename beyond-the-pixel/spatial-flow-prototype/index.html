@@ -1,36 +1,13 @@
-<!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Beyond the Pixel — Seed 863 spatial flow</title>
-<style>
-  * { box-sizing: border-box }
-  body { background: #080b12; color: #e1e9f9; font: 14px system-ui; margin: 0; padding: 1rem; text-align: center }
-  header { max-width: 54rem; margin: auto }
-  h1 { font-size: 1.15rem; margin: 0 0 .75rem }
-  label, button { margin: .2rem }
-  button, select { background: #182131; color: inherit; padding: .4rem .65rem; border: 1px solid #52627b; border-radius: .2rem; font: inherit }
-  canvas { display: block; width: min(92vw, 44vh, 540px); height: auto; margin: .65rem auto; touch-action: none; cursor: grab; outline: 1px solid #293346 }
-  small { color: #adb8ce }
-</style>
-<header>
-  <h1 id="title">Seed 863 · Spatial flow</h1>
-  <label>Points <select id="layer">
-    <option value="combined">Combined</option><option value="stage-2">Stage 2</option>
-    <option value="trajectories">Trajectories</option><option value="hero">Opening transit</option>
-    <option value="families">Trajectory families</option>
-  </select></label>
-  <label>View <select id="view">
-    <option value="front">Front</option><option value="side">Side</option>
-    <option value="three-quarter" selected>Three-quarter</option><option value="rear">Rear</option>
-  </select></label>
-  <label hidden>Dots <select id="density">
-    <option value="4000">4,000</option><option value="6000" selected>6,000</option><option value="8000">8,000</option>
-  </select></label>
-  <button id="play" type="button" aria-pressed="false">Play</button>
-  <button id="proofs" type="button" hidden>Export proofs</button>
-</header>
-<canvas id="artwork" width="900" height="1600" aria-label="Orbitable three-dimensional point formation"></canvas>
-<small id="status" role="status">Preparing seed 863</small>
-<script type="module" src="./src/main.js"></script>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050505"><title>UNBOUND — Spatial Flow</title><link rel="stylesheet" href="./press.css"></head><body>
+<header class="top"><a class="brand" href="./"><b>UNBOUND</b><small>Spatial Flow · Generative study</small></a><nav><button class="tab active" data-tab="press">Press</button><button class="tab" data-tab="sheet">Sheet</button><button class="tab" data-tab="about">About</button></nav></header>
+<main><section id="press" class="press"><aside class="controls">
+<div class="group"><label for="seed">Seed</label><div class="seedrow"><button id="seed-prev">−</button><input id="seed" type="number" min="1" value="863"><button id="seed-next">+</button><button id="seed-random">↗</button></div></div>
+<div class="group"><label for="layer">Points</label><select id="layer"><option value="combined">Combined</option><option value="stage-2">Stage 2</option><option value="trajectories">Trajectories</option><option value="hero">Opening transit</option><option value="families">Trajectory families</option></select></div>
+<div class="group"><label>Two-colour gradient</label><div class="gradient"><label>Start<input id="colour-a" type="color" value="#294a7d"></label><i id="gradient-swatch"></i><label>End<input id="colour-b" type="color" value="#eaf2ff"></label></div></div>
+<div class="group"><label for="view">Camera angle</label><select id="view"><option value="front">Front</option><option value="side">Side</option><option value="three-quarter" selected>Three-quarter</option><option value="rear">Rear</option></select></div>
+<div class="group"><label>Motion</label><button id="play" class="wide" aria-pressed="false">Play</button></div>
+<button id="proofs" hidden>Export proofs</button><button id="reset" class="reset">Reset controls</button></aside>
+<section class="stagewrap"><div class="stage"><div class="frame"><canvas id="artwork" width="900" height="1600" aria-label="Unbound spatial flow artwork"></canvas><span id="artwork-label">UNBOUND · SEED 863</span></div></div><footer><span id="status">Preparing seed 863…</span><button id="download-jpg">Download JPG · 300 DPI</button></footer></section></section>
+<section id="sheet" class="sheet" hidden><header><div><small>SEED INDEX</small><h1>Generated studies</h1></div><p>Select a seed to open it in Press.</p></header><div id="sheet-grid" class="sheetgrid"></div></section>
+<section id="about" class="about" hidden><article><small>ABOUT THE PROJECT</small><h1>UNBOUND</h1><p class="lead">A study of spatial flow, emergence and the behaviour of particles moving through an invisible field.</p><hr><h2>The idea</h2><p>Unbound explores how independent points gather into a larger living structure. A field of particles traces paths through space, forming dense cores, delicate filaments, crossings and departures. What appears chaotic begins to reveal an underlying order through movement, depth and accumulation.</p><h2>The system</h2><p>Each seed produces a distinct spatial arrangement. The camera changes how the same formation is perceived; it does not alter the underlying structure. The Press presents these studies as still compositions that can be explored, compared and exported.</p><h2>Interaction</h2><p>Change the seed, adjust the two-colour palette, or select a camera angle to inspect the formation from another perspective. The Sheet presents a contact view of selected seeds.</p></article></section></main>
+<script type="module" src="./src/main.js"></script></body></html>
