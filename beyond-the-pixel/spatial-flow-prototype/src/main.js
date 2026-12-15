@@ -7,124 +7,196 @@ import { buildFlow } from "./trajectories.js";
 import { reframe, reviewCamera, stillDistance } from "./review.js";
 import { exportProofs } from "./proofs.js";
 
-const element = id => document.getElementById(id);
+const $ = id => document.getElementById(id);
+const SEEDS = [1, 42, 108, 216, 337, 482, 597, 718, 863, 1024, 2048, 4096];
+const hex = value => [0, 2, 4].map(i => parseInt(value.slice(i + 1, i + 3), 16) / 255);
+
+function makeModel(seed) {
+  const scene = generateScene(seed, "interwoven");
+  let flow = null, agents = [], tendrils = new Float32Array();
+  try {
+    flow = buildFlow(scene);
+    agents = schedule(flow.paths, seed);
+    tendrils = buildTendrils(scene, seed);
+  } catch (error) {
+    console.warn("Trajectory layer unavailable for seed " + seed + "; retaining the generated spatial form.", error);
+  }
+  return { seed, scene, flow, agents, tendrils };
+}
+
+function join(...arrays) {
+  const output = new Float32Array(arrays.reduce((n, a) => n + a.length, 0));
+  let offset = 0;
+  for (const array of arrays) { output.set(array, offset); offset += array.length; }
+  return output;
+}
 
 async function start() {
-  const query = new URLSearchParams(location.search);
-  const canvas = element("artwork"), layer = element("layer"), view = element("view");
-  const gl = canvas.getContext("webgl2", { antialias: true });
-  if (!gl) throw new Error("WebGL2 is required for this preview.");
-  const scene = generateScene(863, "interwoven"), flow = buildFlow(scene);
-  const agents = schedule(flow.paths, 863), tendrils = buildTendrils(scene, 863), renderer = createRenderer(gl);
-  const density = element("density");
-  const controls = [element("proofs"),layer,view,element("play"),density];
-  let stage;
-  if (query.has("development")) {
-    const { developFlow } = await import("./flow-development.js");
-    const { makeSampler, streamPoints } = await import("./flow-density.js");
-    const { densities, exportDevelopment } = await import("./development-proofs.js");
-    const developed = developFlow(scene,flow);
-    const sampler = makeSampler(developed);
-    const samples = new Map(densities.map(n=>[n,sampler(n,863)]));
-    stage = { developed,samples,streamPoints,exportDevelopment };
-    element("title").textContent = "Seed 863 · Stage 3.1";
-    density.parentElement.hidden = false;
-    density.value = densities.includes(Number(query.get("density"))) ? query.get("density") : "6000";
-    layer.replaceChildren(...[["developed-combined","Stage 2 + Stage 3.1"],["stage-2","Stage 2"],
-      ["trajectories","Original Stage 3"],["developed","Stage 3.1"]].map(([value,label])=>new Option(label,value)));
-  }
-  const combined = new Float32Array(scene.points.length + (stage ? 8000 : agents.length + tendrils.length / 10) * 10);
-  combined.set(scene.points);
-  const review = element("proofs"), play = element("play"), status = element("status");
-  let camera = reviewCamera(scene, view.value), drag;
-  let seconds = 0, last = 0, request = 0, playing = false, exporting = false;
+  const canvas = $("artwork"), gl = canvas.getContext("webgl2", { antialias: true, preserveDrawingBuffer: true });
+  if (!gl) throw new Error("WebGL2 is required for the Unbound Press.");
+  const renderer = createRenderer(gl);
+  const seedInput = $("seed"), layer = $("layer"), view = $("view"), status = $("status");
+  let model = makeModel(863), camera = reviewCamera(model.scene, view.value), drag = null;
+  let exporting = false, sheetBuilt = false;
 
-  function population(mode, time = 0) {
-    if (mode === "stage-2") return scene.points;
-    if (mode === "pixel-organism") {
-      const dots = pointBuffer(agents, time);
-      combined.set(dots, scene.points.length);
-      combined.set(tendrils, scene.points.length + dots.length);
-      return combined.subarray(0, scene.points.length + dots.length + tendrils.length);
-    }
-    const dots = mode.startsWith("developed") ? stage.streamPoints(stage.samples.get(Number(density.value)),time) :
-      pointBuffer(agents, time, { hero: mode === "hero" });
-    if (mode !== "combined" && mode !== "developed-combined") return dots;
-    combined.set(dots, scene.points.length);
-    if (mode === "combined") combined.set(tendrils, scene.points.length + dots.length);
-    return combined.subarray(0,scene.points.length+dots.length+(mode === "combined" ? tendrils.length : 0));
+  function currentPopulation(mode = layer.value, time = 0, source = model) {
+    const { scene, agents, tendrils } = source;
+    if (mode === "stage-2" || !agents.length) return scene.points;
+    if (mode === "trajectories") return pointBuffer(agents, time);
+    if (mode === "hero") return pointBuffer(agents, time, { hero: true });
+    if (mode === "families") return pointBuffer(agents, time);
+    const dots = pointBuffer(agents, time);
+    return join(scene.points, dots, tendrils);
   }
-  function draw(upload = true) {
-    if (upload) renderer.upload(population(layer.value, seconds));
+
+  function applyPalette() {
+    renderer.setPalette(hex($("colour-a").value), hex($("colour-b").value));
+    $("gradient-swatch").style.background = `linear-gradient(90deg,${$("colour-a").value},${$("colour-b").value})`;
+  }
+
+  function draw() {
+    renderer.upload(currentPopulation());
     renderer.setCamera(camera, layer.value === "families" ? 1 : 0);
     renderer.draw(canvas.width, canvas.height);
   }
-  function animate(now) {
-    seconds += last ? Math.min(.05, (now - last) / 1000) : 0;
-    last = now;
-    draw();
-    if (playing) request = requestAnimationFrame(animate);
-  }
+
   function pause() {
-    playing = false;
-    cancelAnimationFrame(request);
-    last = 0;
-    play.textContent = "Play";
-    play.setAttribute("aria-pressed", "false");
+    if (model.animation) cancelAnimationFrame(model.animation);
+    model.animation = null;
   }
-  play.onclick = () => {
-    if (playing) return pause();
-    playing = true;
-    play.textContent = "Pause";
-    play.setAttribute("aria-pressed", "true");
-    request = requestAnimationFrame(animate);
+
+  function setSeed(value) {
+    const seed = Math.max(1, Math.min(99999999, Math.floor(Number(value) || 1)));
+    pause();
+    status.textContent = "Generating seed " + seed + "…";
+    seedInput.value = String(seed);
+    $("title").textContent = "Seed " + seed + " · Spatial flow";
+    $("artwork-label").textContent = "UNBOUND · SEED " + seed;
+    model = makeModel(seed);
+    camera = reviewCamera(model.scene, view.value);
+    draw();
+    status.textContent = "Seed " + seed + (model.flow ? " · Spatial flow ready" : " · spatial form ready");
+  }
+
+  $("seed-prev").onclick = () => setSeed(Number(seedInput.value) - 1);
+  $("seed-next").onclick = () => setSeed(Number(seedInput.value) + 1);
+  $("seed-random").onclick = () => setSeed(Math.floor(Math.random() * 999999) + 1);
+  seedInput.onchange = () => setSeed(seedInput.value);
+  layer.onchange = draw;
+  view.onchange = () => { camera = reviewCamera(model.scene, view.value); draw(); };
+  $("colour-a").oninput = () => { applyPalette(); draw(); };
+  $("colour-b").oninput = () => { applyPalette(); draw(); };
+  $("reset").onclick = () => {
+    $("colour-a").value = "#294a7d";
+    $("colour-b").value = "#eaf2ff";
+    layer.value = "combined";
+    view.value = "three-quarter";
+    applyPalette();
+    setSeed(863);
   };
-  layer.onchange = density.onchange = () => draw();
-  view.onchange = () => { camera = reviewCamera(scene, view.value); draw(false); };
-  canvas.onpointerdown = event => {
+
+  canvas.addEventListener("pointerdown", event => {
     canvas.setPointerCapture(event.pointerId);
     const [x, y, z] = camera.direction;
-    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, yaw: Math.atan2(x,z), rise: Math.asin(y) };
-  };
-  canvas.onpointermove = event => {
-    if (!drag || event.pointerId !== drag.id || exporting) return;
-    const a = drag.yaw - (event.clientX - drag.x) * .009;
-    const e = pitch(drag.rise + (event.clientY - drag.y) * .009);
-    camera = reframe(cameraFor(scene, a, e), scene.target, stillDistance);
-    draw(false);
-  };
-  canvas.onlostpointercapture = () => { drag = undefined; };
-  review.hidden = !query.has("review") && !query.has("export");
-  review.onclick = async () => {
-    exporting = true;
-    pause();
-    for (const control of controls) control.disabled = true;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY,
+      yaw: Math.atan2(x, z), rise: Math.asin(y) };
+  });
+  canvas.addEventListener("pointermove", event => {
+    if (!drag || drag.id !== event.pointerId || exporting) return;
+    const azimuth = drag.yaw - (event.clientX - drag.x) * .009;
+    const elevation = pitch(drag.rise + (event.clientY - drag.y) * .009);
+    camera = reframe(cameraFor(model.scene, azimuth, elevation), model.scene.target, stillDistance);
+    draw();
+  });
+  canvas.addEventListener("lostpointercapture", () => { drag = null; });
+
+  $("download-jpg").onclick = () => {
+    const oldWidth = canvas.width, oldHeight = canvas.height;
     try {
-      const common = {gl,renderer,scene,agents,status:text=>{status.textContent=text;},quick:query.has("quick")};
-      if (stage) {
-        await stage.exportDevelopment({...common,baseline:flow,developed:stage.developed,
-          samples:stage.samples,choice:Number(density.value)});
-        status.textContent = "Stage 3.1 proofs saved";
-      } else await exportProofs({...common,flow,population});
-      document.documentElement.dataset.result = "saved";
-    } catch (error) {
-      status.textContent = error.message;
-      document.documentElement.dataset.result = "error";
-      console.error(error);
-    } finally {
-      exporting = false;
-      for (const control of controls) control.disabled = false;
+      canvas.width = 2700; canvas.height = 4800;
       draw();
+      canvas.toBlob(blob => {
+        if (!blob) { status.textContent = "JPG export failed"; return; }
+        const url = URL.createObjectURL(blob), link = document.createElement("a");
+        link.href = url; link.download = `unbound-seed-${model.seed}-300dpi.jpg`;
+        link.click(); URL.revokeObjectURL(url);
+        canvas.width = oldWidth; canvas.height = oldHeight; draw();
+        status.textContent = "Exported 2700 × 4800 px JPEG · 300 DPI print dimensions";
+      }, "image/jpeg", .98);
+    } catch (error) {
+      canvas.width = oldWidth; canvas.height = oldHeight; draw();
+      status.textContent = "Export failed: " + error.message;
     }
   };
+
+  const tabs = [...document.querySelectorAll("[data-tab]")];
+  function showTab(name) {
+    $("press").hidden = name !== "press";
+    $("sheet").hidden = name !== "sheet";
+    $("about").hidden = name !== "about";
+    tabs.forEach(tab => tab.classList.toggle("active", tab.dataset.tab === name));
+    if (name === "sheet" && !sheetBuilt) buildSheet();
+  }
+  tabs.forEach(tab => tab.onclick = () => showTab(tab.dataset.tab));
+
+  async function buildSheet() {
+    sheetBuilt = true;
+    const grid = $("sheet-grid");
+    grid.replaceChildren();
+    const preview = document.createElement("canvas");
+    preview.width = 225; preview.height = 400;
+    const previewGL = preview.getContext("webgl2", { antialias: true, preserveDrawingBuffer: true });
+    if (!previewGL) { status.textContent = "WebGL2 is required to render the seed sheet."; return; }
+    const previewRenderer = createRenderer(previewGL);
+    previewRenderer.setPalette(hex($("colour-a").value), hex($("colour-b").value));
+    for (const seed of SEEDS) {
+      const card = document.createElement("button");
+      card.className = "seedcard";
+      card.type = "button";
+      const image = document.createElement("canvas");
+      image.width = 225; image.height = 400;
+      const label = document.createElement("span");
+      label.textContent = "SEED " + seed;
+      card.append(image, label);
+      grid.append(card);
+      card.onclick = () => { setSeed(seed); showTab("press"); };
+      try {
+        const sample = seed === model.seed ? model : makeModel(seed);
+        previewRenderer.upload(currentPopulation("combined", 0, sample));
+        previewRenderer.setCamera(reviewCamera(sample.scene, "three-quarter"));
+        previewRenderer.draw(preview.width, preview.height);
+        image.getContext("2d").drawImage(preview, 0, 0);
+      } catch (error) {
+        label.textContent += " · preview unavailable";
+        console.warn("Could not preview seed", seed, error);
+      }
+      await new Promise(resolve => requestAnimationFrame(resolve));
+    }
+    status.textContent = "Seed sheet ready · " + SEEDS.length + " generated studies";
+  }
+
+  const review = $("proofs");
+  review.hidden = !new URLSearchParams(location.search).has("review");
+  review.onclick = async () => {
+    exporting = true; pause();
+    try {
+      await exportProofs({ gl, renderer, scene: model.scene, flow: model.flow,
+        agents: model.agents, population: currentPopulation, status: text => status.textContent = text,
+        quick: new URLSearchParams(location.search).has("quick") });
+    } catch (error) { status.textContent = error.message; }
+    finally { exporting = false; draw(); }
+  };
+
+  applyPalette();
   draw();
-  status.textContent = "Drag to orbit · Play to move points along the fixed paths";
+  status.textContent = "Seed 863 · drag artwork to orbit · select a camera preset";
   document.documentElement.dataset.result = "ready";
-  if (query.has("export")) review.click();
 }
+
 try { await start(); }
 catch (error) {
-  element("status").textContent = error.message;
+  const status = $("status");
+  if (status) status.textContent = error.message;
   document.documentElement.dataset.result = "error";
   console.error(error);
 }
