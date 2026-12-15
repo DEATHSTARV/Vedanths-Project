@@ -1,120 +1,60 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08090c">
-<meta name="description" content="UNBOUND — a generative study in spatial emergence, inspired by Abstract Expressionism and the gestural energy of Jackson Pollock.">
-<meta property="og:title" content="UNBOUND — A study of spatial emergence">
-<meta property="og:description" content="An experimental generative art system exploring geometry, movement and randomness.">
-<title>UNBOUND — A study of spatial emergence</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css">
-</head>
-<body>
-<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
-<header class="topbar">
-  <a class="wordmark" href="#top" aria-label="UNBOUND home">UNBOUND<span>SPATIAL FLOW / GENERATIVE STUDY</span></a>
-  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">MENU <i></i></button>
-  <nav id="siteNav">
-    <a href="#idea">THE IDEA</a><a href="#influence">INFLUENCES</a><a href="#language">VISUAL LANGUAGE</a><a href="#system">THE SYSTEM</a><a href="#process">PROCESS</a><a href="#archive">ARCHIVE</a>
-  </nav>
-  <a class="nav-launch" href="../?seed=863" target="_blank" rel="noopener">OPEN GENERATOR <span>↗</span></a>
-</header>
-<main id="top">
-  <section class="hero">
-    <div class="hero-meta"><span>AN EXPERIMENT IN GENERATIVE FORM</span><span>01 — 09 / PROJECT DOCUMENTATION</span></div>
-    <div class="hero-art" aria-label="Abstract particle-like lines and forms">
-      <div class="hero-glow"></div>
-      <svg viewBox="0 0 1200 760" role="img" aria-label="Abstract gestural network of flowing lines and particles">
-        <defs><radialGradient id="g1"><stop stop-color="#d8e7ff" stop-opacity=".85"/><stop offset=".5" stop-color="#779dce" stop-opacity=".35"/><stop offset="1" stop-color="#101a2c" stop-opacity="0"/></radialGradient><filter id="blur"><feGaussianBlur stdDeviation="22"/></filter></defs>
-        <ellipse cx="605" cy="382" rx="290" ry="210" fill="url(#g1)" filter="url(#blur)" opacity=".55"/>
-        <g class="hero-strokes" fill="none" stroke-linecap="round">
-          <path d="M120 430 C250 80 390 700 560 350 S900 60 1080 400" stroke="#9bb9e8" stroke-width="2" opacity=".6"/>
-          <path d="M170 180 C380 560 420 70 680 430 S920 680 1040 170" stroke="#d5dff2" stroke-width="1.5" opacity=".48"/>
-          <path d="M230 650 C320 280 510 230 610 400 S820 540 980 250" stroke="#7597c8" stroke-width="2" opacity=".7"/>
-          <path d="M90 350 C370 310 330 610 600 520 S850 150 1110 500" stroke="#dce8fa" stroke-width="1" opacity=".5"/>
-          <path d="M310 90 C470 230 430 560 690 620 S850 350 940 80" stroke="#8eadd9" stroke-width="1.4" opacity=".48"/>
-          <path d="M180 520 Q390 100 620 350 T1030 610" stroke="#d4e4ff" stroke-width=".8" opacity=".45"/>
-        </g>
-        <g id="heroParticles" fill="#dce9ff"></g>
-      </svg>
-      <div class="hero-caption"><span>FIELD STUDY / 863</span><span>FORM · MOTION · EMERGENCE</span></div>
-    </div>
-    <div class="hero-title"><p class="eyebrow">A GENERATIVE ART PROJECT</p><h1>UNBOUND<span>®</span></h1><div class="hero-bottom"><p class="hero-subtitle">A study of<br><em>spatial emergence.</em></p><p class="hero-description">What happens when digital fragments leave the grid they were made for? UNBOUND imagines pixels escaping the screen, gathering into new structures and taking on a life of their own.</p><a class="round-link" href="#idea" aria-label="Scroll to the idea">↓</a></div></div>
-  </section>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5ef"><meta name="description" content="UNBOUND — a generative art system exploring spatial emergence through particles, geometry and trajectories.">
+<meta property="og:title" content="UNBOUND — Project & Process"><meta property="og:description" content="The concept, influences, computational system and iterations behind UNBOUND.">
+<title>UNBOUND — Project & Process</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header frame"><a class="brand" href="#work">UNBOUND <small>GENERATIVE ART / 2026</small></a><nav><a href="#work">Work</a><a href="#idea">Concept</a><a href="#process">Process</a><a href="#iterations">Iterations</a><a href="#prints">Prints</a></nav><a class="header-link" href="../?seed=863" target="_blank" rel="noopener">Open generator ↗</a></header>
+<main id="main">
+<section class="hero frame" id="work"><div class="hero-copy"><p class="label">A generative art project · Spatial flow</p><h1>UNBOUND</h1><p class="hero-deck">A study of spatial emergence.</p><p class="body-copy">What happens when digital fragments leave the grid they were made for? UNBOUND imagines pixels escaping the screen, gathering into new structures and taking on a life of their own.</p><a class="button" href="../?seed=863" target="_blank" rel="noopener">Explore the live system <span>↗</span></a><p class="hero-index">SEED 863 · INTERWOVEN FORMATION · SPATIAL FLOW</p></div><figure class="hero-image"><img src="../../beyond-the-pixel/spatial-flow-prototype/proofs/three-quarter-combined.png" alt="Three-quarter view of the UNBOUND spatial particle composition"><figcaption><span>01 / CURRENT SYSTEM</span><span>Combined structure and trajectories</span></figcaption></figure></section>
 
-  <section class="intro section-pad" id="idea">
-    <div class="section-index">01 / THE IDEA</div><div class="intro-copy"><p class="eyebrow">BEYOND THE BOUNDARY</p><h2>Pixels were made to occupy a position. <em>What if they chose their own?</em></h2><div class="intro-columns"><p>UNBOUND begins with a simple act of departure: the pixel slips beyond the screen, breaks from its assigned coordinate and enters a space of possibility.</p><p>Individual fragments gather, disperse, collide and reconnect. Through these interactions, information begins to resemble matter — forming loose networks, dense centres and branching, almost-organic structures.</p></div><p class="manifesto">Not an image made by hand, but a world made by rules.<br>Not a fixed form, but a system capable of becoming.</p></div>
-  </section>
+<section class="section frame split" id="idea"><div class="section-heading"><p class="label">01 / Concept</p><h2>Pixels beyond<br>their boundaries.</h2></div><div class="section-content"><p class="lead">A pixel is usually fixed to a coordinate, contained by a screen and defined by its place in a grid. UNBOUND imagines what happens when those fragments are released.</p><p>Detached from their original order, particles gather, disperse, branch and reconnect. Their interactions create formations that feel less like static images and more like organisms occupying a shared spatial field.</p><blockquote>Not a picture of an organism, but a system in which organism-like forms can emerge.</blockquote></div></section>
 
-  <section class="influence section-pad" id="influence">
-    <div class="section-index">02 / ARTISTIC INFLUENCES</div><div class="influence-content">
-      <div class="influence-heading"><p class="eyebrow">GESTURE AS STRUCTURE</p><h2>From the canvas<br>to the <em>computational field.</em></h2></div>
-      <div class="influence-text"><p>UNBOUND draws inspiration from <strong>Abstract Expressionism</strong> and its emphasis on gesture, energy, movement and the physical act of making. In particular, the work looks towards the all-over compositions of <strong>Jackson Pollock</strong>, where lines, drips and splashes move across the canvas without settling into a single focal point.</p><p>Pollock's paintings suggest a field in which every mark contributes to a larger, interconnected event. UNBOUND translates that sensibility into a computational environment: trajectories replace gestures, particles replace droplets, and spatial formations become a digital equivalent of accumulated movement.</p><p>This is an interpretation rather than a simulation of Pollock's technique. The intention is to carry forward the sense of rhythm, density, chance and continuous motion while developing a distinct language through procedural geometry and three-dimensional space.</p><div class="influence-tags"><span>GESTURE</span><span>ALL-OVER COMPOSITION</span><span>CHANCE</span><span>RHYTHM</span><span>ENERGY</span></div></div>
-    </div>
-    <div class="quote-band"><span>ARTISTIC REFERENCE / ABSTRACT EXPRESSIONISM</span><p>“A composition is not contained by a subject. It is a field of relationships.”</p><small>AN INTERPRETIVE PRINCIPLE FOR UNBOUND — NOT A HISTORICAL QUOTATION</small></div>
-  </section>
+<section class="section frame split" id="influence"><div class="section-heading"><p class="label">02 / Artistic influence</p><h2>Gesture translated<br>into a system.</h2></div><div class="section-content"><p class="lead">The project draws from Abstract Expressionism, particularly the gestural energy and all-over compositions of Jackson Pollock.</p><p>Pollock's paintings distribute marks across the canvas without relying on a single focal point. Lines, drips and splashes accumulate into a field of movement, rhythm, density and chance. UNBOUND takes this sensibility as a point of departure.</p><p>In the computational translation, gesture becomes trajectory; droplets become particles; the canvas becomes three-dimensional space. Procedural rules introduce structure and repeatability, while variation allows each seed to produce a different arrangement.</p><p class="note">The intention is not to reproduce Pollock's technique, but to reinterpret its sense of continuous movement and distributed energy through a generative spatial system.</p></div></section>
 
-  <section class="language section-pad" id="language">
-    <div class="section-index">03 / VISUAL LANGUAGE</div><div class="language-head"><p class="eyebrow">A DIGITAL MATERIALITY</p><h2>Between particle<br>and <em>organism.</em></h2><p>Each composition is built from a vocabulary of marks, paths, masses and voids. Their interaction creates the impression of a structure that is simultaneously deliberate and unstable.</p></div>
-    <div class="language-grid">
-      <article class="language-card card-large"><div class="visual visual-density"><span class="dot-field"></span><span class="card-number">01</span></div><h3>Density & dispersion</h3><p>Particles collect into concentrated regions, then thin out into scattered traces. Density becomes a way to describe weight, energy and distance.</p></article>
-      <article class="language-card"><div class="visual visual-tendrils"><svg viewBox="0 0 500 300"><path d="M30 250 C150 240 90 40 240 110 S360 270 470 35 M40 80 C180 20 170 240 310 160 S400 120 470 220 M120 290 C180 150 300 250 350 30" /></svg><span class="card-number">02</span></div><h3>Tendrils & trajectories</h3><p>Fine paths extend, loop and cross around the central formations, carrying the eye through the composition.</p></article>
-      <article class="language-card"><div class="visual visual-mass"><div></div><span class="card-number">03</span></div><h3>Mass & fragmentation</h3><p>Clusters build visual weight while isolated points break away, creating a tension between cohesion and dispersal.</p></article>
-      <article class="language-card"><div class="visual visual-depth"><span class="depth-orb"></span><span class="card-number">04</span></div><h3>Depth & atmosphere</h3><p>Perspective, light and layered particle scales make the flat image feel like a window into a larger three-dimensional field.</p></article>
-    </div>
-  </section>
+<section class="section frame" id="system"><div class="section-heading full"><p class="label">03 / The system</p><h2>From a number<br>to a spatial composition.</h2><p class="section-intro">The generator is organised as four connected stages. Each stage contributes a different layer to the final image.</p></div>
+<div class="pipeline">
+<article><span class="number">01</span><div><h3>Seed</h3><p>A numerical starting point establishes deterministic conditions. The same seed can reproduce a composition; a different seed changes the procedural decisions and creates another variation.</p></div></article>
+<article><span class="number">02</span><div><h3>Formation</h3><p>Spatial rules construct the underlying geometry: masses, extensions, folds, openings and connections. This establishes the structure that particles and trajectories will inhabit.</p></div></article>
+<article><span class="number">03</span><div><h3>Trajectory</h3><p>Paths are built through and around the formation. Their direction, branching and continuity establish a visual current; particles distributed along them make that current visible.</p></div></article>
+<article><span class="number">04</span><div><h3>Rendering</h3><p>The spatial data is translated into an image through camera position, perspective, depth, particle appearance, density and colour. The viewer can orbit and move into the composition.</p></div></article>
+</div>
+<div class="wide-image"><img src="../../beyond-the-pixel/spatial-flow-prototype/proofs/front-stage-2.png" alt="Structural formation stage"><img src="../../beyond-the-pixel/spatial-flow-prototype/proofs/front-trajectories.png" alt="Trajectory paths over the spatial formation"><img src="../../beyond-the-pixel/spatial-flow-prototype/proofs/front-combined.png" alt="Combined spatial formation and trajectories"><div class="image-captions"><span>Formation</span><span>Trajectories</span><span>Combined output</span></div></div></section>
 
-  <section class="system section-pad" id="system">
-    <div class="section-index">04 / THE GENERATIVE SYSTEM</div><div class="system-intro"><p class="eyebrow">FROM INPUT TO IMAGE</p><h2>One system.<br><em>Four connected stages.</em></h2><p>UNBOUND is not a library of pre-drawn forms. It is a procedural system: a set of rules that constructs a new spatial composition from a seed, then reveals it through paths, particles and rendering.</p></div>
-    <div class="pipeline">
-      <article class="pipeline-step"><div class="step-top"><span>01</span><span>INPUT</span></div><div class="step-graphic seed-graphic"><b>863</b><i></i><i></i><i></i></div><div><h3>Seed</h3><h4>The beginning of possibility.</h4><p>A numerical seed establishes the initial conditions of a composition. It controls the deterministic choices made by the system, so the same seed can reproduce the same result while a different seed produces a new configuration.</p></div></article>
-      <article class="pipeline-step"><div class="step-top"><span>02</span><span>GEOMETRY</span></div><div class="step-graphic form-graphic"><i></i><i></i><i></i><i></i></div><div><h3>Formation</h3><h4>Geometry becomes structure.</h4><p>Procedural rules organise spatial surfaces and relationships. Forms develop folds, extensions and intersections, creating a composition with both underlying structure and organic irregularity.</p></div></article>
-      <article class="pipeline-step"><div class="step-top"><span>03</span><span>PATHS</span></div><div class="step-graphic path-graphic"><svg viewBox="0 0 300 160"><path d="M5 130 C70 10 95 150 145 75 S230 10 295 100 M5 45 C70 130 120 0 175 85 S250 150 295 25"/></svg></div><div><h3>Trajectory</h3><h4>Structure becomes movement.</h4><p>Paths travel through and around the generated forms, establishing direction, continuity and connection. Particle systems distributed along these routes make the movement visible.</p></div></article>
-      <article class="pipeline-step"><div class="step-top"><span>04</span><span>IMAGE</span></div><div class="step-graphic render-graphic"><div class="render-core"></div><span></span></div><div><h3>Rendering</h3><h4>Movement becomes image.</h4><p>The renderer translates the spatial data into a two-dimensional view. Camera perspective, depth, lighting, particle density and colour shape how the final composition is experienced.</p></div></article>
-    </div>
-  </section>
+<section class="section frame" id="process"><div class="section-heading full"><p class="label">04 / Development process</p><h2>Building the rules<br>behind the emergence.</h2><p class="section-intro">The system developed through a sequence of experiments. Each phase tested a different question about how a spatial formation should grow, connect and read as a coherent composition.</p></div>
+<div class="timeline">
+<article class="phase"><div class="phase-meta"><span>PHASE 01</span><span>FOUNDATION</span></div><div class="phase-copy"><h3>Establishing the spatial language</h3><p>Early work focused on the relationship between geometry, paths and particle distribution. The central challenge was to move beyond scattered points and establish formations with a recognisable sense of structure.</p><p class="phase-question">Question: how can procedural rules create a composition rather than a random cloud?</p></div><figure><img src="../../beyond-the-pixel/spatial-flow-prototype/proofs/front-stage-2.png" alt="Early structural formation proof"><figcaption>Initial structural study</figcaption></figure></article>
+<article class="phase"><div class="phase-meta"><span>PHASE 02</span><span>PATHS & FLOW</span></div><div class="phase-copy"><h3>Giving the structure direction</h3><p>Trajectories were developed as a distinct layer, allowing paths to move through and around the geometry. The work shifted from treating particles as isolated points to considering how they could trace a continuous current through space.</p><p class="phase-question">Question: how can paths connect the composition without overwhelming its form?</p></div><figure><img src="../../beyond-the-pixel/spatial-flow-prototype/proofs/trajectory-families.png" alt="Trajectory families proof"><figcaption>Trajectory families and path behaviour</figcaption></figure></article>
+<article class="phase"><div class="phase-meta"><span>PHASE 03.1</span><span>DENSITY & DEPTH</span></div><div class="phase-copy"><h3>Balancing density and legibility</h3><p>Particle counts and distribution were compared at multiple densities. The aim was to preserve the larger silhouette while allowing smaller details to emerge. Depth and occlusion studies helped establish how the structure reads from different camera angles.</p><p class="phase-question">Question: how much detail can the composition hold before its structure becomes unreadable?</p></div><figure><img src="../../beyond-the-pixel/spatial-flow-prototype/proofs/stage-3-1/density-comparison.png" alt="Particle density comparison"><figcaption>Density comparison studies</figcaption></figure></article>
+<article class="phase"><div class="phase-meta"><span>PHASE 03.2</span><span>STRUCTURAL DETAIL</span></div><div class="phase-copy"><h3>Refining openings, passages and branches</h3><p>Attention moved to the internal relationships of the formation: openings, passages, separations, reappearances and branching shoulders. These studies helped the composition read as an interconnected spatial object rather than a flat tangle of lines.</p><p class="phase-question">Question: how can the paths and surfaces feel connected while retaining distinct spatial depth?</p></div><figure><img src="../../beyond-the-pixel/spatial-flow-prototype/proofs/stage-3-2/comparison.png" alt="Structural detail comparison"><figcaption>Structural and detail comparison</figcaption></figure></article>
+<article class="phase"><div class="phase-meta"><span>PHASE 03.4</span><span>REFINEMENT</span></div><div class="phase-copy"><h3>Testing the form against itself</h3><p>Baseline and revised studies were compared across front, side and three-quarter views. The refinement work examined shoulder roots, side exits and close-up focus, checking that local improvements remained coherent in the full composition.</p><p class="phase-question">Question: do local refinements strengthen the whole structure from every viewpoint?</p></div><figure><img src="../../beyond-the-pixel/spatial-flow-prototype/proofs/stage-3-4b/full-comparison.png" alt="Full comparison of structural refinements"><figcaption>Baseline and revised formation comparison</figcaption></figure></article>
+<article class="phase"><div class="phase-meta"><span>PHASE 04</span><span>CAMERA & EXPERIENCE</span></div><div class="phase-copy"><h3>Making the composition explorable</h3><p>Camera studies and orbit sequences tested how the work could be understood as a three-dimensional field. The interface evolved to let viewers change seeds, switch visual layers, orbit around the form and move closer to inspect the particles.</p><p class="phase-question">Question: how can the viewer experience the work as a space, not only as a framed image?</p></div><figure><img src="../../beyond-the-pixel/spatial-flow-prototype/proofs/orbit-sheet.png" alt="Camera orbit sequence around the composition"><figcaption>Orbit and viewpoint studies</figcaption></figure></article>
+</div>
+<p class="note process-note">The phase labels follow the available development proof folders and studies. They document the progression of the spatial-flow work; they are not presented as a complete dated lab notebook.</p></section>
 
-  <section class="process section-pad" id="process">
-    <div class="section-index">05 / PROCESS & EXPERIMENTATION</div><div class="process-intro"><p class="eyebrow">A SYSTEM BUILT THROUGH ITERATION</p><h2>Finding the rules<br>behind the <em>emergence.</em></h2><p>The final visual language is the result of repeated testing: building a behaviour, observing what it produces, identifying what feels unresolved, and adjusting the system. The stages below describe the project's working methodology.</p></div>
-    <div class="timeline">
-      <article><span class="timeline-no">01</span><div><h3>Concept & research</h3><p>Define the central metaphor and gather references from Abstract Expressionism, generative art, spatial structures and natural systems. Establish the intended relationship between digital fragments and organic emergence.</p><div class="timeline-tags"><span>IDEATION</span><span>VISUAL RESEARCH</span><span>REFERENCES</span></div></div><span class="timeline-status">FOUNDATION</span></article>
-      <article><span class="timeline-no">02</span><div><h3>Algorithmic exploration</h3><p>Test how procedural rules can produce varied structures. Explore spatial organisation, growth behaviours, branching, folding, connections and controlled randomness.</p><div class="timeline-tags"><span>RULE SETS</span><span>GEOMETRY STUDIES</span><span>SEEDS</span></div></div><span class="timeline-status">EXPLORATION</span></article>
-      <article><span class="timeline-no">03</span><div><h3>Spatial formation</h3><p>Refine the relationship between surfaces and the overall composition. Examine how structures expand, intersect, separate and occupy three-dimensional space.</p><div class="timeline-tags"><span>FORM</span><span>STRUCTURE</span><span>COMPOSITION</span></div></div><span class="timeline-status">STRUCTURING</span></article>
-      <article><span class="timeline-no">04</span><div><h3>Trajectory & particle behaviour</h3><p>Develop paths that move through the spatial field. Test continuity, branching, particle distribution and density so the trajectories read as a coherent visual current.</p><div class="timeline-tags"><span>PATHS</span><span>PARTICLES</span><span>DENSITY</span></div></div><span class="timeline-status">MOVEMENT</span></article>
-      <article><span class="timeline-no">05</span><div><h3>Rendering & visual refinement</h3><p>Refine camera perspective, depth, particle appearance and colour treatment. Balance legibility and complexity so the final image retains both a sense of structure and expressive energy.</p><div class="timeline-tags"><span>CAMERA</span><span>LIGHT</span><span>COLOUR</span></div></div><span class="timeline-status">REFINEMENT</span></article>
-      <article><span class="timeline-no">06</span><div><h3>Iteration & selection</h3><p>Generate and compare seed variations, evaluate the compositions, and select works that best communicate the system's visual language. The archive presents outcomes from a shared set of rules.</p><div class="timeline-tags"><span>ITERATION</span><span>COMPARISON</span><span>CURATION</span></div></div><span class="timeline-status">OUTCOME</span></article>
-    </div>
-    <p class="process-note">PROCESS NOTE — This section describes the structure of the development process. Project-specific screenshots, dated iterations and code studies can be added as a visual research archive as they are selected.</p>
-  </section>
+<section class="section frame" id="iterations"><div class="section-heading full"><p class="label">05 / Iterations</p><h2>Compare the decisions,<br>not just the outcomes.</h2><p class="section-intro">The repository preserves visual evidence of the experiments: density tests, structural comparisons, isolated layers, camera views and close-up studies. These are working records of how the system was refined.</p></div>
+<div class="iteration-grid">
+<figure class="iteration large"><img src="../../beyond-the-pixel/spatial-flow-prototype/proofs/stage-3-1/density-4000-three-quarter-combined.png" alt="Four thousand particle density study"><figcaption><strong>Density / 4,000</strong><span>Three-quarter combined view</span></figcaption></figure>
+<figure class="iteration"><img src="../../beyond-the-pixel/spatial-flow-prototype/proofs/stage-3-1/density-8000-three-quarter-combined.png" alt="Eight thousand particle density study"><figcaption><strong>Density / 8,000</strong><span>Higher-density comparison</span></figcaption></figure>
+<figure class="iteration"><img src="../../beyond-the-pixel/spatial-flow-prototype/proofs/stage-3-2/aperture-map.png" alt="Aperture and opening map"><figcaption><strong>Openings & passages</strong><span>Internal spatial relationships</span></figcaption></figure>
+<figure class="iteration"><img src="../../beyond-the-pixel/spatial-flow-prototype/proofs/stage-3-4a/full-comparison.png" alt="Full comparison of refinement iterations"><figcaption><strong>Refinement / 3.4a</strong><span>Baseline against revised form</span></figcaption></figure>
+<figure class="iteration"><img src="../../beyond-the-pixel/spatial-flow-prototype/proofs/stage-3-4b/isolated-comparison.png" alt="Isolated structural comparison"><figcaption><strong>Isolated structures</strong><span>Checking local form changes</span></figcaption></figure>
+<figure class="iteration"><img src="../../beyond-the-pixel/spatial-flow-prototype/proofs/stage-3-4b/close-comparison.png" alt="Close-up comparison of the shoulder region"><figcaption><strong>Close-up studies</strong><span>Shoulder roots and side exits</span></figcaption></figure>
+</div></section>
 
-  <section class="archive section-pad" id="archive">
-    <div class="section-index">06 / SEED ARCHIVE</div><div class="archive-heading"><div><p class="eyebrow">VARIATIONS WITHIN ONE SYSTEM</p><h2>Every seed,<br>a different <em>emergence.</em></h2></div><p>The seed determines the initial conditions; the system determines the rules. Explore selected numerical starting points in the live generator.</p></div>
-    <div class="seed-grid">
-      <a class="seed-card" href="../?seed=863" target="_blank" rel="noopener"><div class="seed-art art-a"><i></i><i></i><i></i></div><span>SEED 863</span><b>Interwoven field ↗</b></a>
-      <a class="seed-card" href="../?seed=865" target="_blank" rel="noopener"><div class="seed-art art-b"><i></i><i></i><i></i></div><span>SEED 865</span><b>Spatial variation ↗</b></a>
-      <a class="seed-card" href="../?seed=482" target="_blank" rel="noopener"><div class="seed-art art-c"><i></i><i></i><i></i></div><span>SEED 482</span><b>Field study ↗</b></a>
-      <a class="seed-card" href="../?seed=597" target="_blank" rel="noopener"><div class="seed-art art-d"><i></i><i></i><i></i></div><span>SEED 597</span><b>Field study ↗</b></a>
-    </div>
-    <a class="text-link" href="../" target="_blank" rel="noopener">EXPLORE THE GENERATOR <span>↗</span></a>
-  </section>
+<section class="section frame" id="archive"><div class="section-heading full"><p class="label">06 / Seed archive</p><h2>One set of rules.<br>Different formations.</h2><p class="section-intro">A seed fixes the starting conditions, not a predetermined image. Explore selected outputs in the live generator.</p></div><div class="seed-grid">
+<a href="../?seed=216" target="_blank"><img src="../../spatial-particle-prototype/proofs/seed-216.png" alt="Seed 216 composition"><span>Seed 216 ↗</span></a>
+<a href="../?seed=337" target="_blank"><img src="../../spatial-particle-prototype/proofs/seed-337.png" alt="Seed 337 composition"><span>Seed 337 ↗</span></a>
+<a href="../?seed=482" target="_blank"><img src="../../spatial-particle-prototype/proofs/seed-482.png" alt="Seed 482 composition"><span>Seed 482 ↗</span></a>
+<a href="../?seed=597" target="_blank"><img src="../../spatial-particle-prototype/proofs/seed-597.png" alt="Seed 597 composition"><span>Seed 597 ↗</span></a>
+<a href="../?seed=718" target="_blank"><img src="../../spatial-particle-prototype/proofs/seed-718.png" alt="Seed 718 composition"><span>Seed 718 ↗</span></a>
+<a href="../?seed=863" target="_blank"><img src="../../spatial-particle-prototype/proofs/seed-863.png" alt="Seed 863 composition"><span>Seed 863 ↗</span></a>
+</div><a class="text-link" href="../?seed=863" target="_blank">Open the interactive generator ↗</a></section>
 
-  <section class="experience section-pad">
-    <div class="section-index">07 / INTERACTIVE EXPERIENCE</div><div class="experience-layout"><div><p class="eyebrow">ENTER THE SYSTEM</p><h2>Don't just look.<br><em>Move through it.</em></h2><p>The generator opens the composition as an explorable three-dimensional field. Change the seed to create another arrangement, switch between structural and trajectory views, adjust the colour treatment, and orbit or zoom through the particles.</p><a class="button-link" href="../" target="_blank" rel="noopener">OPEN THE GENERATOR <span>↗</span></a></div><div class="experience-list"><div><span>01</span><b>Generate</b><small>Change the seed and reveal another composition.</small></div><div><span>02</span><b>Inspect</b><small>Compare structure, trajectories and combined views.</small></div><div><span>03</span><b>Navigate</b><small>Orbit, pan and zoom into the particle field.</small></div><div><span>04</span><b>Customise</b><small>Explore colour gradients and camera angles.</small></div></div></div>
-  </section>
-
-  <section class="collection section-pad">
-    <div class="section-index">08 / COLLECTION & OUTPUT</div><div class="collection-layout"><div><p class="eyebrow">FROM DIGITAL FIELD TO PRINT</p><h2>Compositions<br>to <em>collect.</em></h2></div><div><p>The generated works can be selected, composed and prepared as high-resolution images. The print collection brings individual outcomes out of the interactive environment and presents them as standalone visual artefacts.</p><p>Selected seed compositions, print layouts and final production specifications will be gathered here as the collection is finalised.</p><a class="text-link" href="../" target="_blank" rel="noopener">VIEW THE PRESS & SHEET <span>↗</span></a></div></div>
-    <div class="collection-strip"><span>SEED-BASED</span><span>GENERATIVE</span><span>THREE-DIMENSIONAL</span><span>DETERMINISTIC</span><span>PRINT-READY</span></div>
-  </section>
-
-  <section class="closing">
-    <p class="eyebrow">UNBOUND / SPATIAL FLOW</p><h2>One system.<br><em>Infinite configurations.</em></h2><p>Between mathematical order and procedural chance, form becomes movement, movement becomes structure, and structure becomes image.</p><a class="button-link" href="../" target="_blank" rel="noopener">ENTER UNBOUND <span>↗</span></a>
-  </section>
-</main>
-<footer class="footer"><a class="wordmark" href="#top">UNBOUND<span>SPATIAL FLOW / GENERATIVE STUDY</span></a><span>AN EXPERIMENT IN GENERATIVE FORM</span><a href="#top">BACK TO TOP ↑</a></footer>
-<script src="./script.js"></script>
-</body></html>
+<section class="section frame split" id="prints"><div class="section-heading"><p class="label">07 / Prints</p><h2>From spatial study<br>to final image.</h2></div><div class="section-content"><p class="lead">The final compositions can be selected as standalone works, viewed from chosen camera angles and prepared for high-resolution output.</p><p>This section will hold the curated print collection as the final selection and print layouts are confirmed.</p><a class="button" href="../" target="_blank" rel="noopener">View Press & Sheet ↗</a></div></section>
+</main><footer class="footer frame"><span>UNBOUND · SPATIAL FLOW / GENERATIVE ART</span><a href="#work">Back to top ↑</a><span>CONCEPT · PROCESS · ITERATION · OUTPUT</span></footer>
+<script src="./script.js"></script></body></html>
