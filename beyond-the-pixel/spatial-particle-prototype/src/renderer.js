@@ -68,7 +68,8 @@ export function createRenderer(gl) {
   const uniforms = Object.fromEntries(["eye", "side", "up", "direction", "focal", "height",
     "distance", "isolation", "view", "paletteA", "paletteB"].map(name => [name, gl.getUniformLocation(shader, name)]));
   const background = [0, 0, 0, 1];
-  let count = 0, camera, view = 0, isolation = -1, depthWidth = 0, depthHeight = 0;\n  let paletteA = [0.16, 0.29, 0.49], paletteB = [0.86, 0.94, 1.0];
+  let count = 0, camera, view = 0, isolation = -1, depthWidth = 0, depthHeight = 0;
+  let paletteA = [0.16, 0.29, 0.49], paletteB = [0.86, 0.94, 1.0];
   gl.bindVertexArray(attributes);
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
   [[3, 0], [3, 12], [4, 24]].forEach(([size, offset], i) => {
@@ -82,7 +83,8 @@ export function createRenderer(gl) {
       gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW);
       count = points.length / 10;
     },
-    setCamera(next, rendering = 0, index = -1) { camera = next; view = rendering; isolation = index; },\n    setPalette(a, b) { paletteA = a; paletteB = b; },
+    setCamera(next, rendering = 0, index = -1) { camera = next; view = rendering; isolation = index; },
+    setPalette(a, b) { paletteA = a; paletteB = b; },
     draw(width, height, destination = null) {
       bindTarget(gl, destination);
       if (destination) {
@@ -105,7 +107,9 @@ export function createRenderer(gl) {
       gl.uniform1f(uniforms.height, height);
       gl.uniform1f(uniforms.distance, camera.distance);
       gl.uniform1f(uniforms.isolation, isolation);
-      gl.uniform1i(uniforms.view, view);      gl.uniform3fv(uniforms.paletteA, paletteA);      gl.uniform3fv(uniforms.paletteB, paletteB);
+      gl.uniform1i(uniforms.view, view);
+      gl.uniform3fv(uniforms.paletteA, paletteA);
+      gl.uniform3fv(uniforms.paletteB, paletteB);
       gl.bindVertexArray(attributes);
       gl.drawArrays(gl.POINTS, 0, count);
       gl.bindVertexArray(null);
