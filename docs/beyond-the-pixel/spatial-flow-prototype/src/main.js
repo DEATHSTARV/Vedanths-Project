@@ -83,7 +83,7 @@ async function start() {
     const target = baseCamera.target.map((value,i) =>
       value + baseCamera.side[i] * panX * scale + baseCamera.up[i] * panY * scale
     );
-    const distance = baseCamera.distance * zoomFactor;
+    const distance = Math.max(0.12, baseCamera.distance * zoomFactor);
     const eye = target.map((value,i) => value + baseCamera.direction[i] * distance);
     camera = { ...baseCamera, target, eye, distance };
   }
@@ -126,7 +126,7 @@ async function start() {
         configureLayers(Boolean(flow));
         updateSeedControls();
         draw();
-        status.textContent = "Seed " + seed + " · Drag to orbit · Shift/right-drag to pan · Use zoom slider to inspect detail";
+        status.textContent = "Seed " + seed + " · Drag to orbit · Shift/right-drag to pan · Scroll or use zoom slider to move through particles · Drag to orbit · Shift/right-drag to pan";
         document.documentElement.dataset.result = "ready";
         const url = new URL(location.href);
         url.searchParams.set("seed", String(seed));
@@ -340,9 +340,18 @@ async function start() {
   };
 
   element("zoomControl").addEventListener("input", event => {
-    zoomFactor = Number(event.target.value);
+    zoomFactor = Math.max(0.012, Math.min(3.2, Number(event.target.value)));
     updateZoomLabel(); draw();
   });
+  canvas.addEventListener("wheel", event => {
+    event.preventDefault();
+    if (exporting || sheetBusy) return;
+    const sensitivity = 0.0015;
+    zoomFactor = Math.max(0.012, Math.min(3.2, zoomFactor * Math.exp(event.deltaY * sensitivity)));
+    element("zoomControl").value = String(zoomFactor);
+    updateZoomLabel();
+    draw();
+  }, { passive: false });
   canvas.addEventListener("contextmenu", event => event.preventDefault());
   canvas.onpointerdown = event => {
     const pan = event.button === 2 || event.shiftKey;
@@ -360,8 +369,8 @@ async function start() {
     if (!drag || event.pointerId !== drag.id || exporting) return;
     const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
     if (drag.pan) {
-      panX = drag.panX - dx / Math.max(1, canvas.clientWidth) * 2.2 / zoomFactor;
-      panY = drag.panY + dy / Math.max(1, canvas.clientHeight) * 2.2 / zoomFactor;
+      panX = drag.panX - dx / Math.max(1, canvas.clientWidth) * 2.2 * zoomFactor;
+      panY = drag.panY + dy / Math.max(1, canvas.clientHeight) * 2.2 * zoomFactor;
     } else {
       const a = drag.yaw - dx * .009;
       const e = pitch(drag.rise + dy * .009);
