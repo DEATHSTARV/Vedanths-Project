@@ -166,7 +166,9 @@ async function start() {
       else hue = 60 * ((r - g) / delta + 4);
     }
     if (hue < 0) hue += 360;
-    canvas.style.filter = "hue-rotate(" + (hue - 215) + "deg)";
+    const rotation = (hue - 215) + "deg";
+    canvas.style.filter = "hue-rotate(" + rotation + ")";
+    document.documentElement.style.setProperty("--art-hue", rotation);
   };
   colorPicker.addEventListener("input", () => applyPalette(colorPicker.value));
   applyPalette(colorPicker.value);
@@ -264,6 +266,7 @@ async function start() {
         const image = document.createElement("img");
         image.alt = "Seed " + itemSeed + " spatial composition";
         image.src = canvas.toDataURL("image/jpeg", .82);
+        image.style.filter = "invert(1) hue-rotate(var(--art-hue, 0deg))";
         const card = document.createElement("div");
         card.className = "seed-card" + (itemSeed === seed ? " active" : "");
         const choose = document.createElement("button");
@@ -271,6 +274,7 @@ async function start() {
         choose.onclick = () => {
           panel.hidden = true; toggle.textContent = "Sheet";
           toggle.setAttribute("aria-expanded", "false");
+          document.documentElement.classList.remove("sheet-open");
           loadSeed(itemSeed);
         };
         card.append(image, choose); grid.append(card);
@@ -293,7 +297,11 @@ async function start() {
       panel.hidden = true;
       element("toggleSheet").textContent = "Sheet";
       element("toggleSheet").setAttribute("aria-expanded", "false");
-    } else renderSheet();
+      document.documentElement.classList.remove("sheet-open");
+    } else {
+      document.documentElement.classList.add("sheet-open");
+      renderSheet();
+    }
   };
   element("sheetPrev").onclick = () => {
     if (sheetPage > 0) { sheetPage--; renderSheet(); }
