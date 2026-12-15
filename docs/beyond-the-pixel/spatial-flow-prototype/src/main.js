@@ -8,16 +8,7 @@ import { exportProofs } from "./proofs.js";
 import { buildTendrils } from "./tendrils.js";
 
 const element = id => document.getElementById(id);
-const HISTORY_KEY = "beyond-the-pixel.seed-history.v1";
 const MAX_SEED = 999999999;
-const readJSON = (key, fallback) => {
-  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
-  catch { return fallback; }
-};
-const writeJSON = (key, value) => {
-  try { localStorage.setItem(key, JSON.stringify(value)); }
-  catch (error) { console.warn("Could not persist seed history:", error); }
-};
 const validSeed = value => Number.isSafeInteger(Number(value)) && Number(value) > 0 && Number(value) <= MAX_SEED;
 
 async function start() {
@@ -32,28 +23,18 @@ async function start() {
   let seed = validSeed(query.get("seed")) ? Number(query.get("seed")) : 863;
   let scene, flow, agents, stage, camera, tendrils;
   let seconds = 0, last = 0, request = 0, playing = false, exporting = false;
-  let history = readJSON(HISTORY_KEY, [863]);
-  if (!Array.isArray(history) || !history.every(validSeed)) history = [863];
-  let historyIndex = Math.max(0, history.lastIndexOf(seed));
-  if (historyIndex === -1) { history = [seed]; historyIndex = 0; }
   let sheetPage = 0;
   let sheetBusy = false;
 
   const review = element("proofs"), play = element("play");
   const controls = [review, layer, view, play, element("prevSeed"), element("nextSeed"),
-    element("randomSeed"), element("goSeed"), element("downloadJpg"), element("toggleSheet"),
+    element("randomSeed"), element("downloadJpg"), element("toggleSheet"),
     element("sheetPrev"), element("sheetNext")];
-
-  function updateHistory() {
-    writeJSON(HISTORY_KEY, history.slice(-100));
-    element("prevSeed").disabled = historyIndex <= 0;
-    element("nextSeed").disabled = historyIndex >= history.length - 1;
-  }
 
   function updateSeedControls() {
     title.textContent = "Seed " + seed + " · Spatial flow";
-    seedInput.value = String(seed);
-    updateHistory();
+    element("prevSeed").disabled = seed <= 1;
+    element("nextSeed").disabled = seed >= MAX_SEED;
   }
 
   function configureLayers(hasFlow) {
@@ -109,15 +90,7 @@ async function start() {
     if (playing) request = requestAnimationFrame(animate);
   }
 
-  function recordSeed(next) {
-    history = history.slice(0, historyIndex + 1);
-    if (history.at(-1) !== next) history.push(next);
-    if (history.length > 100) history.shift();
-    historyIndex = history.length - 1;
-    updateHistory();
-  }
-
-  function loadSeed(next, addHistory = true) {
+  function loadSeed(next) {
     if (!validSeed(next)) {
       status.textContent = "Enter a whole-number seed between 1 and " + MAX_SEED + ".";
       return;
@@ -142,7 +115,6 @@ async function start() {
         camera = reviewCamera(scene, view.value);
         configureLayers(Boolean(flow));
         updateSeedControls();
-        if (addHistory) recordSeed(seed);
         draw();
         status.textContent = flow
           ? "Seed 863 · Drag to orbit · Play to move points along the fixed paths"
@@ -172,26 +144,32 @@ async function start() {
   };
   layer.onchange = () => draw();
   view.onchange = () => { camera = reviewCamera(scene, view.value); draw(); };
-  element("prevSeed").onclick = () => {
-    if (historyIndex > 0) {
-      historyIndex--;
-      loadSeed(history[historyIndex], false);
-    }
-  };
-  element("nextSeed").onclick = () => {
-    if (historyIndex < history.length - 1) {
-      historyIndex++;
-      loadSeed(history[historyIndex], false);
-    }
-  };
+  element("prevSeed").onclick = () => loadSeed(Math.max(1, seed - 1));
+  element("nextSeed").onclick = () => loadSeed(Math.min(MAX_SEED, seed + 1));
   element("randomSeed").onclick = () => {
     let next;
     do { next = 1 + Math.floor(Math.random() * MAX_SEED); }
     while (history.includes(next));
     loadSeed(next);
   };
-  element("goSeed").onclick = () => loadSeed(seedInput.value);
-  seedInput.onkeydown = event => { if (event.key === "Enter") loadSeed(seedInput.value); };
+  const colorPicker = element("colorPicker");
+  const applyPalette = hex => {
+    const value = hex.replace("#", "");
+    const r = parseInt(value.slice(0, 2), 16) / 255;
+    const g = parseInt(value.slice(2, 4), 16) / 255;
+    const b = parseInt(value.slice(4, 6), 16) / 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b), delta = max - min;
+    let hue = 215;
+    if (delta) {
+      if (max === r) hue = 60 * (((g - b) / delta) % 6);
+      else if (max === g) hue = 60 * ((b - r) / delta + 2);
+      else hue = 60 * ((r - g) / delta + 4);
+    }
+    if (hue < 0) hue += 360;
+    canvas.style.filter = "hue-rotate(" + (hue - 215) + "deg)";
+  };
+  colorPicker.addEventListener("input", () => applyPalette(colorPicker.value));
+  applyPalette(colorPicker.value);
 
 
   function setJpegDensity(bytes, dpi = 300) {
@@ -270,13 +248,13 @@ async function start() {
     toggle.setAttribute("aria-expanded", "true");
     toggle.textContent = "Hide sheet";
     const saved = { width: canvas.width, height: canvas.height, camera, seed, scene, flow, agents, tendrils };
-    const firstSeed = sheetPage * 12 + 1;
-    element("sheetPage").textContent = "Seeds " + firstSeed + "–" + (firstSeed + 11);
+    const firstSeed = sheetPage * 20 + 1;
+    element("sheetPage").textContent = "Seeds " + firstSeed + "–" + (firstSeed + 19);
     grid.replaceChildren();
     status.textContent = "Rendering seed thumbnails…";
     try {
       canvas.width = 180; canvas.height = 320;
-      for (let i = 0; i < 12; i++) {
+      for (let i = 0; i < 20; i++) {
         const itemSeed = firstSeed + i;
         const itemScene = generateScene(itemSeed, "interwoven");
         const itemCamera = reviewCamera(itemScene, view.value);
@@ -321,7 +299,7 @@ async function start() {
     if (sheetPage > 0) { sheetPage--; renderSheet(); }
   };
   element("sheetNext").onclick = () => {
-    if (sheetPage < Math.floor((MAX_SEED - 1) / 12)) { sheetPage++; renderSheet(); }
+    if (sheetPage < Math.floor((MAX_SEED - 1) / 20)) { sheetPage++; renderSheet(); }
   };
 
   canvas.onpointerdown = event => {
@@ -369,7 +347,7 @@ async function start() {
     }
   };
 
-  loadSeed(seed, false);
+  loadSeed(seed);
   if (query.has("export")) review.click();
 }
 try { await start(); }
