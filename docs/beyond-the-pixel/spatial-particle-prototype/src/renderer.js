@@ -11,6 +11,7 @@ uniform float focal, height, distance, isolation;
 uniform int view;
 out vec3 ink;
 out float opacity;
+out float focusBlur;
 vec3 colors(float id){
   return .42+.54*cos(6.283*(id*.174+vec3(.02,.31,.62)));
 }
@@ -20,14 +21,20 @@ void main(){
   float near=.12, far=70.;
   gl_Position=vec4(dot(q,side)*focal/${aspect.toFixed(2)}, dot(q,up)*focal,
     (far+near)/(far-near)*z-2.*far*near/(far-near),z);
-  float scale=clamp(distance/max(.14,z),.44,2.4);
-  float forward=clamp(1.10+(distance-z)*.20,.63,1.31);
+  float scale=clamp(distance/max(.14,z),.48,2.9);
+  float depth01=clamp(z/max(distance*1.55,.1),0.,1.);
+  float front=1.-smoothstep(.12,.52,depth01);
+  float back=smoothstep(.48,.96,depth01);
+  float depthLight=mix(1.10,.52,depth01);
   float light=.52+.48*abs(dot(normal,normalize(vec3(-.49,.68,.50))));
-  float strength=clamp(material.y*light*forward,0.,1.);
+  float strength=clamp(material.y*light*depthLight,0.,1.);
   float cool=smoothstep(.22,.90,strength);
-  ink=mix(vec3(.16,.29,.49),vec3(.86,.94,1.),cool);
-  opacity=material.z*(.50+strength*.63)*clamp(forward,.45,1.16);
-  gl_PointSize=clamp(material.x*height/1000.*scale,1.05,15.);
+  ink=mix(vec3(.12,.23,.39),vec3(.88,.94,1.),cool);
+  // A restrained photographic focus plane: foreground and far field soften,
+  // while the central volume retains crisp square pixel edges.
+  focusBlur=clamp(abs(z-distance*.96)/(distance*.52),0.,1.);
+  opacity=material.z*(.54+strength*.68)*mix(1.04,.40,depth01);
+  gl_PointSize=clamp(material.x*height/1000.*scale,1.0,19.);
   if(view==1){
     float family=fract(material.w*.173);
     ink=mix(vec3(.20,.36,.59),vec3(.72,.86,1.),smoothstep(.12,.88,family));
@@ -45,14 +52,16 @@ const fragment = `#version 300 es
 precision highp float;
 in vec3 ink;
 in float opacity;
+in float focusBlur;
 out vec4 color;
 void main(){
   vec2 pixel=abs(gl_PointCoord-.5)*2.;
   float edge=max(pixel.x,pixel.y);
-  if(edge>.96) discard;
-  float core=1.-smoothstep(.72,.96,edge);
-  float halo=(1.-smoothstep(.70,1.0,length(pixel)))*.16;
-  float alpha=opacity*(core+halo)*(1.-.08*step(.82,edge));
+  float softness=mix(.96,.72,focusBlur);
+  if(edge>1.0) discard;
+  float core=1.-smoothstep(softness,1.0,edge);
+  float halo=(1.-smoothstep(.56,1.0,length(pixel)))*mix(.12,.27,focusBlur);
+  float alpha=opacity*(core+halo);
   color=vec4(ink*alpha,alpha);
 }`;
 
@@ -90,6 +99,7 @@ export function createRenderer(gl) {
       gl.clearColor(...background);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.enable(gl.DEPTH_TEST);
+      gl.depthMask(false);
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.useProgram(shader);
@@ -102,6 +112,7 @@ export function createRenderer(gl) {
       gl.bindVertexArray(attributes);
       gl.drawArrays(gl.POINTS, 0, count);
       gl.bindVertexArray(null);
+      gl.depthMask(true);
       gl.disable(gl.BLEND);
       gl.disable(gl.DEPTH_TEST);
       if (destination) gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, null);
