@@ -224,7 +224,7 @@ async function start() {
     if (sheetBusy || exporting) return;
     sheetBusy = true;
     const panel = element("sheetPanel"), grid = element("sheetGrid");
-    const toggle = element("toggleSheet");
+    const toggle = element("toggleSheet"), mode = element("sheetMode")?.value || "structure";
     panel.hidden = false;
     toggle.setAttribute("aria-expanded", "true");
     toggle.textContent = "Hide sheet";
@@ -232,29 +232,41 @@ async function start() {
     const firstSeed = sheetPage * 20 + 1;
     element("sheetPage").textContent = "Seeds " + firstSeed + "–" + (firstSeed + 19);
     grid.replaceChildren();
-    status.textContent = "Preparing seed thumbnails…";
+    status.textContent = "Preparing " + mode + " thumbnails…";
     try {
       canvas.width = 150; canvas.height = 267;
       for (let i = 0; i < 20; i++) {
         const itemSeed = firstSeed + i;
-        const cacheKey = itemSeed + "|" + view.value;
+        const cacheKey = itemSeed + "|" + view.value + "|" + mode;
         let imageUrl = thumbnailCache.get(cacheKey);
         if (!imageUrl) {
-          // Yield between seeds so the page stays responsive and thumbnails appear progressively.
           await new Promise(resolve => requestAnimationFrame(resolve));
           const itemScene = itemSeed === saved.seed ? saved.scene : generateScene(itemSeed, "interwoven");
-          const itemCamera = reviewCamera(itemScene, view.value);
-          renderer.upload(itemScene.points);
-          renderer.setCamera(itemCamera, 0);
+          const itemFlow = itemSeed === 863 ? buildFlow(itemScene) : buildGeneratedFlow(itemScene);
+          const itemAgents = schedule(itemFlow.paths, itemSeed);
+          const itemTendrils = itemSeed === saved.seed ? saved.tendrils : buildTendrils(itemScene, itemSeed);
+          let points;
+          if (mode === "trajectories") points = pointBuffer(itemAgents, 0);
+          else if (mode === "combined") {
+            points = new Float32Array(itemScene.points.length + pointBuffer(itemAgents, 0).length + itemTendrils.length);
+            points.set(itemScene.points);
+            points.set(pointBuffer(itemAgents, 0), itemScene.points.length);
+            points.set(itemTendrils, itemScene.points.length + pointBuffer(itemAgents, 0).length);
+          } else {
+            points = new Float32Array(itemScene.points.length + itemTendrils.length);
+            points.set(itemScene.points);
+            points.set(itemTendrils, itemScene.points.length);
+          }
+          renderer.upload(points);
+          renderer.setCamera(reviewCamera(itemScene, view.value), 0);
           renderer.draw(canvas.width, canvas.height);
-          imageUrl = canvas.toDataURL("image/jpeg", .78);
+          imageUrl = canvas.toDataURL("image/jpeg", .80);
           thumbnailCache.set(cacheKey, imageUrl);
-          if (thumbnailCache.size > 120) thumbnailCache.delete(thumbnailCache.keys().next().value);
+          if (thumbnailCache.size > 240) thumbnailCache.delete(thumbnailCache.keys().next().value);
         }
         const image = document.createElement("img");
-        image.alt = "Seed " + itemSeed + " spatial composition";
-        image.loading = "lazy";
-        image.src = imageUrl;
+        image.alt = "Seed " + itemSeed + " " + mode + " preview";
+        image.loading = "lazy"; image.src = imageUrl;
         const card = document.createElement("div");
         card.className = "seed-card" + (itemSeed === seed ? " active" : "");
         const choose = document.createElement("button");
@@ -266,9 +278,9 @@ async function start() {
           loadSeed(itemSeed);
         };
         card.append(image, choose); grid.append(card);
-        status.textContent = "Preparing thumbnails · " + (i + 1) + " / 20";
+        status.textContent = "Preparing " + mode + " thumbnails · " + (i + 1) + " / 20";
       }
-      status.textContent = "Choose a seed to open its full render.";
+      status.textContent = "Showing " + mode + " · Choose a seed to open its full render.";
     } catch (error) {
       status.textContent = "Sheet preview failed: " + error.message;
       console.error(error);
@@ -279,6 +291,11 @@ async function start() {
       draw(); sheetBusy = false;
     }
   }
+
+  element("sheetMode")?.addEventListener("change", () => {
+    thumbnailCache.clear();
+    renderSheet();
+  });
 
   element("toggleSheet").onclick = () => {
     const panel = element("sheetPanel");
