@@ -8,14 +8,12 @@ import { exportProofs } from "./proofs.js";
 import { buildTendrils } from "./tendrils.js";
 
 const element = id => document.getElementById(id);
-const COLLECTION_KEY = "beyond-the-pixel.collection.v1";
 const HISTORY_KEY = "beyond-the-pixel.seed-history.v1";
 const MAX_SEED = 999999999;
 const readJSON = (key, fallback) => {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
   catch { return fallback; }
 };
-const writeJSON = (key, value) => localStorage.setItem(key, JSON.stringify(value));
 const validSeed = value => Number.isSafeInteger(Number(value)) && Number(value) > 0 && Number(value) <= MAX_SEED;
 
 async function start() {
@@ -34,44 +32,13 @@ async function start() {
   if (!Array.isArray(history) || !history.every(validSeed)) history = [863];
   let historyIndex = Math.max(0, history.lastIndexOf(seed));
   if (historyIndex === -1) { history = [seed]; historyIndex = 0; }
-  let collection = readJSON(COLLECTION_KEY, []);
-  if (!Array.isArray(collection)) collection = [];
+  let sheetPage = 0;
+  let sheetBusy = false;
 
   const review = element("proofs"), play = element("play");
   const controls = [review, layer, view, play, element("prevSeed"), element("nextSeed"),
-    element("randomSeed"), element("goSeed"), element("saveSeed")];
-
-  function updateCollection() {
-    collection = collection.filter(validSeed).slice(0, 10);
-    writeJSON(COLLECTION_KEY, collection);
-    const list = element("collectionList");
-    list.replaceChildren();
-    element("collectionCount").textContent = collection.length + " / 10 saved";
-    if (!collection.length) {
-      const empty = document.createElement("p");
-      empty.className = "empty";
-      empty.textContent = "Your saved artworks will appear here.";
-      list.append(empty);
-      return;
-    }
-    collection.forEach((saved, index) => {
-      const row = document.createElement("div");
-      row.className = "saved-row";
-      const open = document.createElement("button");
-      open.type = "button";
-      open.className = "text-button";
-      open.textContent = String(index + 1).padStart(2, "0") + "  Seed " + saved;
-      open.onclick = () => loadSeed(saved, true);
-      const remove = document.createElement("button");
-      remove.type = "button";
-      remove.className = "remove-button";
-      remove.textContent = "×";
-      remove.setAttribute("aria-label", "Remove seed " + saved);
-      remove.onclick = () => { collection = collection.filter(value => value !== saved); updateCollection(); };
-      row.append(open, remove);
-      list.append(row);
-    });
-  }
+    element("randomSeed"), element("goSeed"), element("downloadJpg"), element("toggleSheet"),
+    element("sheetPrev"), element("sheetNext")];
 
   function updateHistory() {
     writeJSON(HISTORY_KEY, history.slice(-100));
@@ -82,9 +49,6 @@ async function start() {
   function updateSeedControls() {
     title.textContent = "Seed " + seed + " · Spatial flow";
     seedInput.value = String(seed);
-    element("saveSeed").disabled = collection.includes(seed) || collection.length >= 10;
-    element("saveSeed").textContent = collection.includes(seed) ? "Saved" :
-      collection.length >= 10 ? "Collection full" : "Save artwork";
     updateHistory();
   }
 
@@ -191,7 +155,6 @@ async function start() {
         exporting = false;
         for (const control of controls) control.disabled = false;
         updateSeedControls();
-        updateCollection();
       }
     });
   }
@@ -225,16 +188,136 @@ async function start() {
   };
   element("goSeed").onclick = () => loadSeed(seedInput.value);
   seedInput.onkeydown = event => { if (event.key === "Enter") loadSeed(seedInput.value); };
-  element("saveSeed").onclick = () => {
-    if (collection.includes(seed)) return;
-    if (collection.length >= 10) {
-      status.textContent = "Your collection is full. Remove a seed before saving another.";
-      return;
+
+
+  function setJpegDensity(bytes, dpi = 300) {
+    // Write standard JFIF density metadata so the JPEG advertises 300 pixels/inch.
+    for (let i = 2; i < Math.min(bytes.length - 16, 64);) {
+      if (bytes[i] !== 0xff) break;
+      const marker = bytes[i + 1], length = (bytes[i + 2] << 8) | bytes[i + 3];
+      if (marker === 0xe0 && length >= 16 &&
+          String.fromCharCode(...bytes.subarray(i + 4, i + 9)) === "JFIF\0") {
+        bytes[i + 11] = 1;
+        bytes[i + 12] = (dpi >> 8) & 255; bytes[i + 13] = dpi & 255;
+        bytes[i + 14] = (dpi >> 8) & 255; bytes[i + 15] = dpi & 255;
+        return bytes;
+      }
+      if (length < 2) break;
+      i += 2 + length;
     }
-    collection.push(seed);
-    updateCollection();
-    updateSeedControls();
-    status.textContent = "Seed " + seed + " saved to your collection.";
+    return bytes;
+  }
+
+  function saveBlob(blob, filename) {
+    const url = URL.createObjectURL(blob), link = document.createElement("a");
+    link.href = url; link.download = filename; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  element("downloadJpg").onclick = async () => {
+    if (exporting) return;
+    exporting = true; pause();
+    const original = { width: canvas.width, height: canvas.height };
+    for (const control of controls) control.disabled = true;
+    status.textContent = "Rendering 2700 × 4800 JPEG at 300 DPI…";
+    try {
+      canvas.width = 2700; canvas.height = 4800;
+      renderer.upload(population(layer.value, seconds));
+      renderer.setCamera(camera, layer.value === "families" ? 1 : 0);
+      renderer.draw(canvas.width, canvas.height);
+      const raw = await new Promise((resolve, reject) => canvas.toBlob(
+        blob => blob ? resolve(blob) : reject(new Error("JPEG export failed.")), "image/jpeg", .96));
+      const bytes = setJpegDensity(new Uint8Array(await raw.arrayBuffer()), 300);
+      saveBlob(new Blob([bytes], { type: "image/jpeg" }), "unbound-seed-" + seed + "-300dpi.jpg");
+      status.textContent = "Downloaded seed " + seed + " · 2700 × 4800 px · JPEG · 300 DPI";
+    } catch (error) {
+      status.textContent = error.message; console.error(error);
+    } finally {
+      canvas.width = original.width; canvas.height = original.height;
+      exporting = false;
+      for (const control of controls) control.disabled = false;
+      draw();
+    }
+  };
+
+  function seedPopulation(targetScene, targetSeed, mode = "combined") {
+    if (targetSeed === 863) {
+      const targetFlow = buildFlow(targetScene);
+      const targetAgents = schedule(targetFlow.paths, targetSeed);
+      const targetTendrils = buildTendrils(targetScene, targetSeed);
+      const dots = pointBuffer(targetAgents, 0);
+      const output = new Float32Array(targetScene.points.length + dots.length + targetTendrils.length);
+      output.set(targetScene.points); output.set(dots, targetScene.points.length);
+      output.set(targetTendrils, targetScene.points.length + dots.length);
+      return output;
+    }
+    const targetTendrils = buildTendrils(targetScene, targetSeed);
+    const output = new Float32Array(targetScene.points.length + targetTendrils.length);
+    output.set(targetScene.points); output.set(targetTendrils, targetScene.points.length);
+    return output;
+  }
+
+  async function renderSheet() {
+    if (sheetBusy || exporting) return;
+    sheetBusy = true;
+    const panel = element("sheetPanel"), grid = element("sheetGrid");
+    const toggle = element("toggleSheet");
+    panel.hidden = false;
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.textContent = "Hide sheet";
+    const saved = { width: canvas.width, height: canvas.height, camera, seed, scene, flow, agents, tendrils };
+    const firstSeed = sheetPage * 12 + 1;
+    element("sheetPage").textContent = "Seeds " + firstSeed + "–" + (firstSeed + 11);
+    grid.replaceChildren();
+    status.textContent = "Rendering seed thumbnails…";
+    try {
+      canvas.width = 180; canvas.height = 320;
+      for (let i = 0; i < 12; i++) {
+        const itemSeed = firstSeed + i;
+        const itemScene = generateScene(itemSeed, "interwoven");
+        const itemCamera = reviewCamera(itemScene, view.value);
+        renderer.upload(seedPopulation(itemScene, itemSeed));
+        renderer.setCamera(itemCamera, 0);
+        renderer.draw(180, 320);
+        const image = document.createElement("img");
+        image.alt = "Seed " + itemSeed + " spatial composition";
+        image.src = canvas.toDataURL("image/jpeg", .82);
+        const card = document.createElement("div");
+        card.className = "seed-card" + (itemSeed === seed ? " active" : "");
+        const choose = document.createElement("button");
+        choose.type = "button"; choose.textContent = "Seed " + itemSeed;
+        choose.onclick = () => {
+          panel.hidden = true; toggle.textContent = "Sheet";
+          toggle.setAttribute("aria-expanded", "false");
+          loadSeed(itemSeed);
+        };
+        card.append(image, choose); grid.append(card);
+      }
+      status.textContent = "Choose a seed to open its full render.";
+    } catch (error) {
+      status.textContent = "Sheet preview failed: " + error.message;
+      console.error(error);
+    } finally {
+      canvas.width = saved.width; canvas.height = saved.height;
+      camera = saved.camera; scene = saved.scene; flow = saved.flow;
+      agents = saved.agents; tendrils = saved.tendrils;
+      draw(); sheetBusy = false;
+    }
+  }
+
+  element("toggleSheet").onclick = () => {
+    const panel = element("sheetPanel");
+    if (!panel.hidden) {
+      panel.hidden = true;
+      element("toggleSheet").textContent = "Sheet";
+      element("toggleSheet").setAttribute("aria-expanded", "false");
+    } else renderSheet();
+  };
+  element("sheetPrev").onclick = () => {
+    if (sheetPage > 0) { sheetPage--; renderSheet(); }
+  };
+  element("sheetNext").onclick = () => {
+    if (sheetPage < Math.floor((MAX_SEED - 1) / 12)) { sheetPage++; renderSheet(); }
   };
 
   canvas.onpointerdown = event => {
@@ -282,7 +365,6 @@ async function start() {
     }
   };
 
-  updateCollection();
   loadSeed(seed, false);
   if (query.has("export")) review.click();
 }
