@@ -153,6 +153,7 @@ async function start() {
     loadSeed(next);
   };
   const colorPicker = element("colorPicker");
+  let paletteRotation = 0;
   const applyPalette = hex => {
     const value = hex.replace("#", "");
     const r = parseInt(value.slice(0, 2), 16) / 255;
@@ -166,7 +167,8 @@ async function start() {
       else hue = 60 * ((r - g) / delta + 4);
     }
     if (hue < 0) hue += 360;
-    const rotation = (hue - 215) + "deg";
+    paletteRotation = hue - 215;
+    const rotation = paletteRotation + "deg";
     canvas.style.filter = "hue-rotate(" + rotation + ")";
     document.documentElement.style.setProperty("--art-hue", rotation);
   };
@@ -211,7 +213,17 @@ async function start() {
       renderer.draw(canvas.width, canvas.height);
       const raw = await new Promise((resolve, reject) => canvas.toBlob(
         blob => blob ? resolve(blob) : reject(new Error("JPEG export failed.")), "image/jpeg", .96));
-      const bytes = setJpegDensity(new Uint8Array(await raw.arrayBuffer()), 300);
+      const bitmap = await createImageBitmap(raw);
+      const processed = document.createElement("canvas");
+      processed.width = bitmap.width; processed.height = bitmap.height;
+      const context = processed.getContext("2d");
+      context.filter = "hue-rotate(" + paletteRotation + "deg)";
+      context.drawImage(bitmap, 0, 0);
+      bitmap.close();
+      const colored = await new Promise((resolve, reject) => processed.toBlob(
+        blob => blob ? resolve(blob) : reject(new Error("Could not apply the selected colour.")),
+        "image/jpeg", .96));
+      const bytes = setJpegDensity(new Uint8Array(await colored.arrayBuffer()), 300);
       saveBlob(new Blob([bytes], { type: "image/jpeg" }), "unbound-seed-" + seed + "-300dpi.jpg");
       status.textContent = "Downloaded seed " + seed + " · 2700 × 4800 px · JPEG · 300 DPI";
     } catch (error) {
