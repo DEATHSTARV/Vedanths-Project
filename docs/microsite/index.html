@@ -27,7 +27,11 @@
 </div></div>
 
 <h3 class="archive-title">Development phases</h3>
-<div class="timeline">
+<div class="phase-navigator" aria-label="Explore the development phases">
+<div class="phase-nav-top"><span class="label">Explore the process</span><span id="phase-count">01 / 05</span></div>
+<div class="phase-nav-buttons"><button class="active" data-phase="0">01 Composition</button><button data-phase="1">02 Growth</button><button data-phase="2">03 Density</button><button data-phase="3">04 Trajectories</button><button data-phase="4">05 Spatial depth</button></div>
+<p id="phase-nav-description">Begin with the overall spatial plan: the placement of masses, pathways and negative space.</p>
+</div><div class="timeline">
 <article class="phase"><div class="phase-meta"><span>PHASE 01</span><span>COMPOSITION</span></div><div class="phase-copy"><h3>Establishing the spatial plan</h3><p>The first stage defined the broad composition before individual forms were grown. Seeds determined the arrangement of routes, clusters, secondary regions and reserved openings. This gave each output a distinct plan while keeping the system reproducible.</p><p class="phase-question">Focus: create a composition with direction, density and intentional negative space.</p></div><figure><img src="https://raw.githubusercontent.com/DEATHSTARV/Vedanths-Project/main/beyond-the-pixel/spatial-flow-prototype/proofs/front-stage-2.png" alt="Initial spatial structure"><figcaption>Underlying spatial structure</figcaption></figure></article>
 <article class="phase"><div class="phase-meta"><span>PHASE 02</span><span>GROWTH & GEOMETRY</span></div><div class="phase-copy"><h3>Growing connected bodies</h3><p>The system developed broader bodies and branching extensions. Paths were treated as structures with their own edges and internal lanes. Extensions could merge back into a body, form openings or taper away. The goal was to make the growth feel continuous rather than like separate shapes placed on top of one another.</p><p class="phase-question">Focus: build organic geometry with connected edges, folds, openings and controlled branching.</p></div><figure><img src="https://raw.githubusercontent.com/DEATHSTARV/Vedanths-Project/main/beyond-the-pixel/spatial-flow-prototype/proofs/stage-3-2/front-opening.png" alt="Opening and structural growth study"><figcaption>Openings and connected structure</figcaption></figure></article>
 <article class="phase"><div class="phase-meta"><span>PHASE 03</span><span>DENSITY & HIERARCHY</span></div><div class="phase-copy"><h3>Giving each scale a role</h3><p>Density studies explored how larger masses, medium connecting marks and fine particles could work together. Larger forms establish the main visual weight; smaller elements connect regions, articulate edges and introduce fragmentation. The challenge was to fill the composition without losing its overall rhythm.</p><p class="phase-question">Focus: establish a hierarchy between mass, connection and detail.</p></div><figure><img src="https://raw.githubusercontent.com/DEATHSTARV/Vedanths-Project/main/beyond-the-pixel/spatial-flow-prototype/proofs/stage-3-1/density-comparison.png" alt="Comparison of different particle densities"><figcaption>Density comparison</figcaption></figure></article>
@@ -87,7 +91,22 @@ const layers={
  paths:{src:root+'front-trajectories.png',title:'02 / Trajectories',desc:'Path families travel through and around the structure, creating direction, branching and continuity.'},
  combined:{src:root+'front-combined.png',title:'03 / Combined output',desc:'Structure and trajectories meet in the final particle composition.'}
 };
-document.querySelectorAll('[data-layer]').forEach(btn=>btn.addEventListener('click',()=>{
+
+const phaseDescriptions=[
+'Begin with the overall spatial plan: the placement of masses, pathways and negative space.',
+'Develop connected bodies, folds, openings and extensions that grow from the underlying structure.',
+'Compare particle densities and establish a hierarchy between large masses, connecting marks and fine detail.',
+'Follow the trajectories as they extend, branch, reconnect and release particles through the composition.',
+'Test the formation in three-dimensional space through camera angles, depth, occlusion and orbit.'
+];
+document.querySelectorAll('[data-phase]').forEach(btn=>btn.addEventListener('click',()=>{
+ const i=Number(btn.dataset.phase), cards=[...document.querySelectorAll('.phase')];
+ document.querySelectorAll('[data-phase]').forEach(b=>b.classList.toggle('active',b===btn));
+ document.getElementById('phase-count').textContent=String(i+1).padStart(2,'0')+' / 05';
+ document.getElementById('phase-nav-description').textContent=phaseDescriptions[i];
+ cards[i]?.scrollIntoView({behavior:'smooth',block:'center'});
+}));
+\ndocument.querySelectorAll('[data-layer]').forEach(btn=>btn.addEventListener('click',()=>{
  const item=layers[btn.dataset.layer]; if(!item)return;
  document.querySelectorAll('[data-layer]').forEach(b=>b.classList.toggle('active',b===btn));
  const img=document.getElementById('layer-image');img.src=item.src;img.alt=item.title;
