@@ -22,17 +22,19 @@ async function start() {
   const seedInput = element("seedInput");
   let seed = validSeed(query.get("seed")) ? Number(query.get("seed")) : 863;
   let scene, flow, agents, stage, camera, tendrils;
-  let seconds = 0, last = 0, request = 0, playing = false, exporting = false;
+  let exporting = false;
   let sheetPage = 0;
   let sheetBusy = false;
+  const thumbnailCache = new Map();
 
-  const review = element("proofs"), play = element("play");
-  const controls = [review, layer, view, play, element("prevSeed"), element("nextSeed"),
-    element("randomSeed"), element("downloadJpg"), element("toggleSheet"),
+  const review = element("proofs");
+  const controls = [review, layer, view, element("prevSeed"), element("nextSeed"),
+    element("randomSeed"), element("seedInput"), element("downloadJpg"), element("toggleSheet"),
     element("sheetPrev"), element("sheetNext")];
 
   function updateSeedControls() {
     title.textContent = "Seed " + seed + " · Spatial flow";
+    if (seedInput) seedInput.value = String(seed);
     element("prevSeed").disabled = seed <= 1;
     element("nextSeed").disabled = seed >= MAX_SEED;
   }
@@ -49,12 +51,12 @@ async function start() {
     else if (layer.value === "stage-2") layer.value = "combined";
   }
 
-  function population(mode, time = 0) {
+  function population(mode) {
     let base = scene.points;
     if (flow && agents && mode !== "stage-2") {
       const dots = mode === "hero" || mode === "trajectories" || mode === "families"
-        ? pointBuffer(agents, time, { hero: mode === "hero" })
-        : pointBuffer(agents, time);
+        ? pointBuffer(agents, 0, { hero: mode === "hero" })
+        : pointBuffer(agents, 0);
       if (mode !== "combined") base = dots;
       else {
         base = new Float32Array(scene.points.length + dots.length);
@@ -70,24 +72,9 @@ async function start() {
   }
 
   function draw() {
-    renderer.upload(population(layer.value, seconds));
+    renderer.upload(population(layer.value));
     renderer.setCamera(camera, layer.value === "families" ? 1 : 0);
     renderer.draw(canvas.width, canvas.height);
-  }
-
-  function pause() {
-    playing = false;
-    cancelAnimationFrame(request);
-    last = 0;
-    play.textContent = "Play";
-    play.setAttribute("aria-pressed", "false");
-  }
-
-  function animate(now) {
-    seconds += last ? Math.min(.05, (now - last) / 1000) : 0;
-    last = now;
-    draw();
-    if (playing) request = requestAnimationFrame(animate);
   }
 
   function loadSeed(next) {
@@ -96,7 +83,6 @@ async function start() {
       return;
     }
     next = Number(next);
-    pause();
     status.textContent = "Generating seed " + next + "…";
     exporting = true;
     for (const control of controls) control.disabled = true;
@@ -111,14 +97,13 @@ async function start() {
         flow = seed === 863 ? buildFlow(scene) : null;
         agents = flow ? schedule(flow.paths, seed) : null;
         stage = null;
-        seconds = 0;
         camera = reviewCamera(scene, view.value);
         configureLayers(Boolean(flow));
         updateSeedControls();
         draw();
         status.textContent = flow
           ? "Seed 863 · Drag to orbit · Play to move points along the fixed paths"
-          : "New spatial composition · Drag to orbit · Save the seeds you want to keep";
+          : "New spatial composition · Drag to orbit";
         document.documentElement.dataset.result = "ready";
         const url = new URL(location.href);
         url.searchParams.set("seed", String(seed));
@@ -135,21 +120,17 @@ async function start() {
     });
   }
 
-  play.onclick = () => {
-    if (playing) return pause();
-    playing = true;
-    play.textContent = "Pause";
-    play.setAttribute("aria-pressed", "true");
-    request = requestAnimationFrame(animate);
-  };
   layer.onchange = () => draw();
   view.onchange = () => { camera = reviewCamera(scene, view.value); draw(); };
+  seedInput.value = String(seed);
+  seedInput.addEventListener("keydown", event => {
+    if (event.key === "Enter") { event.preventDefault(); loadSeed(seedInput.value); }
+  });
+  seedInput.addEventListener("change", () => loadSeed(seedInput.value));
   element("prevSeed").onclick = () => loadSeed(Math.max(1, seed - 1));
   element("nextSeed").onclick = () => loadSeed(Math.min(MAX_SEED, seed + 1));
   element("randomSeed").onclick = () => {
-    let next;
-    do { next = 1 + Math.floor(Math.random() * MAX_SEED); }
-    while (history.includes(next));
+    const next = 1 + Math.floor(Math.random() * MAX_SEED);
     loadSeed(next);
   };
   const colorPicker = element("colorPicker");
@@ -202,13 +183,13 @@ async function start() {
 
   element("downloadJpg").onclick = async () => {
     if (exporting) return;
-    exporting = true; pause();
+    exporting = true;
     const original = { width: canvas.width, height: canvas.height };
     for (const control of controls) control.disabled = true;
     status.textContent = "Rendering 2700 × 4800 JPEG at 300 DPI…";
     try {
       canvas.width = 2700; canvas.height = 4800;
-      renderer.upload(population(layer.value, seconds));
+      renderer.upload(population(layer.value));
       renderer.setCamera(camera, layer.value === "families" ? 1 : 0);
       renderer.draw(canvas.width, canvas.height);
       const raw = await new Promise((resolve, reject) => canvas.toBlob(
@@ -236,22 +217,8 @@ async function start() {
     }
   };
 
-  function seedPopulation(targetScene, targetSeed, mode = "combined") {
-    if (targetSeed === 863) {
-      const targetFlow = buildFlow(targetScene);
-      const targetAgents = schedule(targetFlow.paths, targetSeed);
-      const targetTendrils = buildTendrils(targetScene, targetSeed);
-      const dots = pointBuffer(targetAgents, 0);
-      const output = new Float32Array(targetScene.points.length + dots.length + targetTendrils.length);
-      output.set(targetScene.points); output.set(dots, targetScene.points.length);
-      output.set(targetTendrils, targetScene.points.length + dots.length);
-      return output;
-    }
-    const targetTendrils = buildTendrils(targetScene, targetSeed);
-    const output = new Float32Array(targetScene.points.length + targetTendrils.length);
-    output.set(targetScene.points); output.set(targetTendrils, targetScene.points.length);
-    return output;
-  }
+  // Sheet thumbnails use the same structural scene renderer and black canvas background.
+  // Avoid building animated trajectories and tendril populations for every thumbnail.
 
   async function renderSheet() {
     if (sheetBusy || exporting) return;
@@ -265,20 +232,29 @@ async function start() {
     const firstSeed = sheetPage * 20 + 1;
     element("sheetPage").textContent = "Seeds " + firstSeed + "–" + (firstSeed + 19);
     grid.replaceChildren();
-    status.textContent = "Rendering seed thumbnails…";
+    status.textContent = "Preparing seed thumbnails…";
     try {
-      canvas.width = 180; canvas.height = 320;
+      canvas.width = 150; canvas.height = 267;
       for (let i = 0; i < 20; i++) {
         const itemSeed = firstSeed + i;
-        const itemScene = generateScene(itemSeed, "interwoven");
-        const itemCamera = reviewCamera(itemScene, view.value);
-        renderer.upload(seedPopulation(itemScene, itemSeed));
-        renderer.setCamera(itemCamera, 0);
-        renderer.draw(180, 320);
+        const cacheKey = itemSeed + "|" + view.value;
+        let imageUrl = thumbnailCache.get(cacheKey);
+        if (!imageUrl) {
+          // Yield between seeds so the page stays responsive and thumbnails appear progressively.
+          await new Promise(resolve => requestAnimationFrame(resolve));
+          const itemScene = itemSeed === saved.seed ? saved.scene : generateScene(itemSeed, "interwoven");
+          const itemCamera = reviewCamera(itemScene, view.value);
+          renderer.upload(itemScene.points);
+          renderer.setCamera(itemCamera, 0);
+          renderer.draw(canvas.width, canvas.height);
+          imageUrl = canvas.toDataURL("image/jpeg", .78);
+          thumbnailCache.set(cacheKey, imageUrl);
+          if (thumbnailCache.size > 120) thumbnailCache.delete(thumbnailCache.keys().next().value);
+        }
         const image = document.createElement("img");
         image.alt = "Seed " + itemSeed + " spatial composition";
-        image.src = canvas.toDataURL("image/jpeg", .82);
-        image.style.filter = "invert(1) hue-rotate(var(--art-hue, 0deg))";
+        image.loading = "lazy";
+        image.src = imageUrl;
         const card = document.createElement("div");
         card.className = "seed-card" + (itemSeed === seed ? " active" : "");
         const choose = document.createElement("button");
@@ -290,6 +266,7 @@ async function start() {
           loadSeed(itemSeed);
         };
         card.append(image, choose); grid.append(card);
+        status.textContent = "Preparing thumbnails · " + (i + 1) + " / 20";
       }
       status.textContent = "Choose a seed to open its full render.";
     } catch (error) {
