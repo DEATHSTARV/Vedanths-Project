@@ -1,6 +1,6 @@
 # Manifestos
 Final Manifesto:
-Unbound
+Unbound: 
 An identity beyond the screen
 
 The internet was full.
