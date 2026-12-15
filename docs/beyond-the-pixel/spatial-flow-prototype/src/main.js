@@ -19,7 +19,7 @@ const validSeed = value => Number.isSafeInteger(Number(value)) && Number(value) 
 async function start() {
   const query = new URLSearchParams(location.search);
   const canvas = element("artwork"), layer = element("layer"), view = element("view");
-  const gl = canvas.getContext("webgl2", { antialias: true });
+  const gl = canvas.getContext("webgl2", { antialias: true, preserveDrawingBuffer: true });
   if (!gl) throw new Error("WebGL2 is required for this preview.");
 
   const renderer = createRenderer(gl);
