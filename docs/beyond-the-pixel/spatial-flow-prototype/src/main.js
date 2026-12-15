@@ -22,7 +22,7 @@ async function start() {
   const seedInput = element("seedInput");
   let seed = validSeed(query.get("seed")) ? Number(query.get("seed")) : 863;
   let scene, flow, agents, stage, camera, baseCamera, tendrils;
-  let zoomFactor = 1, panX = 0, panY = 0;
+  let cameraDistance = stillDistance, panX = 0, panY = 0;
   let exporting = false;
   let sheetPage = 0;
   let sheetBusy = false;
@@ -83,14 +83,14 @@ async function start() {
     const target = baseCamera.target.map((value,i) =>
       value + baseCamera.side[i] * panX * scale + baseCamera.up[i] * panY * scale
     );
-    const distance = Math.max(0.12, baseCamera.distance * zoomFactor);
+    const distance = Math.max(0.18, Math.min(24, cameraDistance));
     const eye = target.map((value,i) => value + baseCamera.direction[i] * distance);
     camera = { ...baseCamera, target, eye, distance };
   }
 
   function updateZoomLabel() {
     const label = element("zoomValue");
-    if (label) label.textContent = Math.round(100 / zoomFactor) + "%";
+    if (label) label.textContent = cameraDistance.toFixed(1);
   }
 
   function draw() {
@@ -121,8 +121,8 @@ async function start() {
         agents = flow ? schedule(flow.paths, seed) : null;
         stage = null;
         baseCamera = reviewCamera(scene, view.value);
-        zoomFactor = 1; panX = 0; panY = 0;
-        element("zoomControl").value = "1"; updateZoomLabel();
+        cameraDistance = stillDistance; panX = 0; panY = 0;
+        element("zoomControl").value = String(cameraDistance); updateZoomLabel();
         configureLayers(Boolean(flow));
         updateSeedControls();
         draw();
@@ -340,15 +340,15 @@ async function start() {
   };
 
   element("zoomControl").addEventListener("input", event => {
-    zoomFactor = Math.max(0.012, Math.min(3.2, Number(event.target.value)));
+    cameraDistance = Math.max(0.18, Math.min(24, Number(event.target.value)));
     updateZoomLabel(); draw();
   });
   canvas.addEventListener("wheel", event => {
     event.preventDefault();
     if (exporting || sheetBusy) return;
     const sensitivity = 0.0015;
-    zoomFactor = Math.max(0.012, Math.min(3.2, zoomFactor * Math.exp(event.deltaY * sensitivity)));
-    element("zoomControl").value = String(zoomFactor);
+    cameraDistance = Math.max(0.18, Math.min(24, cameraDistance * Math.exp(event.deltaY * sensitivity)));
+    element("zoomControl").value = String(cameraDistance);
     updateZoomLabel();
     draw();
   }, { passive: false });
@@ -369,12 +369,12 @@ async function start() {
     if (!drag || event.pointerId !== drag.id || exporting) return;
     const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
     if (drag.pan) {
-      panX = drag.panX - dx / Math.max(1, canvas.clientWidth) * 2.2 * zoomFactor;
-      panY = drag.panY + dy / Math.max(1, canvas.clientHeight) * 2.2 * zoomFactor;
+      panX = drag.panX - dx / Math.max(1, canvas.clientWidth) * 2.2 * (cameraDistance / stillDistance);
+      panY = drag.panY + dy / Math.max(1, canvas.clientHeight) * 2.2 * (cameraDistance / stillDistance);
     } else {
       const a = drag.yaw - dx * .009;
       const e = pitch(drag.rise + dy * .009);
-      baseCamera = reframe(cameraFor(scene, a, e), scene.target, stillDistance);
+      baseCamera = reframe(cameraFor(scene, a, e), scene.target, cameraDistance);
     }
     draw();
   };
