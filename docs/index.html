@@ -35,7 +35,7 @@ input:focus,select:focus{border-color:#888}
 .seed-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .seed-actions button{height:34px;background:#111;border:1px solid #333;border-radius:0;font-size:11px}
 .control-note{font-size:10px;color:#666;margin:0}
-.colour-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.zoom-control input[type=range]{width:100%;accent-color:#c5c5c5;margin:3px 0}.zoom-value{float:right;color:#ddd;font-variant-numeric:tabular-nums}.zoom-range{display:flex;justify-content:space-between;font-size:9px;color:#666;letter-spacing:.08em;text-transform:uppercase}.colour-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .colour-field{display:flex;flex-direction:column;gap:7px;min-width:0}
 .colour-field span{font-size:9px;color:#888;letter-spacing:.12em;text-transform:uppercase}
 input[type=color]{width:100%;height:34px;background:#111;border:1px solid #333;padding:3px;border-radius:0}
@@ -134,6 +134,12 @@ html.about-open .about{display:block}
 <div class="group">
 <label for="view">Camera angle</label>
 <select id="view"><option value="front">Front</option><option value="side">Side</option><option value="three-quarter" selected>Three-quarter</option><option value="rear">Rear</option></select>
+</div>
+<div class="group zoom-control">
+<label for="zoomControl">Zoom <span id="zoomValue" class="zoom-value">100%</span></label>
+<input id="zoomControl" type="range" min="0.45" max="2.4" step="0.01" value="1">
+<div class="zoom-range"><span>Zoom out</span><span>Zoom in</span></div>
+<p class="control-note">Drag to orbit. Shift-drag or right-drag to pan around the composition.</p>
 </div>
 <div class="group">
 <span class="field-label">Colour gradient</span>
