@@ -14,6 +14,10 @@ const readJSON = (key, fallback) => {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
   catch { return fallback; }
 };
+const writeJSON = (key, value) => {
+  try { localStorage.setItem(key, JSON.stringify(value)); }
+  catch (error) { console.warn("Could not persist seed history:", error); }
+};
 const validSeed = value => Number.isSafeInteger(Number(value)) && Number(value) > 0 && Number(value) <= MAX_SEED;
 
 async function start() {
