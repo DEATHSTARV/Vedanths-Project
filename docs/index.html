@@ -54,7 +54,13 @@ footer{max-width:760px;margin:22px auto 0;color:#8795ad;text-align:center;font-s
 <button id="randomSeed" type="button">Random seed</button>
 <input id="seedInput" type="number" min="1" max="999999999" step="1" inputmode="numeric" placeholder="Enter seed" aria-label="Enter seed number" style="width:112px">
 <label class="palette-control" for="colorPicker">Colour <input id="colorPicker" type="color" value="#9ebce8" aria-label="Artwork colour"></label>
-<select id="layer" hidden aria-hidden="true"><option value="combined">Combined</option></select>
+<label>Points <select id="layer">
+<option value="combined">Combined</option>
+<option value="stage-2">Stage 2</option>
+<option value="trajectories">Trajectories</option>
+<option value="hero">Opening transit</option>
+<option value="families">Trajectory families</option>
+</select></label>
 <label>View <select id="view">
 <option value="front">Front</option><option value="side">Side</option>
 <option value="three-quarter" selected>Three-quarter</option><option value="rear">Rear</option>
