@@ -98,3 +98,35 @@
 main img{cursor:zoom-in}
 @media(max-width:800px){.frame{width:calc(100% - 40px)}.explorer-head,.density-explorer>div:first-child{align-items:flex-start;flex-direction:column}.explorer-visual img,.density-view img{height:65vw}.phase figure img,.wide-image img,.iteration img,.iteration.large img,.seed-grid img,.trajectory-gallery img,.trajectory-gallery .trajectory-main img{height:60vw}}
 @media(max-width:560px){.frame{width:calc(100% - 32px)}.explorer-visual img,.density-view img{height:72vw}.explorer-visual figcaption{flex-direction:column}.explorer-visual figcaption span{text-align:left}.layer-switch button,.density-switch button{padding:9px 11px}.phase figure img,.wide-image img,.iteration img,.iteration.large img,.seed-grid img,.trajectory-gallery img,.trajectory-gallery .trajectory-main img{height:72vw}}
+
+/* UNBOUND visual studies: edge-to-edge image frames and guided process navigation */
+.wide-image img,.phase figure img,.trajectory-gallery img,.iteration img,.seed-grid img,.explorer-visual img,.density-view img{
+  background:#050607;
+  object-fit:cover;
+  object-position:center;
+}
+.wide-image img{height:clamp(320px,36vw,560px)}
+.phase figure img{height:clamp(360px,46vw,680px)}
+.trajectory-gallery figure img{height:clamp(360px,43vw,640px)}
+.trajectory-gallery .trajectory-main img{height:clamp(440px,54vw,760px)}
+.iteration img{height:clamp(380px,43vw,650px)}
+.iteration.large img{height:clamp(480px,58vw,820px)}
+.seed-grid img{height:clamp(340px,38vw,560px)}
+.explorer-visual img{height:clamp(460px,58vw,820px);cursor:zoom-in}
+.density-view img{height:clamp(460px,58vw,820px);object-fit:cover}
+.phase-navigator{margin:35px 0 22px;padding:20px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.phase-nav-top{display:flex;justify-content:space-between;align-items:center}
+.phase-nav-top .label{margin:0}
+.phase-nav-top span:last-child{font:10px var(--mono);color:var(--muted)}
+.phase-nav-buttons{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0 12px}
+.phase-nav-buttons button,.layer-switch button,.density-switch button{appearance:none;border:1px solid var(--rule);background:transparent;color:var(--ink);padding:9px 13px;font:11px var(--mono);cursor:pointer}
+.phase-nav-buttons button.active,.layer-switch button.active,.density-switch button.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#phase-nav-description{font-size:13px;color:var(--muted);margin:0}
+.phase figure img,.trajectory-gallery img,.iteration img,.seed-grid img,.wide-image img{transition:transform .35s ease,filter .35s ease}
+.phase figure img:hover,.trajectory-gallery img:hover,.iteration img:hover,.seed-grid img:hover,.wide-image img:hover{filter:brightness(1.08)}
+.image-lightbox{z-index:1000}
+.image-lightbox img{object-fit:contain!important;max-height:88vh}
+@media(max-width:560px){
+ .phase-nav-buttons{display:grid;grid-template-columns:1fr 1fr}
+ .wide-image img,.phase figure img,.trajectory-gallery figure img,.trajectory-gallery .trajectory-main img,.iteration img,.iteration.large img,.seed-grid img,.explorer-visual img,.density-view img{height:76vw}
+}
