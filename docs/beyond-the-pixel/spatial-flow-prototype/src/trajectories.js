@@ -143,41 +143,50 @@ export function locate(path, s) {
 // extension mesh, so they follow that composition rather than reusing a
 // hand-authored path from another seed.
 export function buildGeneratedFlow(scene) {
-  const rows = rowsOf(scene.meshes[scene.joint.extensionId]);
+  // Ordinary seeds have no corrected 863 extension/joint. Build routes from
+  // the surfaces that actually exist in their generated scene instead.
   const index = meshIndex(scene);
-  const rowIds = [...rows.keys()].sort((a,b) => a-b);
-  const first = rowIds[2], last = rowIds[rowIds.length - 3];
-  const maxColumn = Math.min(...rowIds.map(r => rows.get(r).length)) - 2;
   const chance = rng("unbound-trajectories:" + scene.plan.seed);
   const paths = [];
-  const specs = [
-    { id:"Surface current", column:.18, family:0, count:145, gain:.64 },
-    { id:"Crossing current", column:.37, family:1, count:115, gain:.56 },
-    { id:"Detached drift", column:.58, family:2, count:105, gain:.48 },
-    { id:"Returning arc", column:.79, family:3, count:135, gain:.62 },
-    { id:"Outer trace", column:.92, family:2, count:85, gain:.42 }
-  ];
-  for (const spec of specs) {
-    const column = Math.max(1, Math.min(maxColumn, Math.round(spec.column * maxColumn)));
-    const guides = [];
-    const span = last - first;
-    for (let k=0;k<=18;k++) {
-      const row = Math.round(first + span * k / 18);
-      const center = rows.get(row), before = rows.get(Math.max(first,row-1)), after = rows.get(Math.min(last,row+1));
-      if (!center?.[column] || !before?.[column] || !after?.[column]) continue;
-      const across = sub(center[Math.min(maxColumn,column+1)],center[Math.max(0,column-1)]);
-      const along = sub(after[column],before[column]);
-      const normal = unit(cross(along,across));
-      const surface = center[column];
-      const offset = .045 + .018 * Math.sin(k*.7 + spec.column*8);
-      const plus = add(surface,mul(normal,offset));
-      const minus = add(surface,mul(normal,-offset));
-      const point = index.clearance(plus) >= index.clearance(minus) ? plus : minus;
-      guides.push(point);
+  const primaryMeshes = scene.meshes
+    .filter(mesh => mesh.patch && mesh.patch.kind === "primary")
+    .sort((a,b) => a.patch.id - b.patch.id);
+
+  for (const [meshNumber, mesh] of primaryMeshes.entries()) {
+    const patch = mesh.patch;
+    const family = meshNumber % 4;
+    const specs = [
+      { u:-.52, id:"Surface current" },
+      { u:-.24, id:"Crossing current" },
+      { u:.08, id:"Central drift" },
+      { u:.37, id:"Returning arc" },
+      { u:.61, id:"Outer trace" }
+    ];
+    for (const spec of specs) {
+      const guides = [];
+      for (let i=0; i<=30; i++) {
+        const v = -.82 + i * 1.64 / 30;
+        const u = spec.u + .055 * Math.sin(i * .21 + meshNumber * 1.7);
+        const sample = patch.point(u,v);
+        if (patch.domain(u,v,sample.p) < .018) continue;
+        const before = patch.point(u,Math.max(-.98,v-.008)).p;
+        const after = patch.point(u,Math.min(.98,v+.008)).p;
+        const left = patch.point(Math.max(-.98,u-.008),v).p;
+        const right = patch.point(Math.min(.98,u+.008),v).p;
+        const normal = unit(cross(sub(after,before),sub(right,left)));
+        const plus = add(sample.p,mul(normal,.055));
+        const minus = add(sample.p,mul(normal,-.055));
+        const p = index.clearance(plus) >= index.clearance(minus) ? plus : minus;
+        guides.push(p);
+      }
+      if (guides.length < 6) continue;
+      const path = route(
+        "Seed " + scene.plan.seed + " · " + spec.id + " " + (meshNumber + 1),
+        family, spline(guides), 80 + Math.round(chance.random()*70),
+        .38 + chance.random()*.24, .24 + chance.random()*.34
+      );
+      paths.push(path);
     }
-    if (guides.length < 4) continue;
-    const path = route(spec.id,spec.family,spline(guides),spec.count,spec.gain,.24 + .34*chance.random());
-    paths.push(path);
   }
   return { paths, audits:[], rejected:[], index, generated:true };
 }
