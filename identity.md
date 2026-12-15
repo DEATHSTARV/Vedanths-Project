@@ -15,7 +15,7 @@ Made by Vedanth in Computationally Yours: Out of One's Place, Srishti Manipal In
 
 This system looks at memory as something that changes every time it is repeated. It creates layered forms that slowly break apart, overlap and change as fragments of earlier states are carried forward. The final artefact becomes a kind of visual record of a message that has been transmitted so many times that it is no longer possible to recover the original.
 
-## Pixel
+## Pixel- Chosen
 
 **Name:** Pixel  
 **Place:** The internet  
