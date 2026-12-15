@@ -238,6 +238,7 @@ navPress.addEventListener("click",()=>{
   if(root.classList.contains("sheet-open"))sheetToggle.click();
   root.classList.remove("about-open","sheet-open");
   document.getElementById("sheetPanel").hidden=true;
+  document.getElementById("aboutView").hidden=true;
   setNav(navPress);
 });
 navSheet.addEventListener("click",()=>{
@@ -249,6 +250,7 @@ navAbout.addEventListener("click",()=>{
   if(root.classList.contains("sheet-open"))sheetToggle.click();
   root.classList.remove("sheet-open");
   document.getElementById("sheetPanel").hidden=true;
+  document.getElementById("aboutView").hidden=false;
   root.classList.add("about-open");
   setNav(navAbout);
 });
