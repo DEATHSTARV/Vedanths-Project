@@ -16,9 +16,8 @@ button,select,input{background:#182131;color:inherit;border:1px solid #52627b;bo
 button{cursor:pointer}
 button:disabled{opacity:.4;cursor:not-allowed}
 button:hover:not(:disabled){background:#26354b}
-.seed-entry{display:flex;align-items:center;gap:6px}
-.seed-entry input{width:126px}
-label{color:#b9c6dc}
+#colorPicker{width:42px;height:38px;padding:3px;cursor:pointer}
+.palette-control{display:flex;align-items:center;gap:7px;color:#b9c6dc}
 .workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
 .stage{text-align:center;min-width:0}
 canvas{display:block;width:min(100%,540px);height:auto;margin:0 auto 10px;touch-action:none;cursor:grab;outline:1px solid #293346;background:#030407}
@@ -29,16 +28,20 @@ canvas{display:block;width:min(100%,540px);height:auto;margin:0 auto 10px;touch-
 .sheet-head h2{font-size:15px;margin:0}
 .sheet-nav{display:flex;align-items:center;gap:6px}
 .sheet-nav button{padding:5px 10px}
-#sheetPage{color:#9eabc2;font-size:12px;min-width:76px;text-align:center}
-.sheet-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.seed-card{border:1px solid #29364a;border-radius:6px;background:#0d111a;padding:7px;min-width:0;text-align:left}
-.seed-card img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;margin-bottom:7px}
-.seed-card button{width:100%;padding:6px;font-size:12px}
-.seed-card.active{border-color:#a9c8f4}
-@media(max-width:760px){.sheet-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:480px){.sheet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#sheetPage{color:#9eabc2;font-size:12px;min-width:110px;text-align:center}
+.sheet-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;background:#171613;padding:8px}
+.seed-card{border:1px solid #e8e4d8;background:#171613;padding:7px;min-width:0;text-align:center}
+.seed-card img{display:block;width:100%;aspect-ratio:9/14;object-fit:contain;background:#f3f0e6;margin-bottom:4px;filter:invert(1)}
+.seed-card button{width:100%;padding:5px 4px;font-size:11px;background:transparent;border:0;color:#c9c4b8;text-transform:lowercase}
+.seed-card.active{outline:1px solid #e4dfd2;outline-offset:-2px}
+.sheet-open .stage{display:none}
+.sheet-open .sheet{display:block;border:0;padding:0;background:transparent}
+.sheet-open main{max-width:none}
+.sheet-open body{padding:12px}
+.sheet-open .sheet-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:900px){.sheet-grid,.sheet-open .sheet-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.sheet-grid,.sheet-open .sheet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer{max-width:760px;margin:22px auto 0;color:#8795ad;text-align:center;font-size:12px}
-@media(max-width:760px){body{padding:14px}.workspace{grid-template-columns:1fr}.collection{max-width:540px;width:100%;margin:auto}.toolbar{gap:6px}.toolbar label{display:flex;align-items:center;gap:5px}}
 </style>
 </head>
 <body>
@@ -49,12 +52,8 @@ footer{max-width:760px;margin:22px auto 0;color:#8795ad;text-align:center;font-s
 <button id="prevSeed" type="button" aria-label="Previous seed">←</button>
 <button id="nextSeed" type="button" aria-label="Next seed">→</button>
 <button id="randomSeed" type="button">Random seed</button>
-<div class="seed-entry"><label for="seedInput">Seed</label><input id="seedInput" type="number" min="1" max="999999999" step="1"><button id="goSeed" type="button">Go</button></div>
-<label>Points <select id="layer">
-<option value="combined">Combined</option><option value="stage-2">Stage 2</option>
-<option value="trajectories">Trajectories</option><option value="hero">Opening transit</option>
-<option value="families">Trajectory families</option>
-</select></label>
+<label class="palette-control" for="colorPicker">Colour <input id="colorPicker" type="color" value="#9ebce8" aria-label="Artwork colour"></label>
+<select id="layer" hidden aria-hidden="true"><option value="combined">Combined</option></select>
 <label>View <select id="view">
 <option value="front">Front</option><option value="side">Side</option>
 <option value="three-quarter" selected>Three-quarter</option><option value="rear">Rear</option>
