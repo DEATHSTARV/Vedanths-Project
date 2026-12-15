@@ -55,7 +55,7 @@ canvas:active{cursor:grabbing}
 .sheet-head h1,.about h1{font-size:30px;font-weight:400;letter-spacing:-.04em;margin:0}
 .sheet-head p{font-size:11px;color:#777;margin:0}
 .sheet-nav{display:flex;align-items:center;gap:8px}
-.sheet-nav button{height:32px;padding:0 12px;background:#111;border:1px solid #333;border-radius:0}
+.sheet-mode-label{font-size:9px;color:#777;letter-spacing:.12em;text-transform:uppercase}.sheet-nav select{width:auto;min-width:130px;height:32px;background:#111;border:1px solid #333;border-radius:0;padding:0 9px;font-size:10px}.sheet-nav button{height:32px;padding:0 12px;background:#111;border:1px solid #333;border-radius:0}
 #sheetPage{font-size:10px;color:#888;min-width:110px;text-align:center}
 .sheet-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;background:transparent;padding:0}
 .seed-card{border:1px solid var(--line);background:#090909;padding:8px;min-width:0;text-align:center}
@@ -138,7 +138,7 @@ html.about-open .about{display:block}
 <section class="sheet" id="sheetPanel" hidden>
 <div class="sheet-head">
 <div><p class="eyebrow">Spatial flow / contact sheet</p><h1>Seed studies</h1></div>
-<div class="sheet-nav"><button id="sheetPrev" type="button" aria-label="Previous sheet">←</button><span id="sheetPage">Seeds 1–20</span><button id="sheetNext" type="button" aria-label="Next sheet">→</button></div>
+<div class="sheet-nav"><button id="sheetPrev" type="button" aria-label="Previous sheet">←</button><label class="sheet-mode-label" for="sheetMode">Preview</label><select id="sheetMode" aria-label="Sheet preview mode"><option value="structure">Structure</option><option value="trajectories">Trajectories</option><option value="combined">Combined</option></select><span id="sheetPage">Seeds 1–20</span><button id="sheetNext" type="button" aria-label="Next sheet">→</button></div>
 </div>
 <div class="sheet-grid" id="sheetGrid" aria-live="polite"></div>
 </section>
