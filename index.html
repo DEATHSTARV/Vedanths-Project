@@ -1,38 +1,117 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spatial Flow Generator</title>
-<meta name="description" content="Interactive Spatial Flow generative art project.">
-<!-- GitHub Pages entry point: Spatial Flow Generator -->
+<title>UNBOUND — Spatial Flow</title>
+<meta name="description" content="Unbound — Spatial Flow generative art study.">
 <style>
-  * { box-sizing: border-box }
-  body { background: #080b12; color: #e1e9f9; font: 14px system-ui; margin: 0; padding: 1rem; text-align: center }
-  header { max-width: 54rem; margin: auto }
-  h1 { font-size: 1.15rem; margin: 0 0 .75rem }
-  label, button { margin: .2rem }
-  button, select { background: #182131; color: inherit; padding: .4rem .65rem; border: 1px solid #52627b; border-radius: .2rem; font: inherit }
-  canvas { display: block; width: min(92vw, 52vh, 540px); height: auto; margin: .65rem auto; touch-action: none; cursor: grab; outline: 1px solid #293346 }
-  small { color: #adb8ce }
+:root{color-scheme:dark;--bg:#050505;--panel:#0b0b0b;--line:#292929;--muted:#858585;--ink:#ededed}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:13px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{min-height:100vh}
+button,select,input{font:inherit;color:inherit}
+.topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;gap:24px}
+.brand{display:flex;align-items:baseline;gap:13px;text-decoration:none;color:var(--ink);letter-spacing:.12em}
+.brand strong{font-size:15px;font-weight:650;letter-spacing:.2em}
+.brand span{font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:26px;height:100%}
+.nav button{height:100%;background:none;border:0;border-bottom:1px solid transparent;padding:2px 2px 0;color:#777;cursor:pointer;font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+.nav button.active{color:#fff;border-bottom-color:#eee}
+main{min-height:calc(100vh - 70px)}
+.view{min-height:calc(100vh - 70px)}
+.press{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:calc(100vh - 70px)}
+.controls{border-right:1px solid var(--line);padding:32px 25px;display:flex;flex-direction:column;gap:27px;background:var(--panel)}
+.eyebrow{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#777;margin:0 0 9px}
+.current-title{font-size:17px;line-height:1.3;font-weight:450;margin:0 0 22px;letter-spacing:-.02em}
+.group{display:flex;flex-direction:column;gap:10px}
+.group label{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#9a9a9a}
+select,input[type=number]{width:100%;height:38px;background:#101010;border:1px solid #333;border-radius:0;padding:0 10px;outline:none}
+select:focus,input:focus{border-color:#888}
+.seedrow{display:grid;grid-template-columns:36px 1fr 36px;gap:5px}
+.seedrow button,.plain-button{height:36px;background:#111;border:1px solid #333;border-radius:0;cursor:pointer}
+.seedrow button:hover,.plain-button:hover{border-color:#888}
+.control-note{font-size:10px;color:#666;margin:0}
+.stagewrap{min-width:0;display:flex;flex-direction:column;padding:25px 34px 18px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.stage-head span{font-size:9px;letter-spacing:.17em;color:#777;text-transform:uppercase}
+.stage{flex:1;min-height:420px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.frame{height:min(76vh,900px);max-height:calc(100vh - 190px);aspect-ratio:9/16;max-width:100%;display:flex;align-items:center;justify-content:center;position:relative}
+canvas{display:block;width:100%;height:100%;object-fit:contain;touch-action:none;cursor:grab;outline:1px solid #242424}
+canvas:active{cursor:grabbing}
+.stage-foot{display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid var(--line);padding-top:13px;color:#777;font-size:10px;letter-spacing:.04em}
+.sheet,.about{padding:42px clamp(22px,5vw,76px);max-width:1500px;margin:auto}
+.sheet-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:28px;gap:20px}
+.sheet h1,.about h1{font-size:30px;font-weight:400;letter-spacing:-.04em;margin:0}
+.sheet-head p{font-size:11px;color:#777;margin:0}
+.proof-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.proof-card{margin:0;border:1px solid var(--line);background:#090909}
+.proof-card img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain;background:#070707}
+.proof-card figcaption{padding:11px 12px;color:#aaa;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.about{max-width:850px;padding-top:clamp(60px,12vh,140px)}
+.about .lead{font-size:clamp(20px,3vw,31px);line-height:1.35;color:#cfcfcf;max-width:720px;margin:30px 0 60px;letter-spacing:-.025em}
+.about hr{border:0;border-top:1px solid var(--line);margin:0 0 25px}
+.about h2{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#888}
+.about p:not(.lead){font-size:14px;line-height:1.8;color:#aaa;max-width:650px}
+[hidden]{display:none!important}
+@media(max-width:800px){.topbar{padding:0 18px;height:62px}.brand{gap:8px}.brand span{display:none}.nav{gap:15px}.press{grid-template-columns:1fr}.controls{border-right:0;border-bottom:1px solid var(--line);padding:22px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.group:first-child{grid-column:1/-1}.current-title{margin-bottom:10px}.stagewrap{padding:18px}.frame{height:min(62vh,760px);max-height:none}.proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:0}}
+@media(max-width:420px){.brand strong{font-size:13px}.nav{gap:11px}.nav button{font-size:9px}.controls{grid-template-columns:1fr}.group:first-child{grid-column:auto}.stage-foot{font-size:9px}}
 </style>
-<header>
-  <h1 id="title">Seed 863 · Spatial flow</h1>
-  <label>Points <select id="layer">
-    <option value="pixel-organism">Pixel Organism</option><option value="combined">Combined (all layers)</option><option value="stage-2">Stage 2</option>
-    <option value="trajectories">Trajectories</option><option value="hero">Opening transit</option>
-    <option value="families">Trajectory families</option>
-  </select></label>
-  <label>View <select id="view">
-    <option value="front">Front</option><option value="side">Side</option>
-    <option value="three-quarter" selected>Three-quarter</option><option value="rear">Rear</option>
-  </select></label>
-  <label hidden>Dots <select id="density">
-    <option value="4000">4,000</option><option value="6000" selected>6,000</option><option value="8000">8,000</option>
-  </select></label>
-  <button id="play" type="button" aria-pressed="false">Play</button>
-  <button id="proofs" type="button" hidden>Export proofs</button>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="./"><strong>UNBOUND</strong><span>Spatial Flow · Generative study</span></a>
+<nav class="nav" aria-label="Main navigation">
+<button class="active" data-tab="press">Press</button><button data-tab="sheet">Sheet</button><button data-tab="about">About</button>
+</nav>
 </header>
-<canvas id="artwork" width="900" height="1600" aria-label="Orbitable three-dimensional point formation"></canvas>
-<small id="status" role="status">Preparing seed 863</small>
+<main>
+<section id="press" class="view press">
+<aside class="controls">
+<div class="group">
+<p class="eyebrow">Current study</p><h1 id="title" class="current-title">Seed 863 · Spatial flow</h1>
+<label for="seed">Seed</label><div class="seedrow"><button id="seed-prev" type="button" aria-label="Previous seed">−</button><input id="seed" type="number" min="1" value="863" aria-label="Seed number"><button id="seed-next" type="button" aria-label="Next seed">+</button></div>
+<p class="control-note">The current seed is preserved in this view.</p>
+</div>
+<div class="group"><label for="layer">Points</label><select id="layer">
+<option value="pixel-organism">Pixel Organism</option><option value="combined">Combined (all layers)</option><option value="stage-2">Stage 2</option><option value="trajectories">Trajectories</option><option value="hero">Opening transit</option><option value="families">Trajectory families</option>
+</select></div>
+<div class="group"><label for="view">Camera angle</label><select id="view"><option value="front">Front</option><option value="side">Side</option><option value="three-quarter" selected>Three-quarter</option><option value="rear">Rear</option></select></div>
+<div class="group"><button id="reset" class="plain-button" type="button">Reset view</button><button id="proofs" type="button" hidden>Export proofs</button><button id="play" type="button" hidden>Play</button><select id="density" hidden><option value="4000">4,000</option><option value="6000" selected>6,000</option><option value="8000">8,000</option></select></div>
+</aside>
+<section class="stagewrap">
+<div class="stage-head"><span>Spatial flow / 01</span><span>Interactive render</span></div>
+<div class="stage"><div class="frame"><canvas id="artwork" width="900" height="1600" aria-label="Spatial Flow artwork"></canvas></div></div>
+<footer class="stage-foot"><span id="status" role="status">Preparing seed 863…</span><span>Drag to orbit</span></footer>
+</section>
+</section>
+<section id="sheet" class="view sheet" hidden>
+<div class="sheet-head"><div><p class="eyebrow">Spatial flow / contact sheet</p><h1>Render studies</h1></div><p>Existing proof renders from the current seed.</p></div>
+<div class="proof-grid">
+<figure class="proof-card"><img src="./beyond-the-pixel/spatial-flow-prototype/proofs/front-combined.png" alt="Front view combined render"><figcaption>Front · Combined</figcaption></figure>
+<figure class="proof-card"><img src="./beyond-the-pixel/spatial-flow-prototype/proofs/front-stage-2.png" alt="Front view Stage 2 render"><figcaption>Front · Stage 2</figcaption></figure>
+<figure class="proof-card"><img src="./beyond-the-pixel/spatial-flow-prototype/proofs/front-trajectories.png" alt="Front view trajectories render"><figcaption>Front · Trajectories</figcaption></figure>
+<figure class="proof-card"><img src="./beyond-the-pixel/spatial-flow-prototype/proofs/orbit-sheet.png" alt="Camera orbit contact sheet"><figcaption>Camera orbit · Contact sheet</figcaption></figure>
+</div>
+</section>
+<section id="about" class="view about" hidden>
+<p class="eyebrow">About the project</p><h1>UNBOUND</h1>
+<p class="lead">A study of particles moving beyond fixed boundaries, gathering through an invisible field into a spatial form.</p>
+<hr><h2>The idea</h2>
+<p>Unbound explores the relationship between individual points and collective structure. Through spatial flow, particles trace trajectories around and through a larger formation, revealing how movement, density and depth can create an emergent visual language.</p>
+</section>
+</main>
+<script>
+const tabs=[...document.querySelectorAll("[data-tab]")];
+for(const tab of tabs)tab.addEventListener("click",()=>{
+  for(const t of tabs)t.classList.toggle("active",t===tab);
+  for(const id of ["press","sheet","about"])document.getElementById(id).hidden=id!==tab.dataset.tab;
+});
+const seedInput=document.getElementById("seed");
+document.getElementById("seed-prev").addEventListener("click",()=>seedInput.value=Math.max(1,Number(seedInput.value||863)-1));
+document.getElementById("seed-next").addEventListener("click",()=>seedInput.value=Number(seedInput.value||863)+1);
+document.getElementById("reset").addEventListener("click",()=>{document.getElementById("view").value="three-quarter";document.getElementById("layer").value="pixel-organism";document.getElementById("view").dispatchEvent(new Event("change"));document.getElementById("layer").dispatchEvent(new Event("change"));});
+</script>
 <script type="module" src="./beyond-the-pixel/spatial-flow-prototype/src/main.js"></script>
+</body>
 </html>
