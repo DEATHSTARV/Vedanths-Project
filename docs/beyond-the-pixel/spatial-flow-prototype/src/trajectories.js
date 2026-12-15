@@ -136,3 +136,48 @@ export function locate(path, s) {
   }
   return mix(points[low], points[high], clamp((s - distances[low]) / (distances[high] - distances[low])));
 }
+
+
+// Deterministic trajectories for every generated seed. Unlike the audited
+// seed-863 proof routes above, these routes are sampled from each seed's own
+// extension mesh, so they follow that composition rather than reusing a
+// hand-authored path from another seed.
+export function buildGeneratedFlow(scene) {
+  const rows = rowsOf(scene.meshes[scene.joint.extensionId]);
+  const index = meshIndex(scene);
+  const rowIds = [...rows.keys()].sort((a,b) => a-b);
+  const first = rowIds[2], last = rowIds[rowIds.length - 3];
+  const maxColumn = Math.min(...rowIds.map(r => rows.get(r).length)) - 2;
+  const chance = rng("unbound-trajectories:" + scene.plan.seed);
+  const paths = [];
+  const specs = [
+    { id:"Surface current", column:.18, family:0, count:145, gain:.64 },
+    { id:"Crossing current", column:.37, family:1, count:115, gain:.56 },
+    { id:"Detached drift", column:.58, family:2, count:105, gain:.48 },
+    { id:"Returning arc", column:.79, family:3, count:135, gain:.62 },
+    { id:"Outer trace", column:.92, family:2, count:85, gain:.42 }
+  ];
+  for (const spec of specs) {
+    const column = Math.max(1, Math.min(maxColumn, Math.round(spec.column * maxColumn)));
+    const guides = [];
+    const span = last - first;
+    for (let k=0;k<=18;k++) {
+      const row = Math.round(first + span * k / 18);
+      const center = rows.get(row), before = rows.get(Math.max(first,row-1)), after = rows.get(Math.min(last,row+1));
+      if (!center?.[column] || !before?.[column] || !after?.[column]) continue;
+      const across = sub(center[Math.min(maxColumn,column+1)],center[Math.max(0,column-1)]);
+      const along = sub(after[column],before[column]);
+      const normal = unit(cross(along,across));
+      const surface = center[column];
+      const offset = .045 + .018 * Math.sin(k*.7 + spec.column*8);
+      const plus = add(surface,mul(normal,offset));
+      const minus = add(surface,mul(normal,-offset));
+      const point = index.clearance(plus) >= index.clearance(minus) ? plus : minus;
+      guides.push(point);
+    }
+    if (guides.length < 4) continue;
+    const path = route(spec.id,spec.family,spline(guides),spec.count,spec.gain,.24 + .34*chance.random());
+    paths.push(path);
+  }
+  return { paths, audits:[], rejected:[], index, generated:true };
+}
