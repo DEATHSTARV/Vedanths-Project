@@ -19,17 +19,24 @@ button:hover:not(:disabled){background:#26354b}
 .seed-entry{display:flex;align-items:center;gap:6px}
 .seed-entry input{width:126px}
 label{color:#b9c6dc}
-.workspace{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;align-items:start}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
 .stage{text-align:center;min-width:0}
 canvas{display:block;width:min(100%,540px);height:auto;margin:0 auto 10px;touch-action:none;cursor:grab;outline:1px solid #293346;background:#030407}
 #status{color:#adb8ce;min-height:24px;display:block}
-.collection{border:1px solid #29364a;border-radius:8px;padding:14px;text-align:left}
-.collection h2{font-size:15px;margin:0 0 3px}
-#collectionCount,.empty{color:#9eabc2;font-size:12px}
-#collectionList{margin-top:12px}
-.saved-row{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #253044;padding:7px 0;gap:8px}
-.text-button{border:0;background:transparent;padding:3px 0;text-align:left;flex:1}
-.remove-button{padding:2px 8px;color:#c3cede}
+.sheet{border:1px solid #29364a;border-radius:8px;padding:14px;text-align:left}
+.sheet[hidden]{display:none}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.sheet-head h2{font-size:15px;margin:0}
+.sheet-nav{display:flex;align-items:center;gap:6px}
+.sheet-nav button{padding:5px 10px}
+#sheetPage{color:#9eabc2;font-size:12px;min-width:76px;text-align:center}
+.sheet-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.seed-card{border:1px solid #29364a;border-radius:6px;background:#0d111a;padding:7px;min-width:0;text-align:left}
+.seed-card img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;margin-bottom:7px}
+.seed-card button{width:100%;padding:6px;font-size:12px}
+.seed-card.active{border-color:#a9c8f4}
+@media(max-width:760px){.sheet-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.sheet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer{max-width:760px;margin:22px auto 0;color:#8795ad;text-align:center;font-size:12px}
 @media(max-width:760px){body{padding:14px}.workspace{grid-template-columns:1fr}.collection{max-width:540px;width:100%;margin:auto}.toolbar{gap:6px}.toolbar label{display:flex;align-items:center;gap:5px}}
 </style>
@@ -53,7 +60,8 @@ footer{max-width:760px;margin:22px auto 0;color:#8795ad;text-align:center;font-s
 <option value="three-quarter" selected>Three-quarter</option><option value="rear">Rear</option>
 </select></label>
 <button id="play" type="button" aria-pressed="false">Play</button>
-<button id="saveSeed" type="button">Save artwork</button>
+<button id="downloadJpg" type="button">Download JPG · 300 DPI</button>
+<button id="toggleSheet" type="button" aria-expanded="false">Sheet</button>
 <button id="proofs" type="button" hidden>Export proofs</button>
 </div>
 </header>
@@ -62,13 +70,16 @@ footer{max-width:760px;margin:22px auto 0;color:#8795ad;text-align:center;font-s
 <canvas id="artwork" width="900" height="1600" aria-label="Orbitable three-dimensional point formation"></canvas>
 <small id="status" role="status">Preparing seed 863…</small>
 </section>
-<aside class="collection">
-<h2>Selected artworks</h2>
-<div id="collectionCount">0 / 10 saved</div>
-<div id="collectionList"><p class="empty">Your saved artworks will appear here.</p></div>
+<aside class="sheet" id="sheetPanel" hidden>
+<div class="sheet-head"><h2>Seed sheet</h2><div class="sheet-nav">
+<button id="sheetPrev" type="button" aria-label="Previous sheet">←</button>
+<span id="sheetPage">Sheet 1</span>
+<button id="sheetNext" type="button" aria-label="Next sheet">→</button>
+</div></div>
+<div class="sheet-grid" id="sheetGrid" aria-live="polite"></div>
 </aside>
 </div>
-<footer>Seeds are deterministic. Your browsing history and saved collection are stored in this browser. Seed 863 retains the original fixed-path spatial-flow view; other seeds currently preview their generated spatial structures.</footer>
+<footer>Seeds are deterministic. Browse the seed sheet to explore generated spatial compositions, or enter any seed number directly.</footer>
 </main>
 <script type="module" src="./beyond-the-pixel/spatial-flow-prototype/src/main.js"></script>
 </body>
