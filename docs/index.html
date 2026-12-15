@@ -62,6 +62,26 @@ canvas:active{cursor:grabbing}
 .seed-card img{display:block;width:100%;aspect-ratio:9/14;object-fit:contain;background:#030407;margin-bottom:7px}
 .seed-card button{width:100%;padding:7px 4px;font-size:10px;background:transparent;border:0;color:#c9c4b8;letter-spacing:.08em;text-transform:uppercase}
 .seed-card.active{outline:1px solid #e4dfd2;outline-offset:-2px}
+
+.about{max-width:1120px;margin:0 auto;padding:clamp(54px,9vh,110px) clamp(22px,6vw,90px) 90px}
+.about-intro{max-width:790px;padding-bottom:clamp(60px,10vh,120px)}
+.about h1{font-size:clamp(52px,9vw,112px);line-height:.92;font-weight:450;letter-spacing:-.085em;margin:0}
+.about-subtitle{font-size:clamp(18px,2.6vw,27px);letter-spacing:-.035em;color:#bdbdbd;margin:22px 0 34px}
+.about .lead{font-size:clamp(19px,2.35vw,27px);line-height:1.48;color:#d0d0d0;max-width:760px;margin:0 0 22px;letter-spacing:-.025em}
+.about-intro-note,.about-system-heading>p:last-child,.about-stage-copy>p:not(.eyebrow),.about-outro>p:not(.eyebrow){font-size:13px;line-height:1.9;color:#929292;max-width:650px}
+.about-system-heading{border-top:1px solid var(--line);padding:28px 0 34px}
+.about-system-heading h2{font-size:clamp(22px,3.4vw,36px);font-weight:400;letter-spacing:-.045em;color:#e6e6e6;text-transform:none;margin:0 0 10px}
+.about-stages{border-top:1px solid var(--line)}
+.about-stage{display:grid;grid-template-columns:100px minmax(0,1fr);gap:28px;padding:34px 0 38px;border-bottom:1px solid var(--line)}
+.about-stage-number{font-size:12px;letter-spacing:.12em;color:#777;padding-top:4px}
+.about-stage-copy{max-width:720px}
+.about-stage-copy h3{font-size:clamp(30px,4vw,45px);line-height:1;font-weight:400;letter-spacing:-.055em;margin:0 0 18px;color:#eee}
+.about-stage-copy .eyebrow{margin:0 0 10px}
+.about-stage-copy>p:not(.eyebrow){margin:0 0 10px}
+.about-outro{padding:clamp(55px,9vh,100px) 0 10px;max-width:760px}
+.about-outro-lead{font-size:clamp(22px,3.4vw,37px);line-height:1.35;letter-spacing:-.04em;color:#d5d5d5;margin:18px 0 24px}
+.about-outro h2{font-size:clamp(22px,3.2vw,34px);font-weight:400;letter-spacing:-.045em;color:#eee;text-transform:none;margin:40px 0 0}
+@media(max-width:650px){.about{padding:52px 20px 70px}.about-stage{grid-template-columns:34px minmax(0,1fr);gap:12px;padding:26px 0}.about-intro{padding-bottom:65px}}
 .about{max-width:900px;margin:0 auto;padding:clamp(65px,12vh,145px) 28px 80px}
 .about h1{font-size:clamp(38px,7vw,72px);letter-spacing:-.065em}
 .about .lead{font-size:clamp(21px,3vw,32px);line-height:1.35;color:#d0d0d0;max-width:760px;margin:30px 0 70px;letter-spacing:-.025em}
@@ -143,12 +163,66 @@ html.about-open .about{display:block}
 <div class="sheet-grid" id="sheetGrid" aria-live="polite"></div>
 </section>
 <section class="about" id="aboutView" hidden>
-<p class="eyebrow">About the project</p>
-<h1>UNBOUND</h1>
-<p class="lead">What happens when a pixel escapes its assigned place? A point becomes a path. A path becomes a current. A current begins to behave like a living system.</p>
-<hr>
-<h2>Manifesto</h2>
-<p>UNBOUND imagines digital fragments slipping beyond the boundaries of the screen. Released from the grid, they gather, disperse and reconnect — forming spatial organisms from traces of information. Each seed is a different emergence: a system finding its own form.</p>
+  <header class="about-intro">
+    <p class="eyebrow">About the project · Generative system</p>
+    <h1>UNBOUND</h1>
+    <p class="about-subtitle">A study of spatial emergence.</p>
+    <p class="lead">UNBOUND explores how simple rules can produce complex visual systems. It investigates the relationship between geometry, movement and randomness, transforming mathematical structures into abstract spatial compositions.</p>
+    <p class="about-intro-note">Each artwork is an independent configuration within a larger generative system. What appears almost organic is built from procedural decisions, interconnected surfaces and paths moving through three-dimensional space.</p>
+  </header>
+
+  <div class="about-system-heading">
+    <p class="eyebrow">The system</p>
+    <h2>Four stages. One generative process.</h2>
+    <p>The system unfolds through four interconnected stages. Each contributes to the formation of the final composition.</p>
+  </div>
+
+  <div class="about-stages">
+    <article class="about-stage">
+      <div class="about-stage-number">01</div>
+      <div class="about-stage-copy">
+        <p class="eyebrow">The beginning of possibility</p>
+        <h3>Seed</h3>
+        <p>Every composition begins with a numerical seed. This value determines the parameters and relationships from which the artwork emerges.</p>
+        <p>A seed establishes the initial conditions of the system, influencing the arrangement, orientation, proportions and complexity of its forms. Each number produces a distinct composition, while remaining reproducible within the same rules.</p>
+      </div>
+    </article>
+    <article class="about-stage">
+      <div class="about-stage-number">02</div>
+      <div class="about-stage-copy">
+        <p class="eyebrow">Geometry becomes structure</p>
+        <h3>Formation</h3>
+        <p>The initial parameters are translated into three-dimensional surfaces. Through procedural construction, these surfaces develop folds, distortions, extensions and spatial relationships.</p>
+        <p>Forms emerge, intersect and separate, creating compositions that balance structural organisation with organic irregularity. Rather than assembling predefined objects, the system constructs each structure through geometry.</p>
+      </div>
+    </article>
+    <article class="about-stage">
+      <div class="about-stage-number">03</div>
+      <div class="about-stage-copy">
+        <p class="eyebrow">Structure becomes movement</p>
+        <h3>Trajectory</h3>
+        <p>Once the geometry is established, trajectories introduce movement through the spatial composition.</p>
+        <p>These paths navigate the surfaces and surrounding space, establishing currents, directions and connections between forms. Particles are distributed along these routes, revealing the underlying movement as delicate networks of light.</p>
+      </div>
+    </article>
+    <article class="about-stage">
+      <div class="about-stage-number">04</div>
+      <div class="about-stage-copy">
+        <p class="eyebrow">Movement becomes image</p>
+        <h3>Rendering</h3>
+        <p>The final stage translates the generated geometry and particle systems into a visual composition.</p>
+        <p>Through perspective, depth, light, particle density and colour, the three-dimensional structure is transformed into a two-dimensional image. Different camera angles reveal different spatial relationships, allowing each composition to be experienced from multiple perspectives.</p>
+      </div>
+    </article>
+  </div>
+
+  <footer class="about-outro">
+    <p class="eyebrow">An open system</p>
+    <p class="about-outro-lead">UNBOUND is not a collection of predetermined images, but a system of possibilities.</p>
+    <p>Every seed creates a new configuration. The underlying rules remain consistent, while the resulting structures are never quite the same.</p>
+    <p>Between mathematical order and procedural randomness, form becomes movement, movement becomes structure, and structure becomes image.</p>
+    <h2>One system. Infinite configurations.</h2>
+  </footer>
 </section>
 </main>
 <script>
