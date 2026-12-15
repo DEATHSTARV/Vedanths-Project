@@ -105,7 +105,7 @@ export function createRenderer(gl) {
       gl.uniform1f(uniforms.height, height);
       gl.uniform1f(uniforms.distance, camera.distance);
       gl.uniform1f(uniforms.isolation, isolation);
-      gl.uniform1i(uniforms.view, view);\n      gl.uniform3fv(uniforms.paletteA, paletteA);\n      gl.uniform3fv(uniforms.paletteB, paletteB);
+      gl.uniform1i(uniforms.view, view);      gl.uniform3fv(uniforms.paletteA, paletteA);      gl.uniform3fv(uniforms.paletteB, paletteB);
       gl.bindVertexArray(attributes);
       gl.drawArrays(gl.POINTS, 0, count);
       gl.bindVertexArray(null);
