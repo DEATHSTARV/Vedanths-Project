@@ -22,7 +22,7 @@ async function start() {
   const seedInput = element("seedInput");
   let seed = validSeed(query.get("seed")) ? Number(query.get("seed")) : 863;
   let scene, flow, agents, stage, camera, baseCamera, tendrils;
-  let cameraDistance = stillDistance, panX = 0, panY = 0;
+  let cameraDistance = stillDistance, zoomPercent = 0, panX = 0, panY = 0;
   let exporting = false;
   let sheetPage = 0;
   let sheetBusy = false;
@@ -90,7 +90,7 @@ async function start() {
 
   function updateZoomLabel() {
     const label = element("zoomValue");
-    if (label) label.textContent = cameraDistance.toFixed(1);
+    if (label) label.textContent = Math.round(zoomPercent) + "%";
   }
 
   function draw() {
@@ -121,8 +121,8 @@ async function start() {
         agents = flow ? schedule(flow.paths, seed) : null;
         stage = null;
         baseCamera = reviewCamera(scene, view.value);
-        cameraDistance = stillDistance; panX = 0; panY = 0;
-        element("zoomControl").value = String(cameraDistance); updateZoomLabel();
+        cameraDistance = stillDistance; zoomPercent = 0; panX = 0; panY = 0;
+        element("zoomControl").value = "0"; updateZoomLabel();
         configureLayers(Boolean(flow));
         updateSeedControls();
         draw();
@@ -340,15 +340,17 @@ async function start() {
   };
 
   element("zoomControl").addEventListener("input", event => {
-    cameraDistance = Math.max(0.18, Math.min(24, Number(event.target.value)));
+    zoomPercent = Math.max(0, Math.min(100, Number(event.target.value)));
+    cameraDistance = stillDistance * Math.pow(0.18 / stillDistance, zoomPercent / 100);
     updateZoomLabel(); draw();
   });
   canvas.addEventListener("wheel", event => {
     event.preventDefault();
     if (exporting || sheetBusy) return;
     const sensitivity = 0.0015;
-    cameraDistance = Math.max(0.18, Math.min(24, cameraDistance * Math.exp(event.deltaY * sensitivity)));
-    element("zoomControl").value = String(cameraDistance);
+    cameraDistance = Math.max(0.18, Math.min(stillDistance, cameraDistance * Math.exp(event.deltaY * sensitivity)));
+    zoomPercent = 100 * Math.log(stillDistance / cameraDistance) / Math.log(stillDistance / 0.18);
+    element("zoomControl").value = String(zoomPercent);
     updateZoomLabel();
     draw();
   }, { passive: false });
