@@ -159,7 +159,9 @@ async function start() {
     grid.replaceChildren();
     const preview = document.createElement("canvas");
     preview.width = 225; preview.height = 400;
-    const previewGL = preview.getContext("webgl2", { antialias: true, preserveDrawingBuffer: true });
+    const previewSurface = document.createElement("canvas");
+    previewSurface.width = 225; previewSurface.height = 400;
+    const previewGL = previewSurface.getContext("webgl2", { antialias: true, preserveDrawingBuffer: true });
     if (!previewGL) { status.textContent = "WebGL2 is required to render the seed sheet."; return; }
     const previewRenderer = createRenderer(previewGL);
     previewRenderer.setPalette(hex($("colour-a").value), hex($("colour-b").value));
@@ -179,7 +181,7 @@ async function start() {
         previewRenderer.upload(currentPopulation("combined", 0, sample));
         previewRenderer.setCamera(reviewCamera(sample.scene, "three-quarter"));
         previewRenderer.draw(preview.width, preview.height);
-        image.getContext("2d").drawImage(preview, 0, 0);
+        image.getContext("2d").drawImage(previewSurface, 0, 0);
       } catch (error) {
         label.textContent += " · preview unavailable";
         console.warn("Could not preview seed", seed, error);
