@@ -115,13 +115,27 @@ async function start() {
     try {
       canvas.width = 2700; canvas.height = 4800;
       draw();
-      canvas.toBlob(blob => {
-        if (!blob) { status.textContent = "JPG export failed"; return; }
-        const url = URL.createObjectURL(blob), link = document.createElement("a");
-        link.href = url; link.download = `unbound-seed-${model.seed}-300dpi.jpg`;
-        link.click(); URL.revokeObjectURL(url);
-        canvas.width = oldWidth; canvas.height = oldHeight; draw();
-        status.textContent = "Exported 2700 × 4800 px JPEG · 300 DPI print dimensions";
+      canvas.toBlob(async blob => {
+        try {
+          if (!blob) throw new Error("The browser could not encode the JPEG.");
+          const bytes = new Uint8Array(await blob.arrayBuffer());
+          // Set JFIF density to 300 pixels per inch (APP0 density fields).
+          if (bytes[2] === 0xff && bytes[3] === 0xe0 && bytes[6] === 0x4a &&
+              bytes[7] === 0x46 && bytes[8] === 0x49 && bytes[9] === 0x46) {
+            bytes[13] = 1;
+            bytes[14] = 1; bytes[15] = 44;
+            bytes[16] = 1; bytes[17] = 44;
+          }
+          const printJpeg = new Blob([bytes], { type: "image/jpeg" });
+          const url = URL.createObjectURL(printJpeg), link = document.createElement("a");
+          link.href = url; link.download = `unbound-seed-${model.seed}-300dpi.jpg`;
+          link.click(); URL.revokeObjectURL(url);
+          status.textContent = "Exported 2700 × 4800 px JPEG · 300 DPI metadata";
+        } catch (error) {
+          status.textContent = "JPG export failed: " + error.message;
+        } finally {
+          canvas.width = oldWidth; canvas.height = oldHeight; draw();
+        }
       }, "image/jpeg", .98);
     } catch (error) {
       canvas.width = oldWidth; canvas.height = oldHeight; draw();
