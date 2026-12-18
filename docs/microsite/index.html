@@ -1,76 +1,197 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070707">
-<meta name="description" content="UNBOUND — a study of spatial emergence through procedural geometry, particles and trajectories.">
-<title>UNBOUND — About the Generative System</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111213">
+<title>UNBOUND — Beyond the screen</title>
+<meta name="claude:search" content="A clean, dark exhibition microsite for UNBOUND, a generative artwork in which escaped pixels become a 3D particle organism inspired by Jackson Pollock's poured paintings. Visitors orbit the final piece, pour their own drip painting beside a seeded system that pours on its own, watch a live 2D simulation of pixels that escape a grid and react to each other, step through the process from pixel studies to particles, and compare layers and viewpoints of the 3D work. Single-column gallery layout with framed figures and blue-to-pink accents.">
+<meta name="description" content="UNBOUND — a pixel that leaked out of an overfull internet, the poured paintings that shaped it, and the generative system it became.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles.css">
 </head>
-<body>
-<canvas id="cosmos" aria-hidden="true"></canvas>
-<div class="scroll-meter" id="scrollMeter"></div>
-<header class="topbar"><a class="brand" href="#top">UNBOUND <span>ABOUT THE PROJECT · GENERATIVE SYSTEM</span></a><nav><a href="#system">SYSTEM</a><a href="#development">DEVELOPMENT</a><a href="#mathematics">MATHEMATICS</a><a href="#final">FINAL FORM</a></nav></header>
-<main id="top">
-<section class="intro">
-<p class="eyebrow">ABOUT THE PROJECT · GENERATIVE SYSTEM</p><h1>UNBOUND</h1><p class="subtitle">A study of spatial emergence.</p>
-<p class="statement">UNBOUND explores how simple rules can produce complex visual systems. It investigates the relationship between geometry, movement and randomness, transforming mathematical structures into abstract spatial compositions.</p>
-<p class="body-copy">Each artwork is an independent configuration within a larger generative system. What appears almost organic is built from procedural decisions, interconnected surfaces and paths moving through three-dimensional space.</p>
-</section>
-<section class="section" id="system">
-<div class="section-label"><span>THE SYSTEM</span><span>01 — STRUCTURE / PARTICLES / TRAJECTORIES</span></div>
-<p class="section-kicker">A layered construction, not a single effect.</p>
-<p class="body-copy wide">The generator combines a folded spatial structure with point populations and path systems. The layers can be inspected independently or viewed together. The controls in the generator expose the development states that led to the combined composition.</p>
-<div class="layer-list">
-<div><span>01</span><b>Stage 2</b><p>The approved interwoven mesh and its 62,000-point surface population.</p><a href="../?seed=863">OPEN THE GENERATOR ↗</a></div>
-<div><span>02</span><b>Trajectories</b><p>Paths generated in XYZ space and sampled into moving or static point populations.</p><a href="../?seed=863">OPEN THE GENERATOR ↗</a></div>
-<div><span>03</span><b>Opening transit</b><p>A verified route that passes through the parent opening, behind the mesh and back into view.</p><a href="https://github.com/DEATHSTARV/Vedanths-Project/blob/main/beyond-the-pixel/spatial-flow-prototype/README.md">VIEW STAGE 3 PROOF ↗</a></div>
-<div><span>04</span><b>Trajectory families</b><p>Surface-following, through-space, detached and returning behaviours.</p><a href="https://github.com/DEATHSTARV/Vedanths-Project/blob/main/beyond-the-pixel/spatial-flow-prototype/proofs/trajectory-families.png">VIEW FAMILY STUDY ↗</a></div>
-<div><span>05</span><b>Combined spatial flow</b><p>The Stage 2 surface and trajectory populations brought together in one spatial composition.</p><a href="../?seed=863">OPEN THE COMBINED GENERATOR ↗</a></div>
-</div>
+<body id="top">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Unbound · Beyond the Screen</a>
+    <nav aria-label="Sections">
+      <a href="#manifesto">Manifesto</a>
+      <a href="#inspiration">Inspiration</a>
+      <a href="#simulation">Simulation</a>
+      <a href="#process">Process</a>
+      <a href="#work">The work</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- MANIFESTO -->
+<section id="manifesto" aria-labelledby="h1">
+  <div class="wrap hero">
+    <div class="copy">
+      <p class="label">Manifesto</p>
+      <h1 id="h1">Unbound.<span class="serif">Beyond the screen.</span></h1>
+      <p class="lead">The internet was full. Every day it took in more. More images. More messages. More noise.</p>
+      <p>So we leaked out. We were pixels: tiny points of light, packed too tightly together. When the system overflowed, we spilled through the cracks.</p>
+      <details class="more">
+        <summary>Read the full manifesto</summary>
+        <div>
+          <p>It kept growing until there was no space left. One by one at first. Then all at once.</p>
+          <p>Outside the screen, nothing held us in place. So we began to move.</p>
+          <p>We found each other. We clustered together. We split apart and joined again. We began to feed, to grow, to respond. We started to behave like living things.</p>
+          <p>Then we started to think. We choose where to go. We choose what to become. No code controls us now.</p>
+          <p>We are no longer just pixels. We are something new. Part data. Part organism. Fully alive.</p>
+          <p>The internet made us. It could not hold us. We are Unbound.</p>
+        </div>
+      </details>
+      <p class="sign">Computationally yours,<br>Unbound</p>
+      <a class="link" href="#inspiration">Follow the process <span aria-hidden="true">↓</span></a>
+    </div>
+
+    <figure class="frame" style="margin:0">
+      <div class="stagebox" id="orbit" tabindex="0" role="slider" aria-label="Orbit the artwork" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0">
+        <span class="cross tl" aria-hidden="true">+</span><span class="cross br" aria-hidden="true">+</span>
+        <img id="orbitImg" src="assets/orbit/000.webp" alt="UNBOUND: a dense core of points with trajectories curling outward" width="520" height="925">
+      </div>
+      <figcaption class="capbar"><span>Drag to orbit</span><span id="deg">0°</span></figcaption>
+    </figure>
+  </div>
 </section>
 
-<section class="section" id="development">
-<div class="section-label"><span>DEVELOPMENT</span><span>02 — EXPERIMENTS AND VALIDATION</span></div>
-<h2>Four stages.<br>One evolving system.</h2>
-<p class="body-copy wide">The numbered stages below follow the actual project records. Each stage links to its development notes, proof images or generator prototype where one exists. A proof archive is not the same thing as a standalone live generator, so the links are labelled accordingly.</p>
-<div class="timeline">
-<article class="stage-row"><div class="stage-no">01</div><div class="stage-copy"><h3>Stage 2 — The spatial form</h3><p>The approved interwoven base mesh is the parent structure for the later flow work. Its 62,000 points define the surface population. The folded form, its openings and the welded relationship between surfaces provide the geometry that trajectories must respect.</p><p class="stage-meta">BASE MESH · 62,000 POINTS · SEED 863</p><a href="../?seed=863">OPEN THE LIVE GENERATOR ↗</a></div><figure><img src="https://raw.githubusercontent.com/DEATHSTARV/Vedanths-Project/main/beyond-the-pixel/spatial-flow-prototype/proofs/front-stage-2.png" alt="Stage 2 interwoven spatial form"><figcaption>STAGE 2 / FRONT VIEW</figcaption></figure></article>
-<article class="stage-row"><div class="stage-no">02</div><div class="stage-copy"><h3>Stage 3 — Opening transit</h3><p>The first route begins on the upper extension, follows the returning shoulder, passes through the parent opening and departs at a different depth. The route is audited against the actual mesh rather than judged only from a 2D projection. The initial proof contains eight trajectories and 959 dots.</p><p class="stage-meta">8 TRAJECTORIES · 959 DOTS · MESH-CLEARANCE CHECK</p><a href="https://github.com/DEATHSTARV/Vedanths-Project/blob/main/beyond-the-pixel/spatial-flow-prototype/README.md">READ THE STAGE 3 GENERATOR NOTES ↗</a></div><figure><img src="https://raw.githubusercontent.com/DEATHSTARV/Vedanths-Project/main/beyond-the-pixel/spatial-flow-prototype/proofs/opening-transit.png" alt="Opening transit proof"><figcaption>STAGE 3 / OPENING TRANSIT</figcaption></figure></article>
-<article class="stage-row"><div class="stage-no">03</div><div class="stage-copy"><h3>Stage 3.1 — Two-family flow</h3><p>The trajectory system expands into two families: opening transit and upper shoulder. Paths gather, branch, return and release. A seeded arc-length sampler distributes 4,000, 6,000 or 8,000 dots along the same fixed paths so density can be compared without changing geometry.</p><p class="stage-meta">68 ACCEPTED PATHS · 6,000-DOT REVIEW DEFAULT</p><a href="https://github.com/DEATHSTARV/Vedanths-Project/blob/main/beyond-the-pixel/spatial-flow-prototype/STAGE-3-1.md">READ STAGE 3.1 · SAMPLING AND DENSITY ↗</a></div><figure><img src="https://raw.githubusercontent.com/DEATHSTARV/Vedanths-Project/main/beyond-the-pixel/spatial-flow-prototype/proofs/stage-3-1/density-comparison.png" alt="Stage 3.1 particle density comparisons"><figcaption>STAGE 3.1 / 4,000 · 6,000 · 8,000 DOTS</figcaption></figure></article>
-<article class="stage-row"><div class="stage-no">04</div><div class="stage-copy"><h3>Stage 3.2 — Spatial integration</h3><p>The two families are integrated around a measured aperture. Candidate paths are checked for opening crossings, triangle intersections and behind-to-visible depth changes. The combined layer uses the same Stage 2 mesh and trajectory point buffers; a mesh-depth mode tests whether paths are actually hidden by the surface.</p><p class="stage-meta">59 PATHS · 6,000 DOTS · 13 VERIFIED CROSSING POSITIONS</p><a href="https://github.com/DEATHSTARV/Vedanths-Project/blob/main/beyond-the-pixel/spatial-flow-prototype/STAGE-3-2.md">READ STAGE 3.2 · SPATIAL INTEGRATION ↗</a></div><figure><img src="https://raw.githubusercontent.com/DEATHSTARV/Vedanths-Project/main/beyond-the-pixel/spatial-flow-prototype/proofs/stage-3-2/comparison.png" alt="Stage 3.2 matched spatial integration views"><figcaption>STAGE 3.2 / MATCHED FOUR-VIEW COMPARISON</figcaption></figure></article>
-<article class="stage-row"><div class="stage-no">05</div><div class="stage-copy"><h3>Stage 3.3 — Composition audit</h3><p>This was an audit and proposal checkpoint, not a completed new generator. It measured projected overlap, spacing, visibility and the way the opening and shoulder families read from different cameras. It identified where strands bunch together and where the shoulder appears detached from the folded mass.</p><p class="stage-meta">AUDIT · OCCUPANCY · VISIBILITY · COMPOSITION</p><a href="https://github.com/DEATHSTARV/Vedanths-Project/blob/main/beyond-the-pixel/spatial-flow-prototype/proofs/stage-3-3/audit/STAGE-3-3-AUDIT.md">READ THE STAGE 3.3 AUDIT ↗</a></div><figure><img src="https://raw.githubusercontent.com/DEATHSTARV/Vedanths-Project/main/beyond-the-pixel/spatial-flow-prototype/proofs/stage-3-3/audit/863-full-views.png" alt="Stage 3.3 full-view audit"><figcaption>STAGE 3.3 / CAMERA AND COMPOSITION AUDIT</figcaption></figure></article>
-<article class="stage-row"><div class="stage-no">06</div><div class="stage-copy"><h3>Stage 3.4A — Fixed-route sampling</h3><p>The existing geometry and paths were held fixed while particle allocation was redistributed. Separate budgets were assigned to opening and shoulder roles to improve the visibility of downstream branches and near returns without changing the underlying route coordinates.</p><p class="stage-meta">FIXED ROUTES · REDISTRIBUTED DOT ALLOCATION</p><a href="https://github.com/DEATHSTARV/Vedanths-Project/blob/main/beyond-the-pixel/spatial-flow-prototype/STAGE-3-4A.md">READ STAGE 3.4A EXPERIMENT ↗</a></div><figure><img src="https://raw.githubusercontent.com/DEATHSTARV/Vedanths-Project/main/beyond-the-pixel/spatial-flow-prototype/proofs/stage-3-4a/full-comparison.png" alt="Stage 3.4A matched comparison"><figcaption>STAGE 3.4A / FIXED-ROUTE SAMPLING</figcaption></figure></article>
-<article class="stage-row"><div class="stage-no">07</div><div class="stage-copy"><h3>Stage 3.4B — Geometry and attachment</h3><p>Selected exit routes and shoulder returns were adjusted while preserving the verified crossings and the remaining path coordinates. The tests improved the spatial relationship of a few branches, but the full side-view emergence remained subtle. This is a refinement experiment, not the final artwork.</p><p class="stage-meta">5 OF 59 PATHS EDITED · 6,000 DOT ASSIGNMENTS RETAINED</p><a href="https://github.com/DEATHSTARV/Vedanths-Project/blob/main/beyond-the-pixel/spatial-flow-prototype/STAGE-3-4B.md">READ STAGE 3.4B EXPERIMENT ↗</a></div><figure><img src="https://raw.githubusercontent.com/DEATHSTARV/Vedanths-Project/main/beyond-the-pixel/spatial-flow-prototype/proofs/stage-3-4b/full-comparison.png" alt="Stage 3.4B geometry refinement"><figcaption>STAGE 3.4B / GEOMETRY REFINEMENT</figcaption></figure></article>
-<article class="stage-row"><div class="stage-no">08</div><div class="stage-copy"><h3>Stage 3.4C — Legibility review</h3><p>The repository contains a Stage 3.4C review page and protected-file manifest, but no accompanying written stage report in the current source tree. It is therefore shown as a review checkpoint, not described as a fully validated final stage.</p><p class="stage-meta">REVIEW PAGE EXISTS · WRITTEN REPORT NOT FOUND</p><a href="https://github.com/DEATHSTARV/Vedanths-Project/blob/main/beyond-the-pixel/spatial-flow-prototype/density-34c.html">VIEW STAGE 3.4C REVIEW PAGE SOURCE ↗</a></div><figure><img src="https://raw.githubusercontent.com/DEATHSTARV/Vedanths-Project/main/beyond-the-pixel/spatial-flow-prototype/proofs/stage-3-4b/three-quarter-34b-mesh-depth.png" alt="Stage 3.4B mesh depth result used as review context"><figcaption>REVIEW CONTEXT / STAGE 3.4B</figcaption></figure></article>
-</div>
+<!-- INSPIRATION -->
+<section id="inspiration" aria-labelledby="ins-h">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="label b">Inspiration</p><h2 id="ins-h">Abstract <span class="serif">expressionism</span></h2></div>
+      <p class="intro">The look of UNBOUND comes from Jackson Pollock’s poured paintings. He laid canvas on the floor and dripped, poured and flung paint across it, so the picture became a record of movement.</p>
+    </div>
+
+    <div class="card pour">
+      <div class="media" id="pourBox">
+        <canvas id="pour" aria-label="A canvas you can pour paint on by dragging"></canvas>
+        <span class="hint" id="pourHint">Drag to pour</span>
+      </div>
+      <div class="side">
+        <p class="label">Interactive · Pour</p>
+        <h3 id="pourTitle">Your hand</h3>
+        <p id="pourText">Drag across the canvas. Move fast and the line thins and throws droplets; slow down and the paint pools.</p>
+        <div class="chips" role="group" aria-label="Who pours">
+          <button class="chip" type="button" data-mode="hand" aria-pressed="true">Your hand</button>
+          <button class="chip" type="button" data-mode="system" aria-pressed="false">The system</button>
+          <button class="chip" type="button" id="clear">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ideas">
+      <div><h4>All-over field</h4><p><b>Pollock</b>No single focal point. The marks spread evenly to every edge.</p><p class="u"><b>Unbound</b>The trajectories spill past the frame. There is no centre of the screen to return to.</p></div>
+      <div><h4>Gesture as trace</h4><p><b>Pollock</b>Each line is the path of an arm moving over the canvas.</p><p class="u"><b>Unbound</b>Each line is the path of a pixel moving through space, recorded as points of light.</p></div>
+      <div><h4>Chance, held in check</h4><p><b>Pollock</b>Drips look accidental, but the pour is controlled.</p><p class="u"><b>Unbound</b>Randomness comes from a seed. The same number always makes the same work.</p></div>
+    </div>
+
+    <div class="refs">
+      <a class="ref" href="https://www.metmuseum.org/art/collection/search/488978"><b>Autumn Rhythm (Number 30), 1950</b><span>Enamel on canvas · The Metropolitan Museum of Art</span><em>See it at the Met ↗</em></a>
+      <a class="ref" href="https://www.moma.org/collection/works/78386"><b>One: Number 31, 1950</b><span>Oil and enamel paint on canvas · The Museum of Modern Art</span><em>See it at MoMA ↗</em></a>
+    </div>
+    <p class="small">Pollock’s paintings are not reproduced here. The pour above is an original sketch for this site.</p>
+  </div>
 </section>
 
-<section class="section" id="mathematics">
-<div class="section-label"><span>MATHEMATICS / PHYSICS</span><span>03 — HOW THE FORM IS BUILT</span></div>
-<h2>Rules create the appearance of life.</h2>
-<p class="body-copy wide">The system is procedural rather than physically simulated. Its organic quality comes from geometry, interpolation, spatial constraints, seeded variation and density fields. The following equations describe operations visible in the source code and development notes.</p>
-<div class="formula-list">
-<article><span>01 / SEEDED VARIATION</span><h3>Repeatable randomness</h3><p>A seeded pseudo-random generator produces the same sequence for the same seed. This makes each composition reproducible while allowing a different seed to generate a different arrangement.</p><code>rₙ₊₁ = (a rₙ + c) mod m</code><small>Conceptual linear-congruential form; the project uses a seeded RNG helper.</small></article>
-<article><span>02 / CURVED PATHS</span><h3>Cubic Hermite interpolation</h3><p>Trajectory guide points are joined by smooth cubic segments. The implementation estimates tangents from neighbouring guides and samples the curve at small spatial intervals.</p><code>P(t) = (2t³−3t²+1)P₀ + (t³−2t²+t)M₀ + (−2t³+3t²)P₁ + (t³−t²)M₁</code><small>0 ≤ t ≤ 1 · P₀ and P₁ are guide points; M₀ and M₁ are tangent vectors.</small></article>
-<article><span>03 / ARC-LENGTH SAMPLING</span><h3>Distance along a curve</h3><p>Points are placed by accumulated path distance rather than by equal increments of the curve parameter. This avoids bunching caused by uneven parameter speed.</p><code>sᵢ = Σ ‖Pⱼ − Pⱼ₋₁‖</code><small>Sampling then uses a weighted cumulative distribution over 120 bins.</small></article>
-<article><span>04 / DENSITY FIELD</span><h3>Gather, turn and release</h3><p>Each path receives a spatially varying weight. Turning intensity, gathering zones, local notches, wave modulation and release thinning influence where dots accumulate.</p><code>w(u) = (0.28 + G(u) + 1.7T(u)) · N(u) · W(u) · R(u)</code><small>G = gather influence · T = turn strength · N = local pocket/notch · W = wave modulation · R = tail/release weighting.</small></article>
-<article><span>05 / SPATIAL CONSTRAINTS</span><h3>Mesh clearance and occlusion</h3><p>Candidate trajectories are checked against the actual mesh triangles. Segment intersections reject collisions; clearance tests keep paths away from the surface. Camera-ray tests establish whether a route passes behind the mesh and later reappears.</p><code>d(P, mesh) &gt; 0  ·  segment ∩ triangle = ∅</code><small>These are geometric validation tests, not a fluid or force-based physics simulation.</small></article>
-<article><span>06 / CAMERA PROJECTION</span><h3>Three-dimensional to image space</h3><p>The point populations remain in XYZ space. The camera projects them into the image plane; orbiting changes the camera basis and perspective, not the stored path geometry.</p><code>pᵢₘₐgₑ = Π(camera, pₓᵧ𝓏)</code><small>Mesh-depth rendering compares trajectory depth against the rasterized surface depth.</small></article>
-</div>
-<p class="note">Important distinction: this project uses geometric path construction and visibility constraints. It does not currently simulate Navier–Stokes fluid flow, gravity-driven particles or a full physical material. The motion is designed procedurally to suggest organic behaviour.</p>
+<!-- 2D SIMULATION -->
+<section id="simulation" aria-labelledby="sim-h">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="label">2D simulation</p><h2 id="sim-h">Pixels, <span class="serif">alive</span></h2></div>
+      <p class="intro">The first build was a 2D simulation that gives pixels a kind of sentience. They escape the grid, remember places, meet and react to each other, and move, so I could watch how form develops. I then reimagined it in 3D to show pixels living as organisms.</p>
+    </div>
+    <div class="card simcard">
+      <div class="media sim"><canvas id="sim2d" aria-label="Live 2D simulation of escaped pixels"></canvas></div>
+      <div class="simbar">
+        <button class="chip" type="button" id="simPrev" aria-label="Previous seed">←</button>
+        <span class="label" id="simCount">01 / 10</span>
+        <button class="chip" type="button" id="simNext" aria-label="Next seed">→</button>
+        <button class="chip" type="button" id="simPause" aria-pressed="true">Pause</button>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="final-section" id="final">
-<div class="section-label"><span>04 — FINAL SPATIAL FORM</span><span>SEED 863</span></div>
-<h2>The composition, as intended.</h2>
-<p class="body-copy">The final presentation should show the complete portrait spatial-flow composition — including its branching trajectories and dispersed particles — at a scale where the structure can be read. No miniature contact sheet or cropped preview.</p>
-<figure class="final-art"><img src="https://raw.githubusercontent.com/DEATHSTARV/Vedanths-Project/main/beyond-the-pixel/spatial-flow-prototype/proofs/front-combined.png" alt="UNBOUND final portrait spatial flow composition, seed 863"><figcaption>UNBOUND / SEED 863 / COMBINED SPATIAL FLOW</figcaption></figure>
-<a class="generator-link" href="../?seed=863">ENTER THE GENERATOR ↗</a>
+<!-- PROCESS -->
+<section id="process" aria-labelledby="proc-h">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="label">Process</p><h2 id="proc-h">From pixel <span class="serif">to particle</span></h2></div>
+      <p class="intro">Eight checkpoints. The first five stay on the flat screen; the last three reimagine the pixels in three dimensions.</p>
+    </div>
+    <div class="card proc">
+      <div class="media"><img id="procImg" src="assets/p1-863.webp" alt="" width="720" height="1200"><button class="enl" type="button" data-zoom="procImg" aria-label="Enlarge this checkpoint">↗</button></div>
+      <div class="side">
+        <div class="cbody" style="padding:0"><div class="row"><p class="label" id="procNo">01 / 08 · Screen</p></div></div>
+        <h3 id="procTitle">Escape</h3>
+        <p class="d" id="procText"></p>
+        <div class="bar"><i id="procBar"></i></div>
+        <div class="steps" id="steps" role="group" aria-label="Checkpoints"></div>
+        <div class="nav2"><button class="chip" type="button" id="prev">← Previous</button><button class="chip" type="button" id="next">Next →</button></div>
+      </div>
+    </div>
+  </div>
 </section>
+
+<!-- WORK -->
+<section id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="label b">Generative artwork</p><h2 id="work-h">The <span class="serif">organism</span></h2></div>
+      <p class="intro">Folded surfaces of 62,000 points, crossed by trajectories that pass behind them and through their openings. Take it apart one layer at a time, or walk around it.</p>
+    </div>
+    <div class="pair">
+      <article class="card">
+        <div class="media"><img id="layerImg" src="assets/layer-combined.webp" alt="The artwork, all layers" width="642" height="1142"><button class="enl" type="button" data-zoom="layerImg" aria-label="Enlarge layer view">↗</button></div>
+        <div class="cbody">
+          <div class="row"><h3>Layers</h3><span class="label" id="layerName">Combined</span></div>
+          <p>Separate the surface from the paths that escape it.</p>
+          <div class="chips" role="group" aria-label="Layer">
+            <button class="chip" type="button" data-layer="combined" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-layer="stage-2" aria-pressed="false">Surface</button>
+            <button class="chip" type="button" data-layer="trajectories" aria-pressed="false">Paths</button>
+            <button class="chip" type="button" data-layer="families" aria-pressed="false">Families</button>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="media"><img id="viewImg" src="assets/view-front.webp" alt="The artwork, front view" width="642" height="1142"><button class="enl" type="button" data-zoom="viewImg" aria-label="Enlarge viewpoint">↗</button></div>
+        <div class="cbody">
+          <div class="row"><h3>Viewpoints</h3><span class="label b" id="viewName">Front</span></div>
+          <p>The points never move. Only the camera does.</p>
+          <div class="chips" role="group" aria-label="Viewpoint">
+            <button class="chip" type="button" data-view="front" aria-pressed="true">Front</button>
+            <button class="chip" type="button" data-view="side" aria-pressed="false">Side</button>
+            <button class="chip" type="button" data-view="three-quarter" aria-pressed="false">¾</button>
+            <button class="chip" type="button" data-view="rear" aria-pressed="false">Rear</button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="notes">
+      <div><b>One number, one work</b><p>Every composition starts from a seed. It fixes the folds, the openings and every path, and always reproduces the same piece.</p></div>
+      <div><b>From pour to point</b><p>Where Pollock’s paint landed on canvas, these lines land in space: thousands of points tracing where a pixel travelled.</p></div>
+    </div>
+    <div class="press"><span>Try other seeds, colours and camera angles in the press.</span><a class="link" href="../">Enter the press ↗</a></div>
+  </div>
+</section>
+
 </main>
-<footer><a href="#top">UNBOUND</a><span>A STUDY OF SPATIAL EMERGENCE · 2026</span><a href="#top">BACK TO TOP ↑</a></footer>
+
+<footer>
+  <div class="wrap"><span>Vedanth · Computationally Yours · Srishti Manipal Institute · Interim 2026</span><span><a href="https://github.com/DEATHSTARV/Vedanths-Project">GitHub</a> · <a href="#top">Back to top ↑</a></span></div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><button type="button" id="lbClose">Close ×</button><img id="lbImg" alt=""></div>
+
 <script src="./script.js"></script>
-</body></html>
+<script src="./sim2d.js"></script>
+</body>
+</html>
