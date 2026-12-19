@@ -170,19 +170,42 @@ const STEPS = [
   ['Space', 'Flow', 'Stage 3', 'f-front-comb', 'The first trajectories lift off the surface, pass behind it and through its opening.'],
   ['Space', 'Organism', 'Final', 'layer-combined', 'Surface and trajectories together, coloured from blue to pink. Part data, part organism.']
 ];
-STEPS.forEach(s => { const im = new Image(); im.src = `assets/${s[3]}.webp`; });
+// Keep one preloaded image per checkpoint so the process viewer never reuses
+// a stale image when users move quickly between steps.
+const processImages = new Map();
+STEPS.forEach(s => {
+  const key = s[3];
+  if (processImages.has(key)) return;
+  const im = new Image();
+  im.src = new URL(`assets/${key}.webp`, document.baseURI).href;
+  processImages.set(key, im);
+});
 const stepsEl = $('#steps');
 stepsEl.innerHTML = STEPS.map((s, i) => `<button class="chip" type="button" data-i="${i}" aria-pressed="false"><small>${String(i + 1).padStart(2, '0')}</small>${s[1]}</button>`).join('');
 const stepBtns = [...stepsEl.children];
 let step = 0;
+let processImageRequest = 0;
 function swap(img, src, alt) {
+  const request = ++processImageRequest;
   img.style.opacity = 0;
-  setTimeout(() => { img.src = src; img.alt = alt; img.style.opacity = 1; }, reduce ? 0 : 160);
+  const apply = () => {
+    if (request !== processImageRequest) return;
+    img.src = src;
+    img.alt = alt;
+    img.style.opacity = 1;
+  };
+  const probe = new Image();
+  probe.onload = apply;
+  probe.onerror = apply;
+  probe.src = src;
+  if (probe.complete) apply();
 }
 function setStep(i) {
   step = Math.max(0, Math.min(STEPS.length - 1, i));
   const s = STEPS[step];
-  swap($('#procImg'), `assets/${s[3]}.webp`, `${s[2]}, ${s[1]}`);
+  const processImage = processImages.get(s[3]);
+  const processSrc = processImage ? processImage.src : new URL(`assets/${s[3]}.webp`, document.baseURI).href;
+  swap($('#procImg'), processSrc, `${s[2]}, ${s[1]}`);
   $('#procNo').textContent = `${String(step + 1).padStart(2, '0')} / 0${STEPS.length} · ${s[0]} · ${s[2]}`;
   $('#procTitle').textContent = s[1];
   $('#procText').textContent = s[4];
