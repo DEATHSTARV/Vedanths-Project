@@ -1,5 +1,6 @@
 # Manifestos
 Final Manifesto:
+
 Unbound: 
 An identity beyond the screen
 
@@ -38,6 +39,9 @@ Unbound
 
 
 
+
+
+Previous Manifestos:
 
 
 
