@@ -41,7 +41,9 @@ Unbound
 
 
 
-Previous Manifestos:
+
+
+## Previous Manifestos:
 
 
 
