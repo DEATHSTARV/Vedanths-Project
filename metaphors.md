@@ -17,7 +17,7 @@ Warnings from different moments in time pass through the same channel. As they o
 
 **What I could make:** Layers of lines or shapes could represent different broadcasts. Where they cross, they could become denser, break apart or change, creating a visual record of memories interfering with one another.
 
-### Digital ecosystem 
+### Digital ecosystem- CHOSEN
 
 **Metaphor:** Escaped pixels are organisms forming an ecosystem beyond the screen.
 
